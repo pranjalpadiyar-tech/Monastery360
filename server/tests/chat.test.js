@@ -147,4 +147,56 @@ describe('Real-time AI Heritage Chat API (/api/chat)', () => {
     expect(res.status).toBe(200);
     expect(res.body.answer).toMatch(/बागडोगरा|पाक्योंग|NJP|हवाई|सड़क/i);
   });
+
+  it('should answer when Sikkim joined India accurately (16 May 1975, 36th Amendment)', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'sikkim bharat ka hissa kab bana tha?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toContain('16 मई 1975');
+    expect(res.body.answer).toContain('36वें संविधान संशोधन');
+  });
+
+  it('should return exactly 6 districts when asked about districts of Sikkim', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'sikkim me kitne jile hain?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toContain('6 प्रशासनिक जिले');
+    expect(res.body.answer).toContain('गंगटोक');
+    expect(res.body.answer).toContain('मंगन');
+    expect(res.body.answer).toContain('नामची');
+  });
+
+  it('should return Red Panda when asked about state animal of Sikkim', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'sikkim ka state animal kya hai?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toContain('लाल पांडा');
+    expect(res.body.answer).toContain('Red Panda');
+  });
+
+  it('should answer Chogyal and first king question accurately', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'chogyal kaun the aur pehla chogyal kaun tha?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toContain('फुंतसोग नामग्याल');
+    expect(res.body.answer).toContain('1642');
+  });
+
+  it('should answer Sangtok Palri wooden palace questions accurately', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'What is Sangtok Palri in Pemayangtse?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toContain('Sangtok Palri');
+    expect(res.body.answer).toContain('Dungzin Rinpoche');
+  });
 });

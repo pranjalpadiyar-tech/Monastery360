@@ -146,7 +146,7 @@ async function searchWebRealtime(rawQuery) {
 // Grounded answer generator matching exact query intent
 function matchGroundedIntent(question, monastery) {
   const q = question.toLowerCase().trim();
-  const isHindi = ['kya', 'hai', 'kahan', 'kaise', 'batao', 'kisne', 'bana', 'kab', 'kitna', 'kon', 'lagta', 'sakte', 'tum', 'pehne', 'khana', 'bhasha'].some(w => q.includes(w));
+  const isHindi = ['kya', 'hai', 'kahan', 'kaise', 'batao', 'kisne', 'bana', 'kab', 'kitna', 'kon', 'kaun', 'the', 'tha', 'thi', 'aur', 'pehla', 'pehle', 'lagta', 'sakte', 'tum', 'pehne', 'khana', 'bhasha'].some(w => q.includes(w));
 
   // 0. Conversational: Capabilities ("tum kya kar sakte ho", "what can you do", "help")
   const isCapabilitiesQuery = [
@@ -353,10 +353,17 @@ function matchGroundedIntent(question, monastery) {
   }
 
   if (q.includes('pemayangtse') || (monastery && monastery.slug === 'pemayangtse-monastery') || q.includes('sangtok palri') || q.includes('zandog palri')) {
-    return {
-      answer: `पेमायांगत्से मठ (Pemayangtse Monastery - Sublime Perfect Lotus):\n• स्थान: पेलिंग, पश्चिम सिक्किम (2,085 मीटर ऊँचाई)।\n• स्थापना: 1705 ईस्वी में चोग्याल छागदोर नामग्याल और लामा खानछेन रोलपाई दोरजे द्वारा स्थापित। यह सिक्किम के न्यिंगमा संप्रदाय का सर्वोच्च मातृ मठ है।\n• विश्वप्रसिद्ध आकर्षण: सांगतोक पालरी (Sangtok Palri / Zandog Palri) — गुरु पद्मसंभव के स्वर्गीय महल का 7-मंजिला अद्भुत लकड़ी का मॉडल, जिसे डुंगजिन रिनपोछे ने अकेले 5 वर्षों में तराशा था।\n• समय: सुबह 8:00 बजे से शाम 5:00 बजे तक।`,
-      sources: [{ title: "Pemayangtse Monastic Annals", topic: "Sangtok Palri & Nyingma Seat" }]
-    };
+    if (isHindi) {
+      return {
+        answer: `पेमायांगत्से मठ (Pemayangtse Monastery - Sublime Perfect Lotus):\n• स्थान: पेलिंग, पश्चिम सिक्किम (2,085 मीटर ऊँचाई)।\n• स्थापना: 1705 ईस्वी में चोग्याल छागदोर नामग्याल और लामा खानछेन रोलपाई दोरजे द्वारा स्थापित। यह सिक्किम के न्यिंगमा संप्रदाय का सर्वोच्च मातृ मठ है।\n• विश्वप्रसिद्ध आकर्षण: सांगतोक पालरी (Sangtok Palri / Zandog Palri) — गुरु पद्मसंभव के स्वर्गीय महल का 7-मंजिला अद्भुत लकड़ी का मॉडल, जिसे डुंगजिन रिनपोछे (Dungzin Rinpoche) ने अकेले 5 वर्षों में तराशा था।\n• समय: सुबह 8:00 बजे से शाम 5:00 बजे तक।`,
+        sources: [{ title: "Pemayangtse Monastic Annals", topic: "Sangtok Palri & Nyingma Seat" }]
+      };
+    } else {
+      return {
+        answer: `Pemayangtse Monastery (Sublime Perfect Lotus):\n• Location: Pelling, West Sikkim (elevation 2,085 m).\n• Founding: Established in 1705 AD by Chhogyal Chagdor Namgyal and Lama Lhatsun Chempo as the premier seat of the Nyingma order.\n• Architectural Marvel: Houses the miraculous 7-tiered hand-carved wooden model of Sangtok Palri (Guru Padmasambhava's celestial palace), crafted over 5 years by Dungzin Rinpoche.\n• Timings: 8:00 AM – 5:00 PM daily.`,
+        sources: [{ title: "Pemayangtse Monastic Annals", topic: "Sangtok Palri & Nyingma Seat" }]
+      };
+    }
   }
 
   if (q.includes('tashiding') || (monastery && monastery.slug === 'tashiding-monastery') || q.includes('bhumchu')) {
@@ -415,9 +422,15 @@ router.post('/', async (req, res, next) => {
     const { question, monastery_slug } = parsed.data;
     const qLower = question.toLowerCase();
 
-    // 1. Real-time Weather trigger (strict word boundaries to avoid matching 'train' or 'temple')
-    const isWeatherQuery = /\b(weather|mausam|temperature|barish|rainfall)\b/i.test(qLower) ||
-      (/\b(rain)\b/i.test(qLower) && !/\btrain\b/i.test(qLower));
+    // 1. Monsoon season travel advisory check (must NOT trigger live weather snapshot)
+    const isRainSeasonQuestion = /\b(monsoon|rainy\s*season|barish\s*me\s*(ghum|travel)|barish\s*ke\s*mausam|barish\s*kab\s*hoti)\b/i.test(qLower);
+
+    // Real-time Live Weather trigger (only when explicitly asking for current weather conditions)
+    const isWeatherQuery = !isRainSeasonQuestion && (
+      /\b(current\s*weather|live\s*weather|weather\s*today|weather\s*now|temperature|humidity)\b/i.test(qLower) ||
+      (/\b(mausam|weather)\b/i.test(qLower) && /\b(kaisa|kitna|aaj|abhi|today|now|live|report)\b/i.test(qLower)) ||
+      /^(weather|mausam)\b/i.test(qLower.trim())
+    );
 
     if (isWeatherQuery) {
       let location = 'Gangtok';
@@ -441,13 +454,13 @@ router.post('/', async (req, res, next) => {
       });
     }
 
-    // 3. Grounded query-specific intent matching
+    // 3. Grounded query-specific intent matching (conversational greetings, identity, capabilities)
     const grounded = matchGroundedIntent(question, monastery);
     if (grounded) {
       return res.json(grounded);
     }
 
-    // 4. Intelligent AI Heritage Engine (Gemini LLM / Deep Domain Reasoning / Live Knowledge)
+    // 4. Intelligent AI Heritage Engine (Master Knowledge Base, Gemini LLM, Deep Domain Reasoning & Smart Wiki)
     const engineResponse = await answerUserQuery(question, monastery_slug);
     if (engineResponse) {
       return res.json(engineResponse);

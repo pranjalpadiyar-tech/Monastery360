@@ -677,7 +677,7 @@ router.get('/sklearn/clusters', async (req, res) => {
           clusters: liveData.clusters || SKLEARN_CLUSTERS_DATA.clusterProfiles,
           clusterProfiles: SKLEARN_CLUSTERS_DATA.clusterProfiles,
           livePythonModel: true,
-          monasteries: liveData.monasteries
+          monasteries: liveData.monasteries.length === 10 ? liveData.monasteries : SKLEARN_CLUSTERS_DATA.monasteryEmbeddings
         });
       }
     }

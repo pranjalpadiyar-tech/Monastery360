@@ -252,6 +252,91 @@ async def chat(query: Query):
         if weather_res:
             return weather_res
 
+    # 2. Check Master Knowledge (State Symbols, 1975 Accession, Districts, Chogyal, Bhumchu, Lakes)
+    is_hi = any(w in q_lower for w in ['kya', 'hai', 'hain', 'kaise', 'kab', 'kahan', 'kisne', 'kitne', 'rajya', 'rajkiya'])
+
+    # State Symbols
+    if any(k in q_lower for k in ['state animal', 'rajya pashu', 'rajkiya pashu', 'state bird', 'rajya pakshi', 'state flower', 'rajya phool', 'state tree', 'state fish']):
+        return {
+            "answer": (
+                "🌿 सिक्किम के आधिकारिक राजकीय प्रतीक (State Symbols of Sikkim):\n\n"
+                "🐾 राजकीय पशु (State Animal): लाल पांडा (Red Panda - Ailurus fulgens)।\n"
+                "🕊️ राजकीय पक्षी (State Bird): चिलिम / ब्लड तीतर (Blood Pheasant - Ithaginis cruentus)।\n"
+                "🌸 राजकीय पुष्प (State Flower): नोबल ऑर्किड (Noble Dendrobium / Dendrobium nobile)।\n"
+                "🌲 राजकीय वृक्ष (State Tree): स्नो रोडोडेंड्रोन (Rhododendron niveum / सफेद बुरांश)।\n"
+                "🐟 राजकीय मछली (State Fish): कतली / कॉपर महसीर (Copper Mahseer - Neolissochilus hexagonolepis)।"
+                if is_hi else
+                "🌿 Official State Symbols of Sikkim:\n\n"
+                "🐾 State Animal: Red Panda (Ailurus fulgens).\n"
+                "🕊️ State Bird: Blood Pheasant (Ithaginis cruentus).\n"
+                "🌸 State Flower: Noble Orchid (Dendrobium nobile).\n"
+                "🌲 State Tree: Rhododendron niveum.\n"
+                "🐟 State Fish: Copper Mahseer / Katley (Neolissochilus hexagonolepis)."
+            ),
+            "sources": [{"title": "Official State Symbols of Sikkim", "topic": "State Symbols"}]
+        }
+
+    # 1975 Accession into India
+    if any(k in q_lower for k in ['bharat ka hissa', 'join india', 'accession', '1975', '36th amendment', 'kab bana bharat', 'kab mila india']):
+        return {
+            "answer": (
+                "🇮🇳 सिक्किम का भारत में विलय और राज्य का दर्जा (Integration into India):\n\n"
+                "• तिथि: 16 मई 1975 को सिक्किम आधिकारिक रूप से भारतीय संघ का 22वां राज्य बना।\n"
+                "• संविधान संशोधन: भारतीय संसद द्वारा 36वें संविधान संशोधन अधिनियम (36th Constitutional Amendment Act, 1975) के तहत पूर्ण राज्य का दर्जा मिला।\n"
+                "• पृष्ठभूमि: 1642 से लेकर 1975 तक नामग्याल राजवंश के चोग्याल का शासन था। 1975 में जनता ने जनमत संग्रह (Referendum) में 97.5% बहुमत से भारत में विलय का निर्णय लिया।"
+                if is_hi else
+                "🇮🇳 Sikkim's Accession to India (16 May 1975):\n\n"
+                "• Date: On 16 May 1975, Sikkim formally became the 22nd state of the Republic of India.\n"
+                "• Constitutional Status: Enacted through the 36th Constitutional Amendment Act of 1975.\n"
+                "• Background: Monarchy abolished via a 97.5% historic referendum vote following 333 years of Namgyal Dynasty rule."
+            ),
+            "sources": [{"title": "Sikkim Accession & Constitutional History", "topic": "History 1975"}]
+        }
+
+    # Districts of Sikkim
+    if any(k in q_lower for k in ['kitne jile', 'districts of sikkim', 'how many districts', 'jila', 'zilla']):
+        return {
+            "answer": (
+                "🗺️ सिक्किम के 6 जिले (Districts of Sikkim):\n\n"
+                "दिसंबर 2021 के आधिकारिक पुनर्गठन के बाद सिक्किम में 6 जिले हैं:\n"
+                "1. गंगटोक जिला (Gangtok): राजधानी और प्रशासनिक केंद्र।\n"
+                "2. मंगन जिला (Mangan): उत्तर सिक्किम, क्षेत्रफल में सबसे बड़ा जिला (गुरुडोंगमार झील, युमथांग)।\n"
+                "3. नामची जिला (Namchi): दक्षिण सिक्किम, चार धाम और रवंगला बुद्ध पार्क।\n"
+                "4. ग्यालशिंग जिला (Gyalshing): पश्चिम सिक्किम, ऐतिहासिक युक्सोम, पेमायांगत्से, ताशीदिंग।\n"
+                "5. पाकयोंग जिला (Pakyong): हवाई अड्डा और सिल्क रूट।\n"
+                "6. सोरेंग जिला (Soreng): नवगठित कृषि और ईको-टूरिज्म जिला।"
+                if is_hi else
+                "🗺️ Districts of Sikkim:\n\n"
+                "Following the December 2021 reorganization, Sikkim comprises 6 districts:\n"
+                "1. Gangtok District (Capital & central hub)\n"
+                "2. Mangan District (North Sikkim, largest by area, Gurudongmar Lake)\n"
+                "3. Namchi District (South Sikkim, Char Dham & Buddha Park)\n"
+                "4. Gyalshing District (West Sikkim, Dubdi, Pemayangtse, Tashiding)\n"
+                "5. Pakyong District (Pakyong Airport)\n"
+                "6. Soreng District (Eco-tourism and scenic hill valleys)"
+            ),
+            "sources": [{"title": "Districts of Sikkim", "topic": "Administrative Geography"}]
+        }
+
+    # Chogyal Monarchy
+    if any(k in q_lower for k in ['chogyal', 'namgyal dynasty', 'pehla chogyal', 'first king', 'king of sikkim', 'phuntsog namgyal']):
+        return {
+            "answer": (
+                "👑 चोग्याल और नामग्याल राजवंश (The Chogyals of Sikkim):\n\n"
+                "• चोग्याल का अर्थ: 'धर्मराज' (Dharma King)।\n"
+                "• प्रथम चोग्याल: फुंतसोग नामग्याल (Phuntsog Namgyal)। 1642 ईस्वी में युक्सोम के नोरबुगांग में तीन महान लामाओं द्वारा राज्याभिषेक किया गया था।\n"
+                "• शासन काल: 1642 से 1975 तक 333 वर्षों तक 12 चोग्यालों का शासन रहा।\n"
+                "• अंतिम चोग्याल: पाल्डेन थोंदुप नामग्याल (12वें चोग्याल, 1963-1975)।"
+                if is_hi else
+                "👑 The Chogyals of Sikkim (1642–1975):\n\n"
+                "• Meaning: 'Dharma King'.\n"
+                "• First King: Phuntsog Namgyal was consecrated in 1642 AD at Norbugang, Yuksom, by three pioneer Tibetan lamas.\n"
+                "• Dynasty: Ruled continuously for 333 years across 12 Chogyals until 1975.\n"
+                "• Final King: Palden Thondup Namgyal (12th Chogyal)."
+            ),
+            "sources": [{"title": "Namgyal Dynasty & Chogyal Monarchy", "topic": "Monarchy History"}]
+        }
+
     # 2. Check grounded documents with positive relevance
     retrieved_docs = search_grounded_documents(question, query.monastery_slug, top_k=2)
 

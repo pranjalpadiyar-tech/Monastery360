@@ -243,6 +243,36 @@ The sacred festival of Pang Lhabsol is dedicated entirely to worshipping Mount K
 - Monsoon (June to September): Heavy rainfall in the Eastern Himalayas with lush green valleys, though mountain roads require careful driving."""
     },
 
+    # Sanga Choeling Monastery
+    {
+        "monastery": "Sanga Choeling Monastery",
+        "monastery_slug": "sanga-choeling-monastery",
+        "topic": "Overview & History",
+        "sect": "Nyingma",
+        "era": "1697 AD",
+        "address": "Pelling Ridge, West Sikkim",
+        "timings": "7:00 AM – 5:00 PM daily",
+        "keywords": ["sanga choeling", "sangachoeling", "guhyamantra", "chenrezig", "glass skywalk", "pelling", "nyingma"],
+        "text": """Sanga Choeling Monastery ('The Island of the Guhyamantra / Secret Teachings') was founded in 1697 AD by pioneer saint Lhatsun Namkha Jigme.
+It is the second oldest monastery in Sikkim, perched atop a scenic pine ridge at 2,150 meters altitude directly opposite Pemayangtse.
+It is accessed by a 40-minute walking trail through lush woods and is adjacent to the iconic Chenrezig Glass Skywalk offering panoramic vistas of Mount Kanchenjunga."""
+    },
+
+    # Labrang Monastery
+    {
+        "monastery": "Labrang Monastery",
+        "monastery_slug": "labrang-monastery",
+        "topic": "Overview & Unique Octagonal Architecture",
+        "sect": "Nyingma",
+        "era": "1814 AD",
+        "address": "Tumlong, North Sikkim",
+        "timings": "7:00 AM – 5:00 PM daily",
+        "keywords": ["labrang", "octagonal", "tumlong", "north sikkim", "nyingma", "phodong", "chogyal"],
+        "text": """Labrang Monastery ('The Lama's Palace') was established in 1814 AD near Tumlong, the third historic royal capital of Sikkim.
+It belongs to the Nyingma order and is globally renowned for its unique three-storied octagonal stone architecture with painted woodwork.
+It houses priceless collections of ancient Tibetan Buddhist manuscripts, thangka wall murals, and sacred ritual vessels."""
+    },
+
     # General Topic: Sikkim Capital & Districts
     {
         "monastery": "Sikkim Overview",

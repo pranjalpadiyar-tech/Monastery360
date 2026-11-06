@@ -5,6 +5,45 @@
  */
 
 const { z } = require('zod');
+const { MASTER_KNOWLEDGE } = require('../data/masterHeritageKnowledge');
+
+// Direct Concept Dictionary mapping Hindi and English terms to verified Wikipedia article titles
+const CONCEPT_WIKI_MAP = [
+  { match: /\b(red\s*panda|lal\s*panda|state\s*animal|rajya\s*pashu)\b/i, title: 'Red panda' },
+  { match: /\b(blood\s*pheasant|chilim|state\s*bird|rajya\s*pakshi)\b/i, title: 'Blood pheasant' },
+  { match: /\b(dendrobium\s*nobile|noble\s*orchid|state\s*flower|rajya\s*phool)\b/i, title: 'Dendrobium nobile' },
+  { match: /\b(rhododendron\s*niveum|state\s*tree|rajya\s*ped|buransh)\b/i, title: 'Rhododendron niveum' },
+  { match: /\b(copper\s*mahseer|katley|state\s*fish|rajya\s*machhli)\b/i, title: 'Copper mahseer' },
+  { match: /\b(chogyal|namgyal\s*dynasty|phuntsog\s*namgyal)\b/i, title: 'Chogyal' },
+  { match: /\b(accession\s*of\s*sikkim|bharat\s*ka\s*hissa|join\s*india)\b/i, title: '1975 Sikkimese monarchy referendum' },
+  { match: /\b(districts?\s*of\s*sikkim|kitne\s*jile)\b/i, title: 'Districts of Sikkim' },
+  { match: /\b(kanchenjunga|khangchendzonga)\b/i, title: 'Kangchenjunga' },
+  { match: /\b(gurudongmar)\b/i, title: 'Gurudongmar Lake' },
+  { match: /\b(tsomgo|changu)\b/i, title: 'Lake Tsomgo' },
+  { match: /\b(khecheopalri)\b/i, title: 'Khecheopalri Lake' },
+  { match: /\b(nathu\s*la)\b/i, title: 'Nathu La' },
+  { match: /\b(rabdentse)\b/i, title: 'Rabdentse' },
+  { match: /\b(teesta)\b/i, title: 'Teesta River' },
+  { match: /\b(temi\s*tea)\b/i, title: 'Temi Tea Garden' },
+  { match: /\b(lepcha)\b/i, title: 'Lepcha people' },
+  { match: /\b(bhutia)\b/i, title: 'Bhutia' },
+  { match: /\b(bhumchu)\b/i, title: 'Bhumchu' },
+  { match: /\b(sangtok\s*palri|zandog\s*palri)\b/i, title: 'Zangdok Palri' },
+  { match: /\b(dubdi)\b/i, title: 'Dubdi Monastery' },
+  { match: /\b(pemayangtse)\b/i, title: 'Pemayangtse Monastery' },
+  { match: /\b(tashiding)\b/i, title: 'Tashiding Monastery' },
+  { match: /\b(rumtek)\b/i, title: 'Rumtek Monastery' },
+  { match: /\b(enchey)\b/i, title: 'Enchey Monastery' },
+  { match: /\b(ralang)\b/i, title: 'Ralang Monastery' },
+  { match: /\b(phodong)\b/i, title: 'Phodong Monastery' },
+  { match: /\b(labrang)\b/i, title: 'Labrang Monastery, Sikkim' },
+  { match: /\b(lingdum|ranka)\b/i, title: 'Ranka Monastery' },
+  { match: /\b(padmasambhava|guru\s*rinpoche)\b/i, title: 'Padmasambhava' },
+  { match: /\b(dalai\s*lama)\b/i, title: '14th Dalai Lama' },
+  { match: /\b(four\s*noble\s*truths|char\s*aarya\s*satya)\b/i, title: 'Four Noble Truths' },
+  { match: /\b(noble\s*eightfold\s*path|ashtangik\s*marg)\b/i, title: 'Noble Eightfold Path' },
+  { match: /\b(khangchendzonga\s*national\s*park)\b/i, title: 'Khangchendzonga National Park' }
+];
 
 // Comprehensive Hindi / English / Hinglish Stop Words for cleaning search queries
 const STOP_WORDS = new Set([
@@ -13,6 +52,7 @@ const STOP_WORDS = new Set([
   'hoon', 'chahiye', 'akele', 'sath', 'se', 'me', 'mein', 'par', 'ke', 'ki', 'ko', 'ka', 'kaun',
   'kaunsa', 'kaunsi', 'kitna', 'kitni', 'kitne', 'milta', 'milti', 'karna', 'karein', 'krna', 'aur',
   'ye', 'yeh', 'wo', 'woh', 'bhi', 'mera', 'meri', 'mere', 'apna', 'apni', 'apne', 'kuch', 'sabse',
+  'tum', 'tumhara', 'tumhe', 'aap', 'aapka', 'aapki', 'the', 'tha', 'thi', 'pehla', 'pehle',
   'what', 'is', 'are', 'was', 'were', 'when', 'where', 'who', 'why', 'how', 'can', 'could', 'should',
   'would', 'does', 'do', 'did', 'in', 'on', 'at', 'to', 'for', 'with', 'about', 'tell', 'me', 'please',
   'there', 'any', 'the', 'a', 'an', 'and', 'or', 'of', 'by', 'from'
@@ -83,10 +123,79 @@ Response:`;
 // 2. Live Web Encyclopedia Knowledge Fetcher
 async function fetchLiveWebAnswer(question) {
   try {
+    const qLower = question.toLowerCase().trim();
+    const isHindi = ['kya', 'hai', 'hain', 'kahan', 'kaise', 'batao', 'kisne', 'bana', 'kab', 'kitna', 'kon'].some((w) => qLower.includes(w));
+
+    // A. Check direct concept mapping for exact Wikipedia article title
+    let targetTitle = null;
+    for (const entry of CONCEPT_WIKI_MAP) {
+      if (entry.match.test(qLower)) {
+        targetTitle = entry.title;
+        break;
+      }
+    }
+
+    if (targetTitle) {
+      const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(targetTitle)}`;
+      const summaryRes = await fetch(summaryUrl, {
+        headers: { 'User-Agent': 'Monastery360Heritage/2.0 (contact@monastery360.org)' },
+        signal: AbortSignal.timeout(3500)
+      });
+      if (summaryRes.ok) {
+        const summaryData = await summaryRes.json();
+        if (summaryData.extract && summaryData.extract.length > 25) {
+          const pageUrl = summaryData.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(targetTitle)}`;
+          return {
+            answer: summaryData.extract,
+            sources: [
+              {
+                title: `Wikipedia Live Knowledge: ${targetTitle}`,
+                url: pageUrl,
+                sourceType: 'Real-Time Open Encyclopedia'
+              }
+            ]
+          };
+        }
+      }
+    }
+
+    // B. Search Hindi Wikipedia if Hindi terms are present
+    if (isHindi) {
+      const cleaned = question.replace(/[?!.,;]/g, '').trim();
+      const hiSearchUrl = `https://hi.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleaned)}&utf8=&format=json`;
+      try {
+        const hiRes = await fetch(hiSearchUrl, {
+          headers: { 'User-Agent': 'Monastery360Heritage/2.0 (contact@monastery360.org)' },
+          signal: AbortSignal.timeout(3000)
+        });
+        if (hiRes.ok) {
+          const hiData = await hiRes.json();
+          const results = hiData?.query?.search || [];
+          if (results.length > 0 && results[0].snippet) {
+            const cleanSnippet = results[0].snippet.replace(/<[^>]*>/g, '');
+            if (cleanSnippet.length > 30) {
+              return {
+                answer: `${results[0].title}:\n${cleanSnippet}`,
+                sources: [
+                  {
+                    title: `हिन्दी विकिपीडिया: ${results[0].title}`,
+                    url: `https://hi.wikipedia.org/wiki/${encodeURIComponent(results[0].title)}`,
+                    sourceType: 'Hindi Wikipedia Live'
+                  }
+                ]
+              };
+            }
+          }
+        }
+      } catch (e) {
+        // Fall back to English
+      }
+    }
+
+    // C. Search English Wikipedia
     const keywords = extractSearchKeywords(question);
     if (!keywords || keywords.length < 2) return null;
 
-    // Search Wikipedia
     const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(keywords)}&utf8=&format=json`;
     const searchRes = await fetch(searchUrl, {
       headers: { 'User-Agent': 'Monastery360Heritage/2.0 (contact@monastery360.org)' },
@@ -152,9 +261,22 @@ function resolveDomainReasoning(question, monasteryRecord = null) {
   const q = question.toLowerCase().trim();
   const isHindi = [
     'kya', 'hai', 'hain', 'kahan', 'kaise', 'batao', 'kisne', 'bana', 'kab', 'kitna', 'kon',
+    'kaun', 'the', 'tha', 'thi', 'aur', 'pehla', 'pehle', 'kisko', 'jile', 'rajya',
     'lagta', 'sakte', 'tum', 'pehne', 'khana', 'bhasha', 'mausam', 'barish', 'jaana', 'rahega',
     'chahiye', 'hota', 'hoti', 'karo', 'mujhe', 'hum'
   ].some((w) => q.includes(w));
+
+  // --- 0. Master Knowledge Base Exact Match ---
+  for (const item of MASTER_KNOWLEDGE) {
+    const keywordMatch = item.keywords.some((k) => q.includes(k));
+    const patternMatch = item.patterns.some((p) => p.test(q));
+    if (keywordMatch || patternMatch) {
+      return {
+        answer: isHindi ? item.answer_hi : item.answer_en,
+        sources: [{ title: item.topic, topic: item.topic }]
+      };
+    }
+  }
 
   // --- A. Identity & Creator ---
   if (['who created you', 'who made you', 'tumhe kisne banaya', 'tumhe kisne create kiya', 'developer', 'creator'].some((p) => q.includes(p))) {
