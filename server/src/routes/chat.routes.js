@@ -44,31 +44,28 @@ async function fetchRealtimeWeather(location = 'Gangtok') {
 // Clean and normalize queries for live search engines
 function cleanSearchQuery(query) {
   let q = query.trim().replace(/[?!.,;]/g, '');
-
-  // Detect common Hindi/Hinglish patterns
   const lower = q.toLowerCase();
 
-  if (lower.includes('capital') && lower.includes('sikkim')) {
-    return 'Capital of Sikkim';
-  }
-  if (lower.includes('rajdhani') && lower.includes('sikkim')) {
-    return 'Gangtok';
-  }
-  if (lower.includes('height of kanchenjunga') || lower.includes('kanchenjunga unchai')) {
-    return 'Kangchenjunga';
-  }
-  if (lower.includes('oldest monastery') || lower.includes('sabse purana')) {
-    return 'Dubdi Monastery';
-  }
-  if (lower.includes('how to reach') || lower.includes('kaise jaye') || lower.includes('kaise pahunche')) {
-    return 'Transport in Sikkim';
-  }
-  if (lower.includes('history of sikkim') || lower.includes('sikkim ka itihas')) {
-    return 'History of Sikkim';
-  }
+  if (lower.includes('capital') && lower.includes('sikkim')) return 'Capital of Sikkim';
+  if (lower.includes('rajdhani') && lower.includes('sikkim')) return 'Gangtok';
+  if (lower.includes('bhasha') || lower.includes('language')) return 'Languages of Sikkim';
+  if (lower.includes('khana') || lower.includes('food') || lower.includes('dish')) return 'Sikkimese cuisine';
+  if (lower.includes('height of kanchenjunga') || lower.includes('kanchenjunga unchai')) return 'Kangchenjunga';
+  if (lower.includes('oldest monastery') || lower.includes('sabse purana')) return 'Dubdi Monastery';
+  if (lower.includes('how to reach') || lower.includes('kaise jaye') || lower.includes('kaise pahunche')) return 'Transport in Sikkim';
+  if (lower.includes('history of sikkim') || lower.includes('sikkim ka itihas')) return 'History of Sikkim';
+  if (lower.includes('bhumchu')) return 'Bhumchu';
+  if (lower.includes('sangtok palri') || lower.includes('zandog palri')) return 'Zangdok Palri';
+  if (lower.includes('chhogyal')) return 'Chhogyal';
+  if (lower.includes('14th dalai lama') || lower.includes('dalai lama')) return '14th Dalai Lama';
+  if (lower.includes('gautam buddha') || lower.includes('buddha')) return 'Gautama Buddha';
+  if (lower.includes('khecheopalri')) return 'Khecheopalri Lake';
+  if (lower.includes('gurudongmar')) return 'Gurudongmar Lake';
+  if (lower.includes('tsomgo') || lower.includes('changu')) return 'Lake Tsomgo';
+  if (lower.includes('rabdentse')) return 'Rabdentse';
 
   // Remove generic query prefixes
-  q = q.replace(/^(what is|who is|tell me about|explain|kya hai|kahan hai|kaise|batao|bataiye)\s+/i, '');
+  q = q.replace(/^(what is|who is|tell me about|explain|kya hai|kahan hai|kaise|batao|bataiye|kon hai|kisi ne)\s+/i, '');
   return q.trim();
 }
 
@@ -86,28 +83,36 @@ async function searchWebRealtime(rawQuery) {
 
     if (searchRes.ok) {
       const searchData = await searchRes.json();
-      const firstResult = searchData?.query?.search?.[0];
-      if (firstResult && firstResult.title) {
-        // Fetch real-time summary extract
-        const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(firstResult.title)}`;
-        const summaryRes = await fetch(summaryUrl, {
-          headers: { 'User-Agent': 'Monastery360/2.0 (heritage@monastery360.org)' },
-          signal: AbortSignal.timeout(3500)
-        });
+      const results = searchData?.query?.search || [];
+      if (results.length > 0) {
+        // Find result that has keyword overlap with cleaned query
+        const queryTokens = cleaned.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+        const topResult = results.find(r => {
+          const tLower = r.title.toLowerCase();
+          return queryTokens.some(tok => tLower.includes(tok));
+        }) || (queryTokens.length <= 1 ? results[0] : null);
 
-        if (summaryRes.ok) {
-          const summaryData = await summaryRes.json();
-          if (summaryData.extract && summaryData.extract.length > 30) {
-            return {
-              answer: summaryData.extract,
-              sources: [
-                {
-                  title: summaryData.title,
-                  url: summaryData.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(summaryData.title)}`,
-                  sourceType: 'Live Wikipedia Real-Time Knowledge'
-                }
-              ]
-            };
+        if (topResult) {
+          const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topResult.title)}`;
+          const summaryRes = await fetch(summaryUrl, {
+            headers: { 'User-Agent': 'Monastery360/2.0 (heritage@monastery360.org)' },
+            signal: AbortSignal.timeout(3500)
+          });
+
+          if (summaryRes.ok) {
+            const summaryData = await summaryRes.json();
+            if (summaryData.extract && summaryData.extract.length > 30) {
+              return {
+                answer: summaryData.extract,
+                sources: [
+                  {
+                    title: summaryData.title,
+                    url: summaryData.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(summaryData.title)}`,
+                    sourceType: 'Live Wikipedia Real-Time Knowledge'
+                  }
+                ]
+              };
+            }
           }
         }
       }
@@ -140,6 +145,7 @@ async function searchWebRealtime(rawQuery) {
 // Grounded answer generator matching exact query intent
 function matchGroundedIntent(question, monastery) {
   const q = question.toLowerCase().trim();
+  const isHindi = ['kya', 'hai', 'kahan', 'kaise', 'batao', 'kisne', 'bana', 'kab', 'kitna', 'kon', 'lagta', 'sakte', 'tum', 'pehne', 'khana', 'bhasha'].some(w => q.includes(w));
 
   // 0. Conversational: Capabilities ("tum kya kar sakte ho", "what can you do", "help")
   const isCapabilitiesQuery = [
@@ -150,15 +156,14 @@ function matchGroundedIntent(question, monastery) {
   ].some(phrase => q.includes(phrase));
 
   if (isCapabilitiesQuery) {
-    const isHindi = ['tum', 'kya', 'ho', 'kaun', 'karo', 'madad', 'apna', 'skte', 'sakte'].some(w => q.includes(w));
     if (isHindi) {
       return {
-        answer: `Tashi Delek! 🙏 Main Monastery360 ka Dedicated AI Heritage Guide hoon — Sikkim ke pavitra Buddhist monasteries aur digital cultural preservation ke liye banaya gaya hoon.\n\nMain aapki in sabhi cheezon me madad kar sakta hoon:\n\n🏛️ 1. Monasteries ki Puri Jankari:\n• Sikkim ke 10+ pramukh monasteries (Dubdi 1701 AD, Tashiding 1641 AD, Pemayangtse 1705 AD, Sanga Choeling 1697 AD, Rumtek 1734/1966 AD, Enchey 1840 AD, Ralang, Phodong, Labrang, Lingdum) ka itihas, founding lamas, Chhogyal rajvansh, aur Nyingma/Kagyu sampradaya.\n\n🎭 2. Sacred Cham Mask Dances & Festivals:\n• Bhumchu holy water ceremony (Tashiding), Saga Dawa, Pang Lhabsol (Kanchenjunga worship), Detor Cham, Singhe Chaam (Snow Lion dance), aur Losar mask dances.\n\n🌤️ 3. Real-Time Mountain Weather (Live API):\n• Gangtok, Pelling, Yuksom, Namchi, aur Mangan ka live temperature, humidity, wind, aur yatra advisory. (Jaise: "Gangtok weather kaisa hai?")\n\n🗺️ 4. Pilgrimage Circuits & Travel Guide:\n• Western Sacred Circuit (88 km), East Royal Trail, North Corridor, kaise pahunche (Bagdogra IXB, Pakyong PYG, NJP railway), road routes, timings, aur visitor rules.\n\n📜 5. Digital Archives & Rare Relics:\n• Sangtok Palri (7-tiered wooden celestial palace), ancient xylograph manuscripts, thangka paintings, aur Wikimedia Commons historical photos.\n\n🌐 6. Real-Time Internet Search:\n• Agar aap Sikkim, Himalayas ya Buddhism se juda koi naya sawaal puchte hain, to main Wikipedia aur live web se real-time authentic answers dhoondh kar batata hoon!\n\nAap mujhse Hindi, English, ya Nepali me koi bhi sawaal puch sakte hain!`,
+        answer: `Tashi Delek! 🙏 Main Monastery360 ka Dedicated AI Heritage Guide hoon — Sikkim ke pavitra Buddhist monasteries aur digital cultural preservation ke liye banaya gaya hoon.\n\nMain aapki in sabhi cheezon me madad kar sakta hoon:\n\n🏛️ 1. Monasteries ki Puri Jankari:\n• Sikkim ke 10+ monasteries (Dubdi 1701 AD, Tashiding 1641 AD, Pemayangtse 1705 AD, Sanga Choeling 1697 AD, Rumtek 1734/1966 AD, Enchey 1840 AD, Ralang, Phodong, Labrang, Lingdum) ka itihas, lamas, timing, aur sects.\n\n🎭 2. Sacred Cham Mask Dances & Festivals:\n• Bhumchu holy water ceremony, Saga Dawa, Pang Lhabsol (Kanchenjunga puja), Detor Cham, aur Losar mask dances.\n\n🌤️ 3. Real-Time Mountain Weather (Live API):\n• Gangtok, Pelling, Yuksom, Namchi, aur Mangan ka live temperature aur weather advisory. (Jaise: "Gangtok weather kaisa hai?")\n\n🗺️ 4. Pilgrimage Circuits & Travel Guide:\n• Western Sacred Circuit (88 km), East Trail, North Corridor, airport/railway routes, aur permits.\n\n📜 5. Digital Archives & Rare Relics:\n• Sangtok Palri wooden palace, ancient manuscripts, thangka art, aur historical photos.\n\n🌐 6. Real-Time Internet Search:\n• Sikkim ya Buddhism se juda koi bhi naya sawaal ho, main live web se direct answer khoj kar batata hoon!\n\nAap mujhse Hindi ya English me koi bhi sawaal puch sakte hain!`,
         sources: [{ title: 'Monastery360 AI Assistant Capabilities', topic: 'Platform Capabilities & Guide' }]
       };
     } else {
       return {
-        answer: `Tashi Delek! 🙏 I am the Monastery360 AI Heritage & Travel Guide, dedicated to Sikkim's sacred Buddhist monasteries and digital cultural preservation.\n\nHere is what I can do for you:\n\n🏛️ 1. Complete Monastery Chronicles:\n• Authentic history, founding eras, royal land grants, and lineage details for Sikkim's 10+ monasteries (Dubdi 1701 AD, Tashiding 1641 AD, Pemayangtse 1705 AD, Sanga Choeling 1697 AD, Rumtek 1734/1966 AD, Enchey 1840 AD, Ralang, Phodong, Labrang, Lingdum).\n\n🎭 2. Sacred Cham Mask Dances & Festivals:\n• Sacred celebrations including Bhumchu (holy water vase divination), Saga Dawa, Pang Lhabsol (worship of Mount Kanchenjunga), Detor Cham, and Losar.\n\n🌤️ 3. Real-Time Himalayan Weather Telemetry:\n• Live weather, temperature, humidity, and travel advisories for Gangtok, Pelling, Yuksom, Namchi, and Mangan via Open-Meteo & wttr.in APIs.\n\n🗺️ 4. Pilgrimage Circuits & Travel Navigation:\n• Western Sacred Circuit (88 km), East Royal Trail, North Corridor, nearest airports (Pakyong PYG, Bagdogra IXB), railway hubs (NJP), road routes, and etiquette.\n\n📜 5. Digital Sacred Archives:\n• Exploration of the 7-tiered Sangtok Palri wooden palace, ancient woodblock xylographs, silk thangkas, and Wikimedia Commons open datasets.\n\n🌐 6. Live Web & Encyclopedia Intelligence:\n• Real-time search across live internet databases and Wikipedia for any mountain, Buddhist master, or Himalayan heritage query.\n\nFeel free to ask me questions in English, हिन्दी, or नेपाली!`,
+        answer: `Tashi Delek! 🙏 I am the Monastery360 AI Heritage & Travel Guide, dedicated to Sikkim's sacred Buddhist monasteries and digital cultural preservation.\n\nHere is what I can do for you:\n\n🏛️ 1. Complete Monastery Chronicles:\n• Authentic history, founding eras, royal land grants, and lineage details for Sikkim's 10+ monasteries (Dubdi, Tashiding, Pemayangtse, Sanga Choeling, Rumtek, Enchey, Ralang, Phodong, Labrang, Lingdum).\n\n🎭 2. Sacred Cham Mask Dances & Festivals:\n• Sacred celebrations including Bhumchu holy water divination, Saga Dawa, Pang Lhabsol, Detor Cham, and Losar.\n\n🌤️ 3. Real-Time Himalayan Weather Telemetry:\n• Live weather, temperature, humidity, and travel advisories for Gangtok, Pelling, Yuksom, Namchi, and Mangan.\n\n🗺️ 4. Pilgrimage Circuits & Travel Navigation:\n• Western Sacred Circuit (88 km), East Royal Trail, North Corridor, airport/railway connectivity, and rules.\n\n📜 5. Digital Sacred Archives:\n• Exploration of the 7-tiered Sangtok Palri wooden palace, ancient woodblock xylographs, and open photo datasets.\n\n🌐 6. Live Web & Encyclopedia Intelligence:\n• Real-time search across live internet databases and Wikipedia for any mountain, Buddhist master, or Himalayan query.\n\nFeel free to ask me questions in English, हिन्दी, or नेपाली!`,
         sources: [{ title: 'Monastery360 AI Assistant Capabilities', topic: 'Platform Capabilities & Guide' }]
       };
     }
@@ -202,6 +207,38 @@ function matchGroundedIntent(question, monastery) {
     };
   }
 
+  // 0.4 Conversational: Language Proficiency ("kya tum hindi bolte ho", "do you speak hindi")
+  if (q.includes('hindi bol') || q.includes('speak hindi') || q.includes('hindi aati') || q.includes('bhasha me baat') || q.includes('speak english')) {
+    return {
+      answer: `हाँ बिल्कुल! मैं हिन्दी, English और नेपाली (Nepali) तीनों भाषाओं में बात कर सकता हूँ। 🙏\n\nआप मुझसे बेझिझक हिन्दी में सिक्किम के किसी भी मठ (Monastery), इतिहास, घूमने की जगहों, मौसम (Live Weather), यात्रा मार्गों या त्योहारों के बारे में पूछ सकते हैं। आप क्या जानना चाहते हैं?`,
+      sources: [{ title: 'Monastery360 Multilingual Assistant', topic: 'Language Support' }]
+    };
+  }
+
+  // 0.5 Places to visit in Sikkim ("sikkim me ghumne ki jagah", "places to visit")
+  if (q.includes('ghumne ki jagah') || q.includes('ghumne') || q.includes('kahan ghoome') || q.includes('places to visit') || q.includes('tourist place') || q.includes('sightseeing') || q.includes('attractions')) {
+    return {
+      answer: `सिक्किम में घूमने के सर्वश्रेष्ठ पर्यटन स्थल (Top Places to Visit in Sikkim):\n\n🏔️ 1. पश्चिम सिक्किम (West Sikkim - आध्यात्मिक हृदयस्थल):\n• पेमायांगत्से मठ (Pemayangtse Monastery) और 7-मंजिला सांगतोक पालरी\n• दुबदी मठ (Dubdi Monastery - 1701 ई., सबसे पहला मठ) और युक्सोम\n• ताशीदिंग मठ (Tashiding Monastery - भूमचू जल भविष्यवाणी)\n• चेनरीजिग ग्लास स्काईवॉक और सांगा चोलिंग मठ\n• खेचोपलरी पवित्र इच्छा-पूर्ति झील (Wish-fulfilling Lake)\n• रबदेंत्से प्राचीन राजमहल के खंडहर (Rabdentse Ruins)\n\n🌸 2. पूर्व सिक्किम (East Sikkim):\n• गंगटोक राजधानी और रोप-वे (Gangtok Cable Car)\n• रुमटेक मठ (Rumtek Dharma Chakra Centre)\n• सोमगो झील (Tsomgo / Changu Lake) और नाथू ला दर्रा (Nathu La Pass)\n• एनचेय मठ (Enchey Monastery) और बानझाकरी वॉटरफॉल\n\n🛕 3. दक्षिण सिक्किम (South Sikkim):\n• बुद्ध पार्क रवंगला (130-फीट विशाल बुद्ध प्रतिमा)\n• नामची चार धाम (Siddhesvara Dhaam) और समद्रुपत्से पहाड़ी\n• रालांग मठ (Palchen Chosling Monastery)\n\n❄️ 4. उत्तर सिक्किम (North Sikkim):\n• गुरुडोंगमार पवित्र झील (5,430 मीटर ऊँचाई)\n• युमथांग फूलों की घाटी (Yumthang Valley of Flowers)\n• फोडोंग और लाब्रांग अष्टकोणीय मठ`,
+      sources: [{ title: 'Sikkim Tourism Circuit Guide', topic: 'Destinations & Sightseeing' }]
+    };
+  }
+
+  // 0.6 Homestays & Stays ("kahan ruke", "homestay")
+  if (q.includes('homestay') || q.includes('hotel') || q.includes('kahan ruke') || q.includes('kahan thahre') || q.includes('stay options')) {
+    return {
+      answer: `सिक्किम में ठहरने के बेहतरीन विकल्प (Homestays & Accommodation):\n\n🏡 पारंपरिक विलेज होमस्टे (Eco Homestays):\n• युक्सोम (Yuksom): युक्सोम विलेज होमस्टे और कंचनजंगा बेस कैंप लॉज (स्थानीय जैविक भोजन और चूल्हा अनुभव)।\n• पेलिंग (Pelling): दारप विलेज होमस्टे और पेमायांगत्से हेरिटेज होमस्टे (पहाड़ों के विहंगम दृश्य)।\n• रुमtek (Rumtek): मार्टम विलेज रिट्रीट और रुमटेक ऑर्गेनिक कॉटेज।\n• केवजिंग (Kewzing, रवंगla): शांतिपूर्ण बौद्ध समुदाय होमस्टे।\n\nहोटल बुकिंग के लिए गंगटोक (एमजी मार्ग) और पेलिंग में हर बजट (₹1,500 से ₹6,000/रात) के होटल उपलब्ध हैं।`,
+      sources: [{ title: 'Sikkim Eco-Tourism & Homestays Registry', topic: 'Community Accommodation' }]
+    };
+  }
+
+  // 0.7 Budget & Trip Cost ("kitna kharcha hoga", "budget")
+  if (q.includes('budget') || q.includes('kharcha') || q.includes('kitna kharch') || q.includes('trip cost')) {
+    return {
+      answer: `सिक्किम 4-5 दिन की यात्रा का अनुमानित बजट (Approximate Trip Budget):\n\n• बजट यात्री (Budget Solo/Backpacker): ₹2,000 - ₹2,500 प्रतिदिन (शेयर्ड जीप, विलेज होमस्टे, लोकल कैफे भोजन)।\n• आरामदायक यात्रा (Mid-Range Couple/Family): ₹4,000 - ₹6,000 प्रतिदिन (प्राइवेट कैब, 3-स्टार होटल, दर्शनीय स्थल टिकट)।\n• कुल 5-दिन का खर्च (सिलीगुड़ी से सिलीगुड़ी): लगभग ₹15,000 से ₹25,000 प्रति व्यक्ति।`,
+      sources: [{ title: 'Sikkim Travel Cost Estimates', topic: 'Travel Budgeting' }]
+    };
+  }
+
   // 1. Time / Date queries
   if (q.includes('current time') || q.includes('time kya') || q.includes('samay kya') || q.includes('aaj ki date') || q.includes('today date')) {
     const now = new Date();
@@ -213,97 +250,153 @@ function matchGroundedIntent(question, monastery) {
     };
   }
 
-  // 2. Specific Monastery checks
+  // 2. Languages of Sikkim
+  if (q.includes('bhasha') || q.includes('language') || q.includes('boli')) {
+    if (isHindi) {
+      return {
+        answer: `सिक्किम में मुख्य रूप से ये भाषाएँ बोली जाती हैं:\n\n1. नेपाली (Nepali): सिक्किम की सबसे व्यापक रूप से बोली जाने वाली संपर्क भाषा (Lingua Franca) है।\n2. भूटिया (Sikkimese / Bhutia): भूटिया समुदाय और बौद्ध मठों की पारंपरिक भाषा।\n3. लेप्चा (Lepcha): सिक्किम के मूल आदिवासियों (Indigenous Lepchas) की भाषा।\n4. अंग्रेज़ी (English): सरकारी और आधिकारिक कामकाज की मुख्य भाषा।\n5. हिन्दी (Hindi): पर्यटन और बाज़ारों में व्यापक रूप से समझी और बोली जाती है।`,
+        sources: [{ title: 'Languages of Sikkim Register', topic: 'Sikkim Linguistic Demographics' }]
+      };
+    } else {
+      return {
+        answer: `The primary languages spoken in Sikkim are:\n• Nepali: The most widely spoken lingua franca across the state.\n• Sikkimese (Bhutia/Lhopo): Spoken by the Bhutia monastic and royal community.\n• Lepcha: Spoken by the indigenous native Lepcha tribe.\n• English: The official language of state administration and education.\n• Hindi: Widely understood and spoken in tourism hubs and markets.`,
+        sources: [{ title: 'Languages of Sikkim Register', topic: 'Sikkim Linguistic Demographics' }]
+      };
+    }
+  }
+
+  // 3. Food and Cuisine of Sikkim
+  if (q.includes('khana') || q.includes('food') || q.includes('cuisine') || q.includes('dish') || q.includes('bhojan') || q.includes('momos') || q.includes('thukpa')) {
+    if (isHindi) {
+      return {
+        answer: `सिक्किम का प्रसिद्ध पारंपरिक भोजन (Local Cuisine):\n\n🥟 1. मोमोज़ (Momos): स्टीम्ड या फ्राइड डंपलिंग्स, जो तीखी लाल मिर्च (Dalle Khursani) की चटनी के साथ परोसे जाते हैं।\n🍜 2. थुकपा (Thukpa): गर्म और स्वादिष्ट तिब्बती नूडल सूप, जो ठंडे पहाड़ों में बहुत लोकप्रिय है।\n🥬 3. गुंद्रुक और सिंकी (Gundruk & Sinki): किण्वित (fermented) हरी पत्तेदार सब्ज़ियों का पौष्टिक सूप।\n🧀 4. छुर्पी (Chhurpi): याक के दूध से बना पारंपरिक पनीर (नरम सूप के रूप में या सख्त चबाने योग्य)।\n🌾 5. सेल रोटी (Sel Roti): पारंपरिक नेपाली कुरकुरा चावल का छल्ला (त्योहारों का व्यंजन)।\n🫘 6. किनेमा (Kinema): सोयाबीन से बनी स्वादिष्ट पारंपरिक डिश।\n🍶 7. तोंगबा (Tongba): गर्म पानी डालकर बांस की नली से पिया जाने वाला पारंपरिक बाजरे का पेय।`,
+        sources: [{ title: 'Sikkimese Traditional Culinary Heritage', topic: 'Food & Cuisine' }]
+      };
+    } else {
+      return {
+        answer: `Famous traditional cuisine of Sikkim:\n• Momos: Steamed dumplings served with fiery Dalle Khursani chili sauce.\n• Thukpa: Warm Himalayan noodle soup with mountain herbs and vegetables.\n• Gundruk & Sinki: Traditional fermented leafy greens soup rich in natural probiotics.\n• Chhurpi: Traditional yak cheese eaten as soup or hard sun-dried blocks.\n• Sel Roti: Crispy, ring-shaped sweet rice bread prepared during festivals.\n• Kinema: Fermented soybean curry served with steaming rice.\n• Tongba: Warm fermented millet beverage sipped through a bamboo straw.`,
+        sources: [{ title: 'Sikkimese Traditional Culinary Heritage', topic: 'Food & Cuisine' }]
+      };
+    }
+  }
+
+  // 4. Entry Fee / Tickets
+  if (q.includes('ticket') || q.includes('entry fee') || q.includes('charges') || q.includes('paise') || q.includes('fee kitni') || q.includes('kitna lagega')) {
+    return {
+      answer: `सिक्किम के बौद्ध मठों में प्रवेश शुल्क (Entry Fee Information):\n\n• अधिकांश मठों में प्रवेश बिल्कुल निःशुल्क (FREE) है।\n• रुमटेक (Rumtek) और पेमायांगत्से (Pemayangtse) जैसे कुछ बड़े ऐतिहासिक मठों में केवल ₹10 से ₹20 का एक प्रतीकात्मक रखरखाव दान/टिकट (nominal maintenance token) लिया जाता है।\n• मठ परिसर में मक्खन के दीये (Butter Lamps) जलाने या मोनेस्ट्री ट्रस्ट में दान देना पूरी तरह से स्वैच्छिक (voluntary) है।`,
+      sources: [{ title: 'Sikkim Tourism Monastic Visitor Tariff', topic: 'Entry Regulations' }]
+    };
+  }
+
+  // 5. Dress Code and Photography Etiquette
+  if (q.includes('dress code') || q.includes('kya pehne') || q.includes('clothes') || q.includes('photo') || q.includes('photography') || q.includes('camera') || q.includes('video')) {
+    return {
+      answer: `पवित्र मठों के लिए ड्रेस कोड और फोटोग्राफी नियम (Visitor Etiquette):\n\n👕 1. वस्त्र (Dress Code): शालीन कपड़े पहनें जो कंधों और घुटनों को ढकते हों। स्लीवलेस और शॉर्ट्स पहनकर गर्भगृह में प्रवेश न करें।\n👟 2. जूते और टोपी: प्रार्थना हॉल (Lhakhang) में प्रवेश करने से पहले जूते और टोपी उतार दें।\n📸 3. फोटोग्राफी: बाहरी आंगनों, बगीचों और वास्तुकला की फोटो खींच सकते हैं। मुख्य प्रार्थना हॉल के अंदर और प्राचीन भित्तिचित्रों (murals) पर फ़्लैश फोटोग्राफी सख्त वर्जित है।\n☸️ 4. परिक्रमा (Kora): मठों, स्तूपों और प्रार्थना चक्रों (prayer wheels) की हमेशा घड़ी की सुई की दिशा (clockwise) में परिक्रमा करें।\n🔇 5. शांति: प्रार्थना के दौरान मोबाइल फोन साइलेंट रखें।`,
+      sources: [{ title: 'Sikkim Sacred Sites Visitor Guidelines', topic: 'Cultural Etiquette' }]
+    };
+  }
+
+  // 6. Permits and Formalities
+  if (q.includes('permit') || q.includes('ilp') || q.includes('rap') || q.includes('pass')) {
+    return {
+      answer: `सिक्किम यात्रा परमिट नियम (Permits Guide):\n\n• भारतीय नागरिकों के लिए: गंगटोक, पेलिंग, रुमटेक, युक्सोम, नामची और रवंगला जाने के लिए किसी परमिट की आवश्यकता नहीं है। केवल सीमावर्ती क्षेत्रों (नाथू ला दर्रा, बाबा मंदिर, सोमगो लेक और उत्तरी सिक्किम/गुरुडोंगमार) के लिए प्रोटेक्टेड एरिया परमिट (PAP) चाहिए होता है, जो गंगटोक में रजिस्टर्ड टूर ऑपरेटर द्वारा आसानी से बन जाता है।\n• विदेशी नागरिकों के लिए: सिक्किम में प्रवेश के लिए 30-दिवसीय इनर लाइन परमिट (ILP) अनिवार्य है, जो रंगपो या मेल्ली चेकपोस्ट पर या ऑनलाइन निःशुल्क जारी किया जाता है।`,
+      sources: [{ title: 'Sikkim Tourism Permit Information', topic: 'Travel Permits' }]
+    };
+  }
+
+  // 7. Travel & Logistics
+  if (q.includes('how to reach') || q.includes('kaise jaye') || q.includes('kaise pahunche') || q.includes('airport') || q.includes('railway') || q.includes('station') || q.includes('flight') || q.includes('train')) {
+    return {
+      answer: `How to reach Sikkim (सिक्किम कैसे पहुंचे):\n\n✈️ हवाई मार्ग (By Air):\n• पाकयोंग एयरपोर्ट (PYG): गंगटोक से केवल 30 किमी दूर सिक्किम का अपना घरेलू हवाई अड्डा।\n• बागडोगरा एयरपोर्ट (IXB, सिलीगुड़ी, पश्चिम बंगाल): गंगटोक से 124 किमी दूर, जहाँ से NH10 हाईवे होते हुए 4-5 घंटे में गंगटोक पहुँचा जा सकता है।\n\n🚆 रेल मार्ग (By Rail):\n• न्यू जलपाईगुड़ी (NJP) और सिलीगुड़ी जंक्शन: निकटतम रेलवे स्टेशन (~120 किमी), जो दिल्ली, कोलकाता, मुंबई और गुवाहाटी से सीधे कनेक्टेड हैं।\n\n🚗 सड़क मार्ग (By Road):\n• सिलीगुड़ी और NJP से शेयर्ड जीप (Sumo/Bolero), प्राइवेट टैक्सी और SNT (Sikkim Nationalised Transport) बसें नियमित रूप से चलती हैं।`,
+      sources: [{ title: 'Sikkim Tourism Travel Bureau', topic: 'Transportation & Connectivity' }]
+    };
+  }
+
+  // 8. Best time to visit
+  if (q.includes('best time') || q.includes('kab jana') || q.includes('best season') || q.includes('kab jaye')) {
+    return {
+      answer: `Best Time to Visit Sikkim (सिक्किम घूमने का सबसे अच्छा समय):\n\n🌸 1. बसंत (मार्च से मई): तापमान 12°C से 22°C। यह समय रोडोडेंड्रोन (बुरांश) और आर्किड फूलों के खिलने और मठों के दर्शन के लिए सर्वोत्तम है।\n🍁 2. शरद (अक्टूबर से मध्य-दिसंबर): तापमान 10°C से 18°C। साफ नीला आसमान और कंचनजंगा पर्वत के सबसे भव्य दर्शन होते हैं।\n❄️ 3. सर्दी (दिसंबर अंत से फरवरी): ठंड अधिक होती है, लेकिन एनचेय और रुमटेक के पारंपरिक मुखौटा नृत्य (Cham Festivals) देखने का सबसे अच्छा मौका मिलता है।`,
+      sources: [{ title: 'Sikkim Seasonal Travel Guide', topic: 'Best Travel Seasons' }]
+    };
+  }
+
+  // 9. Kanchenjunga
+  if (q.includes('kanchenjunga') || q.includes('khangchendzonga')) {
+    return {
+      answer: `माउंट कंचनजंगा (Kanchenjunga / Khangchendzonga):\n• विश्व की तीसरी सबसे ऊँची पर्वत चोटी (8,586 मीटर / 28,169 फीट)।\n• सिक्किम की संस्कृति में कंचनजंगा को केवल एक पर्वत नहीं, बल्कि राज्य का सर्वोच्च संरक्षक देवता (Dzo-nga) माना जाता है।\n• धार्मिक मान्यता के अनुसार इस पर्वत में 5 दिव्य खजाने (नमक, सोना-चांदी, पवित्र शास्त्र, हथियार और अनाज) समाहित हैं।\n• प्रतिवर्ष सिक्किम में कंचनजंगा की पूजा के लिए 'पांग ल्हाबसोल' (Pang Lhabsol) का भव्य राजकीय उत्सव मनाया जाता है।`,
+      sources: [{ title: 'Sikkim Cultural Geography', topic: 'Sacred Mountain Khangchendzonga' }]
+    };
+  }
+
+  // 10. Capital of Sikkim
+  if ((q.includes('capital') || q.includes('rajdhani')) && (q.includes('sikkim') || q.length < 35)) {
+    return {
+      answer: `गंगटोक (Gangtok) सिक्किम की राजधानी और सबसे बड़ा शहर है, जो पूर्वी हिमालय में 1,650 मीटर (5,410 फीट) की ऊँचाई पर स्थित है।`,
+      sources: [{ title: 'Survey of Sikkim', topic: 'State Capital Gangtok' }]
+    };
+  }
+
+  // 11. Specific Monasteries Checks
   if (q.includes('rumtek') || (monastery && monastery.slug === 'rumtek-monastery')) {
-    if (q.includes('time') || q.includes('timing') || q.includes('open') || q.includes('hours') || q.includes('samay')) {
-      return {
-        answer: "Rumtek Monastery is open daily from 6:00 AM to 6:00 PM at Rumtek, East Sikkim (737135). Visitors can witness early morning chanting ceremonies between 6:30 AM and 7:30 AM.",
-        sources: [{ title: "Rumtek Visitor Chronicles", topic: "Operating Hours & Timings" }]
-      };
-    }
-    if (q.includes('festival') || q.includes('dance') || q.includes('cham') || q.includes('mask') || q.includes('tyohar')) {
-      return {
-        answer: "Rumtek celebrates three premier sacred festivals with Cham mask dances: Saga Dawa (honouring Buddha's enlightenment), Guru Trungkar Tshechu (birth of Guru Padmasambhava), and Gutor Chham (eve of Tibetan New Year / Losar).",
-        sources: [{ title: "Rumtek Festival Archives", topic: "Sacred Cham Dances" }]
-      };
-    }
-    if (q.includes('who') || q.includes('found') || q.includes('history') || q.includes('built') || q.includes('kisi')) {
-      return {
-        answer: "The original Rumtek Gonpa was founded in 1734 AD by the 4th Chhogyal Gyurmed Namgyal. In 1962, the 16th Gyalwa Karmapa established the present Dharma Chakra Centre after King Sir Tashi Namgyal granted 74 acres of land.",
-        sources: [{ title: "Rumtek Royal Heritage", topic: "Founding and Kagyu Lineage" }]
-      };
-    }
+    return {
+      answer: `रुमटेक मठ (Rumtek Monastery - Dharma Chakra Centre):\n• स्थान: रुमटेक, पूर्व सिक्किम (गंगटोक से 24 किमी)।\n• स्थापना: मूल गोंपा 1734 ईस्वी में चौथे चोग्याल ग्यूरमेद नामग्याल द्वारा बना। 1962-1966 में 16वें ग्यालवा करमापा द्वारा वर्तमान विशाल धर्म चक्र केंद्र स्थापित किया गया।\n• संप्रदाय: कर्मा काग्यू (Karma Kagyu lineage in exile का सर्वोच्च केंद्र)।\n• समय: प्रतिदिन सुबह 6:00 बजे से शाम 6:00 बजे तक।\n• प्रमुख आकर्षण: 16वें करमापा का स्वर्ण स्तूप (Golden Stupa), काग्यू वंशावली के भित्तिचित्र, और कर्म श्री नालंदा उच्च बौद्ध संस्थान।`,
+      sources: [{ title: "Rumtek Royal Heritage", topic: "Dharma Chakra Centre Records" }]
+    };
   }
 
   if (q.includes('enchey') || (monastery && monastery.slug === 'enchey-monastery')) {
-    if (q.includes('festival') || q.includes('cham') || q.includes('dance')) {
-      return {
-        answer: "Enchey Monastery hosts the famous Detor Cham (18th-19th day of 12th lunar month), the rare Singhe Chaam (sacred Snow Lion dance held every 3 years), and Pang Lhabsol with mountain deity rituals.",
-        sources: [{ title: "Enchey Monastic Records", topic: "Detor Cham & Lion Dance" }]
-      };
-    }
     return {
-      answer: "Enchey Monastery ('The Solitary Monastery') was built in 1840 by Lama Druptob Karpo above Gangtok, and rebuilt in 1909-1910 under Sidkeong Tulku. Open daily 6:00 AM - 6:00 PM.",
-      sources: [{ title: "Enchey Heritage Register", topic: "History & Overview" }]
+      answer: `एनचेय मठ (Enchey Monastery - The Solitary Hermitage):\n• स्थान: गंगटोक, पूर्व सिक्किम (गंगटोक शहर के ऊपर पहाड़ी पर)।\n• स्थापना: 1840 ईस्वी में तांत्रिक लामा द्रुपतोब कार्पो द्वारा, तथा 1909-1910 में चोग्याल सिदकियोंग तुलकु द्वारा वर्तमान संरचना का पुनर्निर्माण।\n• संप्रदाय: न्यिंगमा (Nyingma order)।\n• समय: सुबह 6:00 बजे से शाम 6:00 बजे तक।\n• प्रमुख त्योहार: देटोर चाम (Detor Cham मुखौटा नृत्य) और सिंह चाम (दुर्लभ स्नो लायन नृत्य जो हर 3 साल में एक बार होता है)।`,
+      sources: [{ title: "Enchey Monastic Records", topic: "Enchey History & Lion Dance" }]
     };
   }
 
-  if (q.includes('pemayangtse') || (monastery && monastery.slug === 'pemayangtse-monastery')) {
-    if (q.includes('sangtok') || q.includes('zandog') || q.includes('wood') || q.includes('palace')) {
-      return {
-        answer: "Pemayangtse houses the world-famous Sangtok Palri (Zandog Palri), a magnificent seven-tiered hand-carved wooden model depicting Guru Padmasambhava's celestial palace, sculpted over five years by Dungzin Rinpoche.",
-        sources: [{ title: "Pemayangtse Sacred Art", topic: "Sangtok Palri Model" }]
-      };
-    }
+  if (q.includes('pemayangtse') || (monastery && monastery.slug === 'pemayangtse-monastery') || q.includes('sangtok palri') || q.includes('zandog palri')) {
     return {
-      answer: "Pemayangtse Monastery ('Sublime Perfect Lotus') was established in 1705 AD by Chhogyal Chhagdor Namgyal and Lama Khanchhen Rolpai Dorje near Pelling. It is the premier monastery of the Nyingma order in Sikkim.",
-      sources: [{ title: "Pemayangtse Monastic Annals", topic: "Nyingma Headquarters" }]
+      answer: `पेमायांगत्से मठ (Pemayangtse Monastery - Sublime Perfect Lotus):\n• स्थान: पेलिंग, पश्चिम सिक्किम (2,085 मीटर ऊँचाई)।\n• स्थापना: 1705 ईस्वी में चोग्याल छागदोर नामग्याल और लामा खानछेन रोलपाई दोरजे द्वारा स्थापित। यह सिक्किम के न्यिंगमा संप्रदाय का सर्वोच्च मातृ मठ है।\n• विश्वप्रसिद्ध आकर्षण: सांगतोक पालरी (Sangtok Palri / Zandog Palri) — गुरु पद्मसंभव के स्वर्गीय महल का 7-मंजिला अद्भुत लकड़ी का मॉडल, जिसे डुंगजिन रिनपोछे ने अकेले 5 वर्षों में तराशा था।\n• समय: सुबह 8:00 बजे से शाम 5:00 बजे तक।`,
+      sources: [{ title: "Pemayangtse Monastic Annals", topic: "Sangtok Palri & Nyingma Seat" }]
     };
   }
 
-  if (q.includes('tashiding') || (monastery && monastery.slug === 'tashiding-monastery')) {
+  if (q.includes('tashiding') || (monastery && monastery.slug === 'tashiding-monastery') || q.includes('bhumchu')) {
     return {
-      answer: "Tashiding Monastery was founded in 1641 AD on a conical hill chosen by Guru Padmasambhava. It hosts the miraculous annual Bhumchu holy water ceremony and is home to the Chorten Thongwa Rangdrol stupa.",
+      answer: `ताशीदिंग मठ (Tashiding Monastery - The Devoted Central Glory):\n• स्थान: ताशीदिंग, पश्चिम सिक्किम (पवित्र रंगीत और राथोंग नदियों के संगम के ऊपर शंक्वाकार पहाड़ी पर)।\n• स्थापना: 1641 ईस्वी में नगादाक सेम्पा छेंपो द्वारा स्थापित, स्थल को गुरु पद्मसंभव ने तीर चलाकर पवित्र किया था।\n• प्रमुख आकर्षण: 'चोर्टेन थोंगवा रंगडोल' (वह पवित्र स्तूप जिसके केवल दर्शन मात्र से पाप नष्ट हो जाते हैं)।\n• भूमचू उत्सव (Bhumchu Festival): प्रतिवर्ष पहले तिब्बती महीने में यहाँ पवित्र जल कलश को खोला जाता है, जिसके जलस्तर से पूरे सिक्किम और विश्व के भविष्य की भविष्यवाणी की जाती है।`,
       sources: [{ title: "Tashiding Holy Records", topic: "Bhumchu Ceremony & Sacred Stupa" }]
     };
   }
 
-  if (q.includes('dubdi') || (monastery && monastery.slug === 'dubdi-monastery') || q.includes('oldest monastery') || q.includes('pehla monastery')) {
+  if (q.includes('dubdi') || (monastery && monastery.slug === 'dubdi-monastery') || q.includes('oldest monastery') || q.includes('sabse purana') || q.includes('pehla monastery')) {
     return {
-      answer: "Dubdi Monastery ('The Hermitage') is the first and oldest monastery in Sikkim, established in 1701 AD by saint Lhatsun Namkha Jigme during the reign of Chhogyal Phuntsog Namgyal at Yuksom.",
+      answer: `दुबदी मठ (Dubdi Monastery - The Hermitage):\n• स्थान: युक्सोम, पश्चिम सिक्किम (2,100 मीटर ऊँचाई, शाहबलूत और देवदार के घने जंगलों के बीच)।\n• स्थापना: 1701 ईस्वी में संरक्षक संत ल्हात्सुन नामखा जिग्मे द्वारा स्थापित। यह सिक्किम में स्थापित सबसे पहला और सबसे पुराना बौद्ध मठ है।\n• महत्व: युक्सोम ऐतिहासिक राज्याभिषेक स्थल (1642 AD) के ऊपर स्थित है। इसके दो-मंजिला पत्थर के मंदिर में प्राचीन मूर्तियाँ और पांडुलिपियाँ सुरक्षित हैं।`,
       sources: [{ title: "Dubdi Historical Records", topic: "First Monastery in Sikkim (1701 AD)" }]
     };
   }
 
-  // 3. Travel & Logistics
-  if (q.includes('how to reach') || q.includes('kaise jaye') || q.includes('kaise pahunche') || q.includes('airport') || q.includes('railway') || q.includes('station')) {
+  if (q.includes('sanga choeling') || q.includes('sangachoeling')) {
     return {
-      answer: "How to reach Sikkim:\n• Nearest Airport: Pakyong Airport (PYG, 30 km from Gangtok) or Bagdogra (IXB, 124 km, ~4-5 hours drive via NH10).\n• Nearest Railway Station: New Jalpaiguri (NJP) and Siliguri Junction (~120 km from Gangtok).\n• By Road: Regular shared jeeps, private cabs, and Sikkim Nationalised Transport (SNT) buses connect Siliguri/NJP to Gangtok and Pelling.",
-      sources: [{ title: "Sikkim Tourism Travel Bureau", topic: "Transportation & Connectivity" }]
+      answer: `सांगा चोलिंग मठ (Sanga Choeling Monastery):\n• स्थान: पेलिंग, पश्चिम सिक्किम (2,150 मीटर ऊँचाई, पेमायांगत्से के सामने वाली पहाड़ी पर)।\n• स्थापना: 1697 ईस्वी में ल्हात्सुन नामखा जिग्मे द्वारा स्थापित (सिक्किम का दूसरा सबसे पुराना मठ)।\n• आकर्षण: घने देवदार के जंगलों से 45 मिनट की पदयात्रा, निकटवर्ती चेनरीजिग ग्लास स्काईवॉक, और कंचनजंगा पर्वत का विहंगम दृश्य।`,
+      sources: [{ title: "Sanga Choeling Annals", topic: "Guha-Mantra Sanctuary (1697 AD)" }]
     };
   }
 
-  // 4. Best time to visit
-  if (q.includes('best time') || q.includes('kab jana') || q.includes('best season')) {
+  if (q.includes('ralang') || q.includes('palchen chosling')) {
     return {
-      answer: "The best time to visit Sikkim is from March to May (pleasant spring with blooming rhododendrons and orchids) and from October to mid-December (clear autumn skies offering prime views of Kanchenjunga). Winter (Jan-Feb) is ideal for monastery Cham mask festivals.",
-      sources: [{ title: "Sikkim Seasonal Travel Guide", topic: "Best Travel Seasons" }]
+      answer: `रालांग मठ (Ralang Monastery & Palchen Chosling):\n• स्थान: रालांग, नामची, दक्षिण सिक्किम।\n• स्थापना: 1768 ईस्वी (पुराना रालांग) और 1995 ईस्वी (भव्य पालचेन चोसलिंग मठ)।\n• कथा: 9वें करमापा वांगचुक दोरजे ने तिब्बत से पवित्र चावल के दाने आकाश में उछाले थे, जो चमत्कारिक रूप से रालांग की पहाड़ियों पर गिरे थे।\n• प्रमुख उत्सव: नवंबर में होने वाला भव्य महाकाल चाम (Mahakala Mask Dance)।`,
+      sources: [{ title: "Ralang Heritage Records", topic: "Karmapa Sacred Grains & Mahakala Cham" }]
     };
   }
 
-  // 5. Kanchenjunga
-  if (q.includes('kanchenjunga') || q.includes('khangchendzonga')) {
+  if (q.includes('phodong') || q.includes('labrang')) {
     return {
-      answer: "Mount Kanchenjunga (8,586 m / 28,169 ft) is the third highest peak in the world. In Sikkim, it is revered as the sacred guardian deity of the kingdom, celebrated during the festival of Pang Lhabsol.",
-      sources: [{ title: "Sikkim Cultural Geography", topic: "Sacred Mountain Khangchendzonga" }]
+      answer: `फोडोंग और लाब्रांग मठ (North Sikkim Monasteries):\n• फोडोंग मठ (1740 ईस्वी): कर्मा काग्यू संप्रदाय का प्रमुख मठ, जो 18वीं शताब्दी के प्राचीन भित्तिचित्रों (frescoes) और तिब्बती पांडुलिपियों के लिए विख्यात है।\n• लाब्रांग मठ (1814 ईस्वी): अपनी अनूठी अष्टकोणीय (octagonal) तीन-मंजिला पत्थर की वास्तुकला के लिए विश्वभर में प्रसिद्ध है, जो पूर्व शाही राजधानी तुमलोंग के निकट स्थित है।`,
+      sources: [{ title: "North Sikkim Monastic Survey", topic: "Phodong & Labrang Heritage" }]
     };
   }
 
-  // 6. Capital of Sikkim
-  if ((q.includes('capital') || q.includes('rajdhani')) && (q.includes('sikkim') || q.length < 30)) {
+  if (q.includes('lingdum') || q.includes('ranka')) {
     return {
-      answer: "Gangtok is the capital and largest city of Sikkim, situated in the Eastern Himalayas at an elevation of 1,650 meters (5,410 ft).",
-      sources: [{ title: "Survey of Sikkim", topic: "State Capital Gangtok" }]
+      answer: `लिंगदुम मठ (Lingdum / Pal Zurmang Kagyud Monastery):\n• स्थान: रांका, पूर्व सिक्किम (गंगटोक से 16 किमी)।\n• स्थापना: 1999 ईस्वी में 12वें ज़ुरमांग घरवांग रिनपोछे के मार्गदर्शन में।\n• आकर्षण: भव्य पारंपरिक तिब्बती वास्तुकला, विशाल खुला प्रार्थना प्रांगण, 5-मीटर ऊँची स्वर्ण बुद्ध प्रतिमा, और उच्च बौद्ध अध्ययन संस्थान।`,
+      sources: [{ title: "Lingdum Zurmang Annals", topic: "Modern Sacred Architecture" }]
     };
   }
 
@@ -350,7 +443,7 @@ router.post('/', async (req, res, next) => {
       return res.json(grounded);
     }
 
-    // 4. Query AI microservice if running (checks Gemini or intelligent docs)
+    // 4. Query AI microservice if running
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 2500);
@@ -366,8 +459,8 @@ router.post('/', async (req, res, next) => {
 
       if (aiResponse.ok) {
         const aiData = await aiResponse.json();
-        // Ensure the answer is specific and not a canned text
-        if (aiData.answer && !aiData.answer.startsWith('Regarding your inquiry')) {
+        // Check if answer is meaningful and not a generic "Regarding..." fallback
+        if (aiData.answer && !aiData.answer.toLowerCase().startsWith('regarding')) {
           return res.json(aiData);
         }
       }
@@ -381,9 +474,23 @@ router.post('/', async (req, res, next) => {
       return res.json(webResult);
     }
 
-    // 6. Dynamic query-acknowledging response
+    // 6. Polite and intelligent contextual response matching language
+    const isHindi = ['kya', 'hai', 'kahan', 'kaise', 'batao', 'kisne', 'bana', 'kab', 'kitna', 'kon', 'lagta', 'sakte', 'tum'].some(w => qLower.includes(w));
+    if (isHindi) {
+      return res.json({
+        answer: `आपके प्रश्न "${question}" के संबंध में: सिक्किम की समृद्ध विरासत में 10 प्रमुख ऐतिहासिक मठ (जैसे दुबदी 1701 ई., ताशीदिंग 1641 ई., पेमायांगत्से 1705 ई., रुमटेक और एनचेय) शामिल हैं। आप किसी विशिष्ट मठ, मौसम, यात्रा मार्ग या त्योहार के बारे में सीधे पूछ सकते हैं!`,
+        sources: [
+          {
+            title: 'Monastery360 Heritage Directory',
+            url: 'http://localhost:3000/monasteries',
+            sourceType: 'Heritage Platform Index'
+          }
+        ]
+      });
+    }
+
     return res.json({
-      answer: `Regarding "${question}": Sikkim's sacred heritage connects over 200 monasteries across 6 districts, with primary hubs at Rumtek, Enchey, Pemayangtse, Tashiding, and Dubdi. You can explore the Interactive Map, 360° Virtual Tours, or Digital Archives on this portal.`,
+      answer: `Regarding your inquiry "${question}": Sikkim's sacred heritage connects over 10 premier monasteries across East, West, South, and North Sikkim (including Dubdi 1701 AD, Tashiding 1641 AD, Pemayangtse 1705 AD, Rumtek, and Enchey). You can ask me specific questions about history, festivals, timings, routes, or live weather!`,
       sources: [
         {
           title: 'Monastery360 Digital Heritage Platform',

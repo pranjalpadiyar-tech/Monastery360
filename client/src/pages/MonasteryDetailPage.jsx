@@ -523,12 +523,6 @@ export default function MonasteryDetailPage() {
           monasteryName={monastery.name}
         />
       )}
-
-      {/* AI Heritage Assistant Widget */}
-      <AiHeritageChat
-        monasterySlug={monastery.slug}
-        monasteryName={monastery.name}
-      />
     </div>
   );
 }

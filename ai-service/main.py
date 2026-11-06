@@ -308,8 +308,15 @@ async def chat(query: Query):
         return web_res
 
     # Query-specific fallback
+    is_hindi = any(w in q_lower for w in ['kya', 'hai', 'kahan', 'kaise', 'batao', 'kisne', 'bana', 'kab', 'kitna', 'kon', 'lagta', 'sakte', 'tum'])
+    if is_hindi:
+        return {
+            "answer": f"आपके प्रश्न '{question}' के संबंध में: सिक्किम की समृद्ध विरासत में 10 प्रमुख ऐतिहासिक मठ (जैसे दुबदी 1701 ई., ताशीदिंग 1641 ई., पेमायांगत्से 1705 ई., रुमटेक और एनचेय) शामिल हैं। आप किसी विशिष्ट मठ, मौसम, यात्रा मार्ग या त्योहार के बारे में सीधे पूछ सकते हैं!",
+            "sources": [{"title": "Monastery360 Digital Heritage Platform", "topic": "Verified Heritage Directory"}]
+        }
+
     return {
-        "answer": f"Regarding '{question}': Sikkim's sacred monastic circuits include Dubdi (1701 AD), Tashiding (1641 AD), Pemayangtse (1705 AD), Rumtek (1734/1966 AD), and Enchey (1840 AD). You can explore our Interactive Map and 360° Virtual Tours for immersive digital archives.",
+        "answer": f"Regarding your inquiry '{question}': Sikkim's sacred monastic circuits include Dubdi (1701 AD), Tashiding (1641 AD), Pemayangtse (1705 AD), Rumtek (1734/1966 AD), and Enchey (1840 AD). You can explore our Interactive Map and 360° Virtual Tours for immersive digital archives.",
         "sources": [{"title": "Monastery360 Digital Heritage Platform", "topic": "Verified Heritage Directory"}]
     }
 

@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { MessageSquare, Sparkles, Send, X, Bot, User, BookOpen, ExternalLink, Globe } from 'lucide-react';
 import { api } from '../services/api';
 
 export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal = false }) {
+  const location = useLocation();
+  const pathMatch = location?.pathname?.match(/\/monasteries\/([a-zA-Z0-9_-]+)/);
+  const activeSlug = monasterySlug || (pathMatch ? pathMatch[1] : null);
+
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     {
@@ -38,7 +43,7 @@ export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal 
     setLoading(true);
 
     try {
-      const res = await api.sendChatQuery(q, monasterySlug);
+      const res = await api.sendChatQuery(q, activeSlug);
       const assistantMsg = {
         role: 'assistant',
         content: res.answer || "I could not find a confirmed historical record for this inquiry.",
