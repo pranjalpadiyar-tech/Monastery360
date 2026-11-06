@@ -1,0 +1,102 @@
+import { useAuthStore } from '../store/useAuthStore';
+
+const API_BASE = '/api';
+
+async function fetchWithAuth(url, options = {}) {
+  const token = useAuthStore.getState().token;
+  const headers = {
+    ...options.headers,
+  };
+
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+
+  // If not FormData, default to application/json
+  if (!(options.body instanceof FormData) && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+
+  const res = await fetch(`${API_BASE}${url}`, {
+    ...options,
+    headers,
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || `Request failed with status ${res.status}`);
+  }
+  return data;
+}
+
+export const api = {
+  // Monasteries
+  getMonasteries: (params = {}) => {
+    const query = new URLSearchParams();
+    if (params.sect) query.append('sect', params.sect);
+    if (params.district) query.append('district', params.district);
+    if (params.search) query.append('search', params.search);
+    const qs = query.toString();
+    return fetchWithAuth(`/monasteries${qs ? `?${qs}` : ''}`);
+  },
+
+  getMonasteryBySlug: (slug) => {
+    return fetchWithAuth(`/monasteries/${slug}`);
+  },
+
+  getMonasteryTours: (idOrSlug) => {
+    return fetchWithAuth(`/monasteries/${idOrSlug}/tours`);
+  },
+
+  createMonastery: (data) => {
+    return fetchWithAuth('/monasteries', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+
+  updateMonastery: (id, data) => {
+    return fetchWithAuth(`/monasteries/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+  },
+
+  deleteMonastery: (id) => {
+    return fetchWithAuth(`/monasteries/${id}`, {
+      method: 'DELETE',
+    });
+  },
+
+  // Archive
+  getArchiveItems: (params = {}) => {
+    const query = new URLSearchParams();
+    if (params.monasteryId) query.append('monasteryId', params.monasteryId);
+    if (params.category) query.append('category', params.category);
+    const qs = query.toString();
+    return fetchWithAuth(`/archive${qs ? `?${qs}` : ''}`);
+  },
+
+  uploadArchiveItem: (formDataOrJson) => {
+    const isFormData = formDataOrJson instanceof FormData;
+    return fetchWithAuth('/archive', {
+      method: 'POST',
+      headers: isFormData ? {} : { 'Content-Type': 'application/json' },
+      body: isFormData ? formDataOrJson : JSON.stringify(formDataOrJson),
+    });
+  },
+
+  // Festivals
+  getFestivals: (monasteryId) => {
+    const qs = monasteryId ? `?monasteryId=${monasteryId}` : '';
+    return fetchWithAuth(`/festivals${qs}`);
+  },
+
+  // AI Chat
+  sendChatQuery: (question, monastery_slug) => {
+    return fetchWithAuth('/chat', {
+      method: 'POST',
+      body: JSON.stringify({ question, monastery_slug }),
+    });
+  },
+};

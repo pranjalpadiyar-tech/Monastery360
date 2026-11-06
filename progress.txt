@@ -5,12 +5,12 @@
 - [x] Backend Scaffolding & Prisma Schema Setup
 - [x] Backend Auth, CRUD, Seed Script & Jest Tests
 - [x] AI Service (FastAPI + LangChain + FAISS + Gemini API)
-- [ ] Frontend Scaffolding & Tailwind Setup (React 18 + Vite)
-- [ ] Frontend Core State (Zustand) & Routing
-- [ ] Frontend Components: Navbar, Monastery Listing, Search & Filters
-- [ ] Frontend Detail Page: Overview, Digital Archive, Festivals, Leaflet Map
-- [ ] Frontend 360° Virtual Tour Viewer with Pannellum & Multi-room Hotspots
-- [ ] Frontend AI Heritage Assistant Chat Widget with Citations
-- [ ] Frontend Admin Portal (Monastery CRUD, Archive Upload)
+- [x] Frontend Scaffolding & Tailwind Setup (React 18 + Vite)
+- [x] Frontend Core State (Zustand) & Routing
+- [x] Frontend Components: Navbar, Monastery Listing, Search & Filters
+- [x] Frontend Detail Page: Overview, Digital Archive, Festivals, Leaflet Map
+- [x] Frontend 360° Virtual Tour Viewer with Pannellum & Multi-room Hotspots
+- [x] Frontend AI Heritage Assistant Chat Widget with Citations
+- [x] Frontend Admin Portal (Monastery CRUD, Archive Upload)
 - [ ] Docker Compose, .env.example & README.md Documentation
 - [ ] End-to-end Verification & Git Commits

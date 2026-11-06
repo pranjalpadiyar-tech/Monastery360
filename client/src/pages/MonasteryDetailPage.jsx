@@ -1,0 +1,395 @@
+import React, { useEffect, useState } from 'react';
+import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { 
+  Compass, MapPin, Calendar, Clock, Eye, BookOpen, Sparkles, 
+  ChevronRight, ArrowLeft, Image as ImageIcon, CheckCircle, Tag
+} from 'lucide-react';
+import { api } from '../services/api';
+import PannellumViewer from '../components/PannellumViewer';
+import MonasteryMap from '../components/MonasteryMap';
+import AiHeritageChat from '../components/AiHeritageChat';
+
+export default function MonasteryDetailPage() {
+  const { slug } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = searchParams.get('tab') || 'overview';
+
+  const [monastery, setMonastery] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [activeTab, setActiveTab] = useState(initialTab);
+  const [archiveFilter, setArchiveFilter] = useState('ALL');
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  useEffect(() => {
+    setLoading(true);
+    api.getMonasteryBySlug(slug)
+      .then((data) => {
+        setMonastery(data);
+      })
+      .catch((err) => {
+        setError(err.message);
+      })
+      .finally(() => setLoading(false));
+  }, [slug]);
+
+  useEffect(() => {
+    const tabFromUrl = searchParams.get('tab');
+    if (tabFromUrl && tabFromUrl !== activeTab) {
+      setActiveTab(tabFromUrl);
+    }
+  }, [searchParams]);
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+    setSearchParams({ tab });
+  };
+
+  if (loading) {
+    return (
+      <div className="py-24 text-center text-[#d4af37]">
+        <Compass className="w-10 h-10 animate-spin mx-auto mb-3 opacity-75" />
+        <p className="text-sm">Loading sacred monastery record...</p>
+      </div>
+    );
+  }
+
+  if (error || !monastery) {
+    return (
+      <div className="bg-[#14110f] border border-[#2a221b] rounded-2xl p-12 text-center space-y-4 max-w-lg mx-auto">
+        <h3 className="text-xl font-heading text-white">Monastery Not Found</h3>
+        <p className="text-xs text-[#a89b8d]">{error || "The requested monastery could not be loaded."}</p>
+        <Link
+          to="/monasteries"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-[#6b1426] text-white text-xs font-semibold rounded-lg"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back to Monasteries</span>
+        </Link>
+      </div>
+    );
+  }
+
+  const archiveItems = monastery.archiveItems || [];
+  const filteredArchive = archiveFilter === 'ALL'
+    ? archiveItems
+    : archiveItems.filter(item => item.category === archiveFilter);
+
+  const virtualTours = monastery.virtualTours || [];
+  const festivals = monastery.festivals || [];
+
+  return (
+    <div className="space-y-10">
+      {/* Breadcrumb */}
+      <div className="flex items-center gap-2 text-xs text-[#a89b8d]">
+        <Link to="/" className="hover:text-white transition">Home</Link>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <Link to="/monasteries" className="hover:text-white transition">Monasteries</Link>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <span className="text-[#d4af37] font-medium">{monastery.name}</span>
+      </div>
+
+      {/* Hero Header */}
+      <div className="relative rounded-3xl overflow-hidden border border-[#2c241c] bg-[#141010] shadow-2xl">
+        <div className="h-72 sm:h-96 relative overflow-hidden">
+          <img
+            src={monastery.images && monastery.images[activeImageIndex] ? monastery.images[activeImageIndex] : "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1400&q=80"}
+            alt={monastery.name}
+            className="w-full h-full object-cover filter brightness-90"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0c0b0b] via-[#141010]/60 to-transparent" />
+
+          {/* Quick thumbnail switcher */}
+          {monastery.images && monastery.images.length > 1 && (
+            <div className="absolute bottom-4 right-4 flex gap-2 z-20">
+              {monastery.images.map((img, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setActiveImageIndex(idx)}
+                  className={`w-12 h-12 rounded-lg overflow-hidden border-2 transition ${
+                    activeImageIndex === idx ? 'border-[#d4af37] scale-105' : 'border-black/50 opacity-70'
+                  }`}
+                >
+                  <img src={img} alt="thumbnail" className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="relative z-10 px-6 sm:px-10 pb-8 -mt-20 space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-3 py-1 rounded-md bg-[#6b1426] text-white text-xs font-bold border border-[#d4af37]/40 shadow-sm">
+              {monastery.sect} Order
+            </span>
+            <span className="px-3 py-1 rounded-md bg-black/80 backdrop-blur-md text-[#d4af37] text-xs font-semibold border border-white/10">
+              Established: {monastery.era}
+            </span>
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl font-heading font-bold text-white tracking-wide">
+            {monastery.name}
+          </h1>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2 text-xs text-[#d8cfc4]">
+            <div className="flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-2 rounded-xl border border-white/5">
+              <MapPin className="w-4 h-4 text-[#d4af37] shrink-0" />
+              <span className="truncate">{monastery.address}</span>
+            </div>
+            <div className="flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-2 rounded-xl border border-white/5">
+              <Clock className="w-4 h-4 text-[#d4af37] shrink-0" />
+              <span>{monastery.timings}</span>
+            </div>
+            <div className="flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-2 rounded-xl border border-white/5 sm:col-span-2 md:col-span-1">
+              <Compass className="w-4 h-4 text-[#d4af37] shrink-0" />
+              <span>Lat: {monastery.latitude.toFixed(4)}, Long: {monastery.longitude.toFixed(4)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Tabs Navigation */}
+      <div className="flex border-b border-[#2c241c] gap-2 overflow-x-auto pb-1 scrollbar-none">
+        {[
+          { id: 'overview', label: 'Overview & History', icon: BookOpen },
+          { id: 'tours', label: '360° Virtual Tour', icon: Eye },
+          { id: 'archive', label: `Digital Archive (${archiveItems.length})`, icon: ImageIcon },
+          { id: 'festivals', label: `Festivals (${festivals.length})`, icon: Calendar },
+          { id: 'map', label: 'Interactive Map', icon: MapPin },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => handleTabChange(tab.id)}
+              className={`flex items-center gap-2 px-5 py-3 text-xs font-semibold rounded-t-xl transition border-b-2 whitespace-nowrap ${
+                isActive
+                  ? 'border-[#d4af37] text-[#d4af37] bg-white/5'
+                  : 'border-transparent text-[#a89b8d] hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Tab 1: Overview */}
+      {activeTab === 'overview' && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 space-y-6">
+            <div className="bg-[#14110f] border border-[#2a221b] rounded-2xl p-6 sm:p-8 space-y-4 shadow-lg">
+              <h2 className="text-xl font-heading font-bold text-white flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#d4af37]" />
+                Historical Chronicle & Sacred Seat
+              </h2>
+              <p className="text-sm text-[#d8cfc4] leading-relaxed whitespace-pre-line">
+                {monastery.history}
+              </p>
+            </div>
+
+            <div className="bg-[#14110f] border border-[#2a221b] rounded-2xl p-6 sm:p-8 space-y-4 shadow-lg">
+              <h3 className="text-lg font-heading font-bold text-white flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#6b1426]" />
+                Monastic Lineage & Spiritual Importance
+              </h3>
+              <p className="text-sm text-[#a89b8d] leading-relaxed">
+                {monastery.description}
+              </p>
+            </div>
+          </div>
+
+          {/* Sidebar Info Card */}
+          <div className="space-y-6">
+            <div className="bg-[#161311] border border-[#2a221b] rounded-2xl p-6 space-y-4 shadow-xl">
+              <h3 className="font-heading font-bold text-sm text-[#d4af37] uppercase tracking-wider">
+                Sanctuary Quick Facts
+              </h3>
+
+              <div className="space-y-3 text-xs text-[#d8cfc4]">
+                <div>
+                  <span className="text-[#7d7164] block">Monastic Sect</span>
+                  <span className="font-semibold text-white">{monastery.sect} Lineage</span>
+                </div>
+                <div>
+                  <span className="text-[#7d7164] block">Original Era / Consecration</span>
+                  <span className="font-semibold text-white">{monastery.era}</span>
+                </div>
+                <div>
+                  <span className="text-[#7d7164] block">Visiting Schedule</span>
+                  <span className="font-semibold text-white">{monastery.timings}</span>
+                </div>
+                <div>
+                  <span className="text-[#7d7164] block">District / Location</span>
+                  <span className="font-semibold text-white">{monastery.address}</span>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-[#241e18]">
+                <button
+                  onClick={() => handleTabChange('tours')}
+                  className="w-full py-2.5 px-4 bg-[#6b1426] hover:bg-[#85182f] text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 shadow transition"
+                >
+                  <Eye className="w-4 h-4 text-[#d4af37]" />
+                  <span>Enter 360° Panoramic View</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 2: 360° Virtual Tour */}
+      {activeTab === 'tours' && (
+        <div className="space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-xl font-heading font-bold text-white flex items-center gap-2">
+              <Eye className="w-5 h-5 text-[#d4af37]" />
+              <span>360° Virtual Tour — {monastery.name}</span>
+            </h2>
+            <p className="text-xs text-[#a89b8d]">
+              Pan across the temple courtyards and prayer halls using Pannellum. Click hotspots for architectural annotations.
+            </p>
+          </div>
+
+          <PannellumViewer
+            tours={virtualTours}
+            title={`${monastery.name} 360° Viewpoint`}
+          />
+        </div>
+      )}
+
+      {/* Tab 3: Digital Archive */}
+      {activeTab === 'archive' && (
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="text-xl font-heading font-bold text-white">Digital Sacred Archive</h2>
+              <p className="text-xs text-[#a89b8d]">Manuscripts, murals, sacred cham masks, and historical records.</p>
+            </div>
+
+            {/* Category pills */}
+            <div className="flex flex-wrap gap-1.5">
+              {['ALL', 'ARTIFACT', 'MURAL', 'MANUSCRIPT', 'DOCUMENT', 'PHOTO'].map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setArchiveFilter(cat)}
+                  className={`text-[11px] px-3 py-1 rounded-lg transition ${
+                    archiveFilter === cat
+                      ? 'bg-[#d4af37] text-[#140e0e] font-bold'
+                      : 'bg-white/5 text-[#a89b8d] hover:bg-white/10'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {filteredArchive.length === 0 ? (
+            <div className="bg-[#14110f] border border-[#2a221b] rounded-2xl p-12 text-center text-[#a89b8d]">
+              <BookOpen className="w-8 h-8 text-[#d4af37] mx-auto mb-2 opacity-50" />
+              <p className="text-xs">No records found under category: {archiveFilter}</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+              {filteredArchive.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-[#161311] border border-[#2a221b] rounded-2xl overflow-hidden shadow-lg hover:border-[#d4af37]/40 transition flex flex-col"
+                >
+                  <div className="h-48 overflow-hidden bg-black relative">
+                    <img
+                      src={item.fileUrl}
+                      alt={item.title}
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    />
+                    <span className="absolute top-3 left-3 px-2 py-0.5 text-[10px] uppercase font-bold rounded bg-[#6b1426] text-white">
+                      {item.category}
+                    </span>
+                  </div>
+                  <div className="p-4 flex-1 flex flex-col justify-between space-y-2">
+                    <div>
+                      <h4 className="font-heading font-bold text-sm text-white mb-1">
+                        {item.title}
+                      </h4>
+                      <p className="text-xs text-[#a89b8d] leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                    <div className="pt-2 text-[10px] text-[#7d7164]">
+                      Preserved in {monastery.name} Collection
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Tab 4: Festivals */}
+      {activeTab === 'festivals' && (
+        <div className="space-y-6">
+          <div>
+            <h2 className="text-xl font-heading font-bold text-white">
+              Sacred Festivals & Cham Mask Dances
+            </h2>
+            <p className="text-xs text-[#a89b8d]">
+              Centuries-old monastic rituals, lama masked dances, and religious observances at {monastery.name}.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {festivals.map((f) => (
+              <div
+                key={f.id}
+                className="bg-[#161311] border border-[#2a221b] rounded-2xl p-6 shadow-xl space-y-3 flex flex-col justify-between"
+              >
+                <div className="space-y-2">
+                  <div className="w-8 h-8 rounded-lg bg-[#6b1426] border border-[#d4af37]/40 flex items-center justify-center text-[#d4af37]">
+                    <Calendar className="w-4 h-4" />
+                  </div>
+                  <h3 className="font-heading font-bold text-base text-white">
+                    {f.name}
+                  </h3>
+                  <p className="text-xs text-[#d8cfc4] leading-relaxed">
+                    {f.description}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-[#241e18] text-[11px] text-[#d4af37] font-semibold">
+                  Annual Cycle Observance
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Tab 5: Map & Location */}
+      {activeTab === 'map' && (
+        <div className="space-y-4">
+          <div>
+            <h2 className="text-xl font-heading font-bold text-white">Geographic Location</h2>
+            <p className="text-xs text-[#a89b8d]">{monastery.address}</p>
+          </div>
+          <MonasteryMap
+            monasteries={[monastery]}
+            center={[monastery.latitude, monastery.longitude]}
+            zoom={13}
+            height="500px"
+          />
+        </div>
+      )}
+
+      {/* AI Heritage Assistant Widget (Always active on monastery detail page) */}
+      <AiHeritageChat
+        monasterySlug={monastery.slug}
+        monasteryName={monastery.name}
+      />
+    </div>
+  );
+}
