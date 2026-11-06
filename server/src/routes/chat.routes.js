@@ -139,7 +139,68 @@ async function searchWebRealtime(rawQuery) {
 
 // Grounded answer generator matching exact query intent
 function matchGroundedIntent(question, monastery) {
-  const q = question.toLowerCase();
+  const q = question.toLowerCase().trim();
+
+  // 0. Conversational: Capabilities ("tum kya kar sakte ho", "what can you do", "help")
+  const isCapabilitiesQuery = [
+    'tum kya kar sakte ho', 'tum kya kr skte ho', 'kya kar sakte ho', 'kya kr skte ho',
+    'kya kar sakte', 'kya kr skte', 'what can you do', 'what do you do', 'how can you help',
+    'capabilities', 'features', 'help me', 'madad karo', 'madad chahiye',
+    'kya kaam karte ho', 'tumhari kya khasiyat', 'tum kya jante ho'
+  ].some(phrase => q.includes(phrase));
+
+  if (isCapabilitiesQuery) {
+    const isHindi = ['tum', 'kya', 'ho', 'kaun', 'karo', 'madad', 'apna', 'skte', 'sakte'].some(w => q.includes(w));
+    if (isHindi) {
+      return {
+        answer: `Tashi Delek! 🙏 Main Monastery360 ka Dedicated AI Heritage Guide hoon — Sikkim ke pavitra Buddhist monasteries aur digital cultural preservation ke liye banaya gaya hoon.\n\nMain aapki in sabhi cheezon me madad kar sakta hoon:\n\n🏛️ 1. Monasteries ki Puri Jankari:\n• Sikkim ke 10+ pramukh monasteries (Dubdi 1701 AD, Tashiding 1641 AD, Pemayangtse 1705 AD, Sanga Choeling 1697 AD, Rumtek 1734/1966 AD, Enchey 1840 AD, Ralang, Phodong, Labrang, Lingdum) ka itihas, founding lamas, Chhogyal rajvansh, aur Nyingma/Kagyu sampradaya.\n\n🎭 2. Sacred Cham Mask Dances & Festivals:\n• Bhumchu holy water ceremony (Tashiding), Saga Dawa, Pang Lhabsol (Kanchenjunga worship), Detor Cham, Singhe Chaam (Snow Lion dance), aur Losar mask dances.\n\n🌤️ 3. Real-Time Mountain Weather (Live API):\n• Gangtok, Pelling, Yuksom, Namchi, aur Mangan ka live temperature, humidity, wind, aur yatra advisory. (Jaise: "Gangtok weather kaisa hai?")\n\n🗺️ 4. Pilgrimage Circuits & Travel Guide:\n• Western Sacred Circuit (88 km), East Royal Trail, North Corridor, kaise pahunche (Bagdogra IXB, Pakyong PYG, NJP railway), road routes, timings, aur visitor rules.\n\n📜 5. Digital Archives & Rare Relics:\n• Sangtok Palri (7-tiered wooden celestial palace), ancient xylograph manuscripts, thangka paintings, aur Wikimedia Commons historical photos.\n\n🌐 6. Real-Time Internet Search:\n• Agar aap Sikkim, Himalayas ya Buddhism se juda koi naya sawaal puchte hain, to main Wikipedia aur live web se real-time authentic answers dhoondh kar batata hoon!\n\nAap mujhse Hindi, English, ya Nepali me koi bhi sawaal puch sakte hain!`,
+        sources: [{ title: 'Monastery360 AI Assistant Capabilities', topic: 'Platform Capabilities & Guide' }]
+      };
+    } else {
+      return {
+        answer: `Tashi Delek! 🙏 I am the Monastery360 AI Heritage & Travel Guide, dedicated to Sikkim's sacred Buddhist monasteries and digital cultural preservation.\n\nHere is what I can do for you:\n\n🏛️ 1. Complete Monastery Chronicles:\n• Authentic history, founding eras, royal land grants, and lineage details for Sikkim's 10+ monasteries (Dubdi 1701 AD, Tashiding 1641 AD, Pemayangtse 1705 AD, Sanga Choeling 1697 AD, Rumtek 1734/1966 AD, Enchey 1840 AD, Ralang, Phodong, Labrang, Lingdum).\n\n🎭 2. Sacred Cham Mask Dances & Festivals:\n• Sacred celebrations including Bhumchu (holy water vase divination), Saga Dawa, Pang Lhabsol (worship of Mount Kanchenjunga), Detor Cham, and Losar.\n\n🌤️ 3. Real-Time Himalayan Weather Telemetry:\n• Live weather, temperature, humidity, and travel advisories for Gangtok, Pelling, Yuksom, Namchi, and Mangan via Open-Meteo & wttr.in APIs.\n\n🗺️ 4. Pilgrimage Circuits & Travel Navigation:\n• Western Sacred Circuit (88 km), East Royal Trail, North Corridor, nearest airports (Pakyong PYG, Bagdogra IXB), railway hubs (NJP), road routes, and etiquette.\n\n📜 5. Digital Sacred Archives:\n• Exploration of the 7-tiered Sangtok Palri wooden palace, ancient woodblock xylographs, silk thangkas, and Wikimedia Commons open datasets.\n\n🌐 6. Live Web & Encyclopedia Intelligence:\n• Real-time search across live internet databases and Wikipedia for any mountain, Buddhist master, or Himalayan heritage query.\n\nFeel free to ask me questions in English, हिन्दी, or नेपाली!`,
+        sources: [{ title: 'Monastery360 AI Assistant Capabilities', topic: 'Platform Capabilities & Guide' }]
+      };
+    }
+  }
+
+  // 0.1 Conversational: Identity ("who are you", "tum kaun ho")
+  const isIdentityQuery = [
+    'who are you', 'tum kaun ho', 'aap kaun ho', 'apna parichay', 'introduce yourself',
+    'what is your name', 'tumhara naam kya hai', 'tera naam kya hai'
+  ].some(phrase => q.includes(phrase));
+
+  if (isIdentityQuery) {
+    return {
+      answer: `Tashi Delek! 🙏 Main Monastery360 ka AI Heritage Assistant hoon. Mera uddeshya Sikkim ke centuries-old Buddhist monasteries ke digital sanrakshan (cultural preservation) aur tourism ko promote karna hai. Main aapko monasteries ka itihas, 360° virtual tours, real-time weather, pilgrimage routes, aur festivals ki sahi jankari deta hoon.`,
+      sources: [{ title: 'Monastery360 Digital Identity', topic: 'Platform Mission' }]
+    };
+  }
+
+  // 0.2 Conversational: Greetings ("hello", "hi", "namaste", "tashi delek")
+  const cleanQ = q.replace(/[?!.,;]/g, '').trim();
+  const isGreeting = [
+    'hello', 'hi', 'hey', 'namaste', 'tashi delek', 'pranam', 'good morning', 'good afternoon', 'good evening', 'kaha ho'
+  ].some(w => cleanQ === w || cleanQ === w + ' ji');
+
+  if (isGreeting) {
+    return {
+      answer: `Tashi Delek! 🙏 Welcome to Monastery360! Main Sikkim ke sacred monasteries ka AI Heritage Guide hoon. Main aapki yatra, monastery history, live weather, ya kisi festival ke baare me kya madad kar sakta hoon? Aap mujhse kuch bhi puch sakte hain!`,
+      sources: [{ title: 'Monastery360 Welcome Guide', topic: 'Interactive Greeting' }]
+    };
+  }
+
+  // 0.3 Conversational: Gratitude ("thank you", "thanks", "dhanyawad", "shukriya")
+  const isGratitude = [
+    'thank you', 'thanks', 'dhanyawad', 'dhanyavad', 'shukriya', 'thank u', 'thx'
+  ].some(w => cleanQ.includes(w));
+
+  if (isGratitude) {
+    return {
+      answer: `Thuji-chhe! (Thank you / धन्यवाद!) 🙏 Mujhe khushi hui ki main aapki madad kar saka. Sikkim ke monasteries, live weather, ya sacred circuits ke baare me kabhi bhi puchiye! Have a blessed journey. ✨`,
+      sources: [{ title: 'Monastery360 Gratitude Register', topic: 'Visitor Courtesy' }]
+    };
+  }
 
   // 1. Time / Date queries
   if (q.includes('current time') || q.includes('time kya') || q.includes('samay kya') || q.includes('aaj ki date') || q.includes('today date')) {

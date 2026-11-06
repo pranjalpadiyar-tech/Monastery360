@@ -166,7 +166,72 @@ async def chat(query: Query):
     if not question:
         raise HTTPException(status_code=400, detail="Question cannot be empty")
 
-    q_lower = question.lower()
+    q_lower = question.lower().strip()
+
+    # 0. Conversational: Capabilities ("tum kya kar sakte ho", "what can you do")
+    is_capabilities = any(phrase in q_lower for phrase in [
+        'tum kya kar sakte ho', 'tum kya kr skte ho', 'kya kar sakte ho', 'kya kr skte ho',
+        'kya kar sakte', 'kya kr skte', 'what can you do', 'what do you do', 'how can you help',
+        'capabilities', 'features', 'help me', 'madad karo', 'madad chahiye', 'kya kaam karte ho'
+    ])
+    if is_capabilities:
+        is_hindi = any(w in q_lower for w in ['tum', 'kya', 'ho', 'kaun', 'karo', 'madad', 'apna', 'skte', 'sakte'])
+        if is_hindi:
+            return {
+                "answer": (
+                    "Tashi Delek! 🙏 Main Monastery360 ka Dedicated AI Heritage Guide hoon — "
+                    "Sikkim ke pavitra Buddhist monasteries aur digital cultural preservation ke liye design kiya gaya hoon.\n\n"
+                    "Main aapki in cheezon me madad kar sakta hoon:\n\n"
+                    "🏛️ 1. Monasteries ki Puri Jankari:\n"
+                    "• Sikkim ke 10+ monasteries (Dubdi 1701 AD, Tashiding 1641 AD, Pemayangtse 1705 AD, Rumtek 1734/1966 AD, Enchey 1840 AD, Sanga Choeling, Ralang, Phodong, Labrang, Lingdum) ka itihas aur lineages.\n\n"
+                    "🎭 2. Sacred Cham Mask Dances & Festivals:\n"
+                    "• Bhumchu holy water festival, Saga Dawa, Pang Lhabsol (Kanchenjunga worship), Detor Cham, aur Losar.\n\n"
+                    "🌤️ 3. Real-Time Mountain Weather (Live API):\n"
+                    "• Gangtok, Pelling, Yuksom, Namchi, aur Mangan ka live weather aur travel advisory.\n\n"
+                    "🗺️ 4. Pilgrimage Circuits & Travel Routes:\n"
+                    "• Western Circuit, East Trail, North Corridor, airport (Bagdogra/Pakyong), railway (NJP), aur road routes.\n\n"
+                    "📜 5. Digital Sacred Archives:\n"
+                    "• 7-tiered Sangtok Palri wooden palace, ancient manuscripts, aur Wikimedia Commons historical photos.\n\n"
+                    "🌐 6. Real-Time Internet Search:\n"
+                    "• Sikkim ya Buddhism se juda koi bhi naya sawaal ho, main live web se direct answer khoj kar batata hoon!\n\n"
+                    "Aap mujhse Hindi, English, ya Nepali me kuch bhi puch sakte hain!"
+                ),
+                "sources": [{"title": "Monastery360 AI Capabilities", "topic": "System Capabilities & Guide"}]
+            }
+        else:
+            return {
+                "answer": (
+                    "Tashi Delek! 🙏 I am the Monastery360 AI Heritage & Travel Guide, "
+                    "dedicated to Sikkim's sacred Buddhist monasteries and digital preservation.\n\n"
+                    "Here is what I can do for you:\n"
+                    "1. 🏛️ Complete Monastery Chronicles: Founding eras, royal land grants, and lineages for 10+ monasteries.\n"
+                    "2. 🎭 Sacred Cham Dances & Festivals: Bhumchu water prophecy, Saga Dawa, Pang Lhabsol, Detor Cham, and Losar.\n"
+                    "3. 🌤️ Real-Time Himalayan Weather: Live weather telemetry for Gangtok, Pelling, Yuksom, Namchi, and Mangan.\n"
+                    "4. 🗺️ Pilgrimage Circuits: Western Sacred Circuit (88 km), East Royal Trail, travel routes, and nearest transport.\n"
+                    "5. 📜 Digital Archives: Sangtok Palri wooden palace, woodblock xylographs, and open photo datasets.\n"
+                    "6. 🌐 Live Real-Time Web Intelligence: Search live encyclopedia records for any Himalayan question.\n\n"
+                    "Feel free to ask me anything in English, हिन्दी, or नेपाली!"
+                ),
+                "sources": [{"title": "Monastery360 AI Capabilities", "topic": "System Capabilities & Guide"}]
+            }
+
+    # 0.1 Conversational: Identity ("who are you", "tum kaun ho")
+    is_identity = any(phrase in q_lower for phrase in [
+        'who are you', 'tum kaun ho', 'aap kaun ho', 'apna parichay', 'introduce yourself', 'tumhara naam kya hai'
+    ])
+    if is_identity:
+        return {
+            "answer": "Tashi Delek! 🙏 Main Monastery360 ka AI Heritage Assistant hoon. Mera uddeshya Sikkim ke centuries-old monasteries ke digital sanrakshan aur tourism ko promote karna hai. Main aapko monasteries ka itihas, 360° virtual tours, real-time weather, pilgrimage routes, aur festivals ki authentic jankari deta hoon.",
+            "sources": [{"title": "Monastery360 Identity", "topic": "Platform Purpose"}]
+        }
+
+    # 0.2 Conversational: Greetings
+    clean_q = q_lower.replace("?", "").replace("!", "").replace(".", "").strip()
+    if clean_q in ['hello', 'hi', 'hey', 'namaste', 'tashi delek', 'pranam', 'good morning']:
+        return {
+            "answer": "Tashi Delek! 🙏 Welcome to Monastery360! Main Sikkim ke sacred monasteries ka AI Heritage Guide hoon. Main aapki yatra, monastery history, live weather, ya kisi festival ke baare me kya madad kar sakta hoon? Aap mujhse kuch bhi puch sakte hain!",
+            "sources": [{"title": "Monastery360 Welcome Guide", "topic": "Interactive Greeting"}]
+        }
 
     # 1. Real-time Weather trigger
     if any(k in q_lower for k in ["weather", "mausam", "temperature", "temp", "barish", "rain"]):

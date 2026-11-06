@@ -53,4 +53,34 @@ describe('Real-time AI Heritage Chat API (/api/chat)', () => {
     expect(res.body.answer).toContain('Bhumchu');
     expect(res.body.answer).not.toContain('Dharma Chakra Centre'); // Should NOT be Rumtek!
   });
+
+  it('should return rich capability guide when asked "tum kya kr skte ho"', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'tum kya kr skte ho' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toContain('Monastery360');
+    expect(res.body.answer).toContain('Cham Mask Dances');
+    expect(res.body.answer).toContain('Mountain Weather');
+    expect(res.body.answer).not.toContain("Regarding 'tum kya kr skte ho'"); // Fixed!
+  });
+
+  it('should return identity introduction when asked "tum kaun ho"', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'tum kaun ho' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toContain('AI Heritage Assistant');
+  });
+
+  it('should return warm welcome when greeted with "namaste"', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'namaste' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toContain('Tashi Delek');
+  });
 });
