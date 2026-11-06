@@ -114,12 +114,50 @@ def fetch_realtime_weather(city: str = "Gangtok"):
 
 def search_live_web(query: str):
     """
-    Real-time Wikipedia & encyclopedia live internet search.
+    Real-time multi-source live internet search using DuckDuckGo and Wikipedia.
     """
     try:
-        cleaned = query.replace("?", "").replace("!", "").strip()
-        search_url = f"https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={urllib.parse.quote(cleaned)}&utf8=&format=json"
+        q_clean = query.lower().replace("?", "").replace("!", "").replace(".", "").strip()
         
+        # Specific entity normalizations
+        if "prime minister" in q_clean or "pradhan mantri" in q_clean:
+            cleaned = "Prime Minister of India"
+        elif "gautam buddha" in q_clean or "buddha" in q_clean:
+            cleaned = "Gautama Buddha"
+        elif "kanchenjunga" in q_clean:
+            cleaned = "Kangchenjunga"
+        elif "sikkim" in q_clean and ("capital" in q_clean or "rajdhani" in q_clean):
+            cleaned = "Gangtok"
+        elif "elon musk" in q_clean:
+            cleaned = "Elon Musk"
+        else:
+            fillers = ["who is", "who was", "what is", "where is", "tell me about", "explain", "kaun hai", "kon hai", "kya hai", "kahan hai", "batao", "bataiye"]
+            cleaned = q_clean
+            for f in fillers:
+                cleaned = cleaned.replace(f, " ")
+            cleaned = " ".join(cleaned.split())
+
+        # 1. DuckDuckGo Instant Answer API
+        try:
+            ddg_url = f"https://api.duckduckgo.com/?q={urllib.parse.quote(cleaned)}&format=json&no_html=1&skip_disambig=1"
+            req = urllib.request.Request(ddg_url, headers={'User-Agent': 'Monastery360/2.0'})
+            with urllib.request.urlopen(req, timeout=3) as resp:
+                data = json.loads(resp.read().decode('utf-8'))
+                abstract = data.get("AbstractText")
+                if abstract and len(abstract) > 25:
+                    return {
+                        "answer": abstract,
+                        "sources": [{
+                            "title": data.get("Heading") or cleaned,
+                            "url": data.get("AbstractURL") or "https://duckduckgo.com",
+                            "topic": "DuckDuckGo Live Knowledge"
+                        }]
+                    }
+        except Exception:
+            pass
+
+        # 2. Wikipedia Search & Full Extract API
+        search_url = f"https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={urllib.parse.quote(cleaned)}&utf8=&format=json"
         req = urllib.request.Request(
             search_url, 
             headers={'User-Agent': 'Monastery360Heritage/2.0 (contact@monastery360.org)'}
@@ -128,25 +166,38 @@ def search_live_web(query: str):
             data = json.loads(response.read().decode('utf-8'))
             search_results = data.get("query", {}).get("search", [])
             if search_results:
-                top_title = search_results[0].get("title")
-                summary_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(top_title)}"
-                summary_req = urllib.request.Request(
-                    summary_url,
+                best_title = search_results[0].get("title")
+                lower_cleaned = cleaned.lower()
+                for r in search_results:
+                    t = r.get("title", "").lower()
+                    if t == lower_cleaned:
+                        best_title = r.get("title")
+                        break
+                    if lower_cleaned in t and "district" not in t and "list of" not in t:
+                        best_title = r.get("title")
+                        break
+
+                ext_url = f"https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&titles={urllib.parse.quote(best_title)}&format=json"
+                ext_req = urllib.request.Request(
+                    ext_url,
                     headers={'User-Agent': 'Monastery360Heritage/2.0 (contact@monastery360.org)'}
                 )
-                with urllib.request.urlopen(summary_req, timeout=4) as sum_res:
-                    sum_data = json.loads(sum_res.read().decode('utf-8'))
-                    extract = sum_data.get("extract")
-                    if extract:
-                        page_url = sum_data.get("content_urls", {}).get("desktop", {}).get("page", f"https://en.wikipedia.org/wiki/{urllib.parse.quote(top_title)}")
-                        return {
-                            "answer": extract,
-                            "sources": [{
-                                "title": f"Live Web Knowledge: {top_title}",
-                                "url": page_url,
-                                "topic": "Real-Time Web Intelligence"
-                            }]
-                        }
+                with urllib.request.urlopen(ext_req, timeout=4) as ext_res:
+                    ext_data = json.loads(ext_res.read().decode('utf-8'))
+                    pages = ext_data.get("query", {}).get("pages", {})
+                    if pages:
+                        first_page = list(pages.values())[0]
+                        extract = first_page.get("extract")
+                        if extract and len(extract) > 30:
+                            page_url = f"https://en.wikipedia.org/wiki/{urllib.parse.quote(best_title.replace(' ', '_'))}"
+                            return {
+                                "answer": extract.strip(),
+                                "sources": [{
+                                    "title": f"Live Knowledge: {best_title}",
+                                    "url": page_url,
+                                    "topic": "Real-Time Web Intelligence"
+                                }]
+                            }
     except Exception as e:
         print(f"[Web Search Warning]: {e}")
 

@@ -42,7 +42,18 @@ const CONCEPT_WIKI_MAP = [
   { match: /\b(dalai\s*lama)\b/i, title: '14th Dalai Lama' },
   { match: /\b(four\s*noble\s*truths|char\s*aarya\s*satya)\b/i, title: 'Four Noble Truths' },
   { match: /\b(noble\s*eightfold\s*path|ashtangik\s*marg)\b/i, title: 'Noble Eightfold Path' },
-  { match: /\b(khangchendzonga\s*national\s*park)\b/i, title: 'Khangchendzonga National Park' }
+  { match: /\b(khangchendzonga\s*national\s*park)\b/i, title: 'Khangchendzonga National Park' },
+  { match: /\b(pradhan\s*mantri|prime\s*minister)\b/i, title: 'Prime Minister of India' },
+  { match: /\b(rashtrapati|president\s*of\s*india)\b/i, title: 'President of India' },
+  { match: /\b(narendra\s*modi)\b/i, title: 'Narendra Modi' },
+  { match: /\b(gautam\s*buddha|gautama\s*buddha|\bbuddha\b)\b/i, title: 'Gautama Buddha' },
+  { match: /\b(capital\s*of\s*sikkim|sikkim\s*ki\s*rajdhani)\b/i, title: 'Gangtok' },
+  { match: /\b(capital\s*of\s*india|bharat\s*ki\s*rajdhani)\b/i, title: 'New Delhi' },
+  { match: /\b(capital\s*of\s*france)\b/i, title: 'Paris' },
+  { match: /\b(highest\s*mountain|sabse\s*uncha\s*pahar|sabse\s*uncha\s*parvat)\b/i, title: 'Mount Everest' },
+  { match: /\b(elon\s*musk)\b/i, title: 'Elon Musk' },
+  { match: /\b(delhi\s*to\s*gangtok|delhi\s*se\s*sikkim)\b/i, title: 'Transport in Sikkim' },
+  { match: /\b(buddhism|bauddh\s*dharm)\b/i, title: 'Buddhism' }
 ];
 
 // Comprehensive Hindi / English / Hinglish Stop Words for cleaning search queries
@@ -120,13 +131,16 @@ Response:`;
   return null;
 }
 
-// 2. Live Web Encyclopedia Knowledge Fetcher
+// 2. Live Web Encyclopedia Knowledge Fetcher (Real-World Internet)
 async function fetchLiveWebAnswer(question) {
   try {
     const qLower = question.toLowerCase().trim();
-    const isHindi = ['kya', 'hai', 'hain', 'kahan', 'kaise', 'batao', 'kisne', 'bana', 'kab', 'kitna', 'kon'].some((w) => qLower.includes(w));
+    const isHindi = [
+      'kya', 'hai', 'hain', 'kahan', 'kaise', 'batao', 'kisne', 'bana', 'kab', 'kitna', 'kon',
+      'kaun', 'the', 'tha', 'thi', 'aur', 'kisko', 'jankari'
+    ].some((w) => qLower.includes(w)) || /[\u0900-\u097F]/.test(question);
 
-    // A. Check direct concept mapping for exact Wikipedia article title
+    // A. Check direct concept mapping for exact target Wikipedia article title
     let targetTitle = null;
     for (const entry of CONCEPT_WIKI_MAP) {
       if (entry.match.test(qLower)) {
@@ -135,70 +149,86 @@ async function fetchLiveWebAnswer(question) {
       }
     }
 
-    if (targetTitle) {
-      const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(targetTitle)}`;
-      const summaryRes = await fetch(summaryUrl, {
-        headers: { 'User-Agent': 'Monastery360Heritage/2.0 (contact@monastery360.org)' },
-        signal: AbortSignal.timeout(3500)
-      });
-      if (summaryRes.ok) {
-        const summaryData = await summaryRes.json();
-        if (summaryData.extract && summaryData.extract.length > 25) {
-          const pageUrl = summaryData.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(targetTitle)}`;
+    // Determine normalized search term
+    let normalizedTerm = targetTitle;
+    if (!normalizedTerm) {
+      normalizedTerm = cleanQueryForSearch(question);
+    }
+
+    if (!normalizedTerm || normalizedTerm.length < 2) {
+      normalizedTerm = question.trim().replace(/[?!.,;]/g, '');
+    }
+
+    // B. DuckDuckGo Instant Answer API (Ultra-accurate real-world entities)
+    try {
+      const ddgUrl = `https://api.duckduckgo.com/?q=${encodeURIComponent(normalizedTerm)}&format=json&no_html=1&skip_disambig=1`;
+      const ddgRes = await fetch(ddgUrl, { signal: AbortSignal.timeout(3000) });
+      if (ddgRes.ok) {
+        const ddgData = await ddgRes.json();
+        if (ddgData.AbstractText && ddgData.AbstractText.length > 25) {
+          const formatted = isHindi
+            ? `यहाँ इंटरनेट और आधिकारिक ज्ञानकोष (Live Internet Knowledge) से आपके प्रश्न की ताज़ा और प्रामाणिक जानकारी दी गई है:\n\n${ddgData.AbstractText}`
+            : `Here is the verified real-world knowledge from the live internet:\n\n${ddgData.AbstractText}`;
           return {
-            answer: summaryData.extract,
+            answer: formatted,
             sources: [
               {
-                title: `Wikipedia Live Knowledge: ${targetTitle}`,
-                url: pageUrl,
-                sourceType: 'Real-Time Open Encyclopedia'
+                title: ddgData.Heading || normalizedTerm,
+                url: ddgData.AbstractURL || 'https://duckduckgo.com',
+                sourceType: 'DuckDuckGo Live Knowledge'
               }
             ]
           };
         }
       }
-    }
+    } catch (e) {}
 
-    // B. Search Hindi Wikipedia if Hindi terms are present
+    // C. Search Hindi Wikipedia if Hindi terms / Devanagari script are present
     if (isHindi) {
-      const cleaned = question.replace(/[?!.,;]/g, '').trim();
-      const hiSearchUrl = `https://hi.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleaned)}&utf8=&format=json`;
       try {
+        const hiQuery = targetTitle || normalizedTerm;
+        const hiSearchUrl = `https://hi.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(hiQuery)}&utf8=&format=json`;
         const hiRes = await fetch(hiSearchUrl, {
-          headers: { 'User-Agent': 'Monastery360Heritage/2.0 (contact@monastery360.org)' },
-          signal: AbortSignal.timeout(3000)
+          headers: { 'User-Agent': 'Monastery360Bot/1.0 (contact@monastery360.org)' },
+          signal: AbortSignal.timeout(3500)
         });
         if (hiRes.ok) {
           const hiData = await hiRes.json();
           const results = hiData?.query?.search || [];
-          if (results.length > 0 && results[0].snippet) {
-            const cleanSnippet = results[0].snippet.replace(/<[^>]*>/g, '');
-            if (cleanSnippet.length > 30) {
-              return {
-                answer: `${results[0].title}:\n${cleanSnippet}`,
-                sources: [
-                  {
-                    title: `हिन्दी विकिपीडिया: ${results[0].title}`,
-                    url: `https://hi.wikipedia.org/wiki/${encodeURIComponent(results[0].title)}`,
-                    sourceType: 'Hindi Wikipedia Live'
-                  }
-                ]
-              };
+          if (results.length > 0 && results[0].title) {
+            const bestHi = results[0].title;
+            const extUrl = `https://hi.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&titles=${encodeURIComponent(bestHi)}&format=json`;
+            const extRes = await fetch(extUrl, {
+              headers: { 'User-Agent': 'Monastery360Bot/1.0 (contact@monastery360.org)' },
+              signal: AbortSignal.timeout(3500)
+            });
+            if (extRes.ok) {
+              const extData = await extRes.json();
+              const pages = extData?.query?.pages || {};
+              const page = Object.values(pages)[0];
+              if (page && page.extract && page.extract.length > 30) {
+                return {
+                  answer: `यहाँ इंटरनेट और विकिपीडिया से आपके प्रश्न की प्रामाणिक जानकारी दी गई है:\n\n${page.extract.trim()}`,
+                  sources: [
+                    {
+                      title: `हिन्दी विकिपीडिया: ${page.title}`,
+                      url: `https://hi.wikipedia.org/wiki/${encodeURIComponent(page.title.replace(/\s+/g, '_'))}`,
+                      sourceType: 'Hindi Wikipedia Live'
+                    }
+                  ]
+                };
+              }
             }
           }
         }
-      } catch (e) {
-        // Fall back to English
-      }
+      } catch (e) {}
     }
 
-    // C. Search English Wikipedia
-    const keywords = extractSearchKeywords(question);
-    if (!keywords || keywords.length < 2) return null;
-
-    const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(keywords)}&utf8=&format=json`;
+    // D. English Wikipedia Search & Intro Extract (Comprehensive Worldwide Knowledge)
+    const enQuery = targetTitle || normalizedTerm;
+    const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(enQuery)}&utf8=&format=json`;
     const searchRes = await fetch(searchUrl, {
-      headers: { 'User-Agent': 'Monastery360Heritage/2.0 (contact@monastery360.org)' },
+      headers: { 'User-Agent': 'Monastery360Bot/1.0 (contact@monastery360.org)' },
       signal: AbortSignal.timeout(4000)
     });
 
@@ -206,24 +236,41 @@ async function fetchLiveWebAnswer(question) {
       const searchData = await searchRes.json();
       const results = searchData?.query?.search || [];
       if (results.length > 0) {
-        const topTitle = results[0].title;
-        const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topTitle)}`;
-        const summaryRes = await fetch(summaryUrl, {
-          headers: { 'User-Agent': 'Monastery360Heritage/2.0 (contact@monastery360.org)' },
-          signal: AbortSignal.timeout(3500)
+        let best = results[0];
+        const lowerTerm = enQuery.toLowerCase();
+        for (const r of results) {
+          const tLower = r.title.toLowerCase();
+          if (tLower === lowerTerm) {
+            best = r;
+            break;
+          }
+          if (tLower.includes(lowerTerm) && !tLower.includes('district') && !tLower.includes('list of')) {
+            best = r;
+            break;
+          }
+        }
+
+        const extUrl = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&titles=${encodeURIComponent(best.title)}&format=json`;
+        const extRes = await fetch(extUrl, {
+          headers: { 'User-Agent': 'Monastery360Bot/1.0 (contact@monastery360.org)' },
+          signal: AbortSignal.timeout(4000)
         });
 
-        if (summaryRes.ok) {
-          const summaryData = await summaryRes.json();
-          if (summaryData.extract && summaryData.extract.length > 40) {
-            const pageUrl = summaryData.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(topTitle)}`;
+        if (extRes.ok) {
+          const extData = await extRes.json();
+          const pages = extData?.query?.pages || {};
+          const page = Object.values(pages)[0];
+          if (page && page.extract && page.extract.length > 30) {
+            const formatted = isHindi
+              ? `यहाँ इंटरनेट और आधिकारिक ज्ञानकोष (Live Internet Knowledge) से आपके प्रश्न की प्रामाणिक जानकारी दी गई है:\n\n${page.extract.trim()}`
+              : `Here is the verified real-world knowledge from the live internet:\n\n${page.extract.trim()}`;
             return {
-              answer: summaryData.extract,
+              answer: formatted,
               sources: [
                 {
-                  title: `Wikipedia Live Knowledge: ${topTitle}`,
-                  url: pageUrl,
-                  sourceType: 'Real-Time Open Encyclopedia'
+                  title: `Live Knowledge: ${page.title}`,
+                  url: `https://en.wikipedia.org/wiki/${encodeURIComponent(page.title.replace(/\s+/g, '_'))}`,
+                  sourceType: 'Real-Time Open Web Encyclopedia'
                 }
               ]
             };
@@ -231,29 +278,26 @@ async function fetchLiveWebAnswer(question) {
         }
       }
     }
-
-    // DuckDuckGo fallback
-    const ddgUrl = `https://api.duckduckgo.com/?q=${encodeURIComponent(keywords)}&format=json&no_html=1&skip_disambig=1`;
-    const ddgRes = await fetch(ddgUrl, { signal: AbortSignal.timeout(3000) });
-    if (ddgRes.ok) {
-      const ddgData = await ddgRes.json();
-      if (ddgData.AbstractText && ddgData.AbstractText.length > 30) {
-        return {
-          answer: ddgData.AbstractText,
-          sources: [
-            {
-              title: ddgData.Heading || keywords,
-              url: ddgData.AbstractURL || 'https://duckduckgo.com',
-              sourceType: 'DuckDuckGo Instant Answer'
-            }
-          ]
-        };
-      }
-    }
   } catch (err) {
     // console.warn('Web search fetch error:', err.message);
   }
   return null;
+}
+
+// Clean question from filler prefixes
+function cleanQueryForSearch(query) {
+  let q = query.toLowerCase().replace(/[?!.,;:()"]/g, ' ').trim();
+  const fillers = [
+    'who is', 'who was', 'who are', 'what is', 'what was', 'what are', 'where is', 'where are',
+    'how to', 'how much', 'how many', 'tell me about', 'information about', 'explain',
+    'kaun hai', 'kaun the', 'kon hai', 'kon the', 'kya hai', 'kya tha', 'kya thi', 'kahan hai',
+    'kaha hai', 'kaise jaye', 'kaise pahunche', 'kitna hai', 'kitni hai', 'batao', 'bataiye',
+    'ke baare me', 'ki jankari', 'ke bare mein', 'kya hota hai', 'kisne banaya'
+  ];
+  for (const f of fillers) {
+    q = q.replace(new RegExp('\\b' + f + '\\b', 'gi'), ' ');
+  }
+  return q.replace(/\s+/g, ' ').trim();
 }
 
 // 3. Deep Domain Reasoning Engine

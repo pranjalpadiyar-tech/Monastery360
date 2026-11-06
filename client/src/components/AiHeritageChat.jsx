@@ -130,17 +130,6 @@ export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal 
                 >
                   <p className="whitespace-pre-line">{m.content}</p>
 
-                  {/* Real-time sync badge */}
-                  {m.sources && m.sources.some(s => {
-                    const str = `${s.sourceType || ''} ${s.topic || ''} ${s.title || ''}`.toLowerCase();
-                    return str.includes('real-time') || str.includes('weather') || str.includes('meteorological') || str.includes('live');
-                  }) && (
-                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 mt-2 rounded bg-emerald-950/80 border border-emerald-700/50 text-[10px] text-emerald-300 font-medium">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>⚡ Live Real-Time Telemetry Grounded</span>
-                    </div>
-                  )}
-
                   {/* Sources citation */}
                   {m.sources && m.sources.length > 0 && (
                     <div className="mt-2.5 pt-2 border-t border-white/10 text-[10px] space-y-1">
