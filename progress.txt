@@ -12,5 +12,5 @@
 - [x] Frontend 360° Virtual Tour Viewer with Pannellum & Multi-room Hotspots
 - [x] Frontend AI Heritage Assistant Chat Widget with Citations
 - [x] Frontend Admin Portal (Monastery CRUD, Archive Upload)
-- [ ] Docker Compose, .env.example & README.md Documentation
-- [ ] End-to-end Verification & Git Commits
+- [x] Docker Compose, .env.example & README.md Documentation
+- [x] End-to-end Verification & Git Commits
