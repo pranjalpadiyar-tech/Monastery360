@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Monastery360 (All Services)",
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true
+      }
+    },
+    {
+      "label": "Start Server Only (Port 5000)",
+      "type": "shell",
+      "command": "npm run start:server",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Client Only (Port 3000)",
+      "type": "shell",
+      "command": "npm run start:client",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start AI Service Only (Port 8000)",
+      "type": "shell",
+      "command": "npm run start:ai",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Run All Tests",
+      "type": "shell",
+      "command": "npm test",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    }
+  ]
+}

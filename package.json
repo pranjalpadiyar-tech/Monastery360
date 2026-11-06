@@ -1,0 +1,17 @@
+{
+  "name": "monastery360",
+  "version": "1.0.0",
+  "description": "Monastery360 - Virtual Sanctuaries & AI Heritage Guide for Sikkim Monasteries",
+  "scripts": {
+    "start": "concurrently -k -n \"ai,server,client\" -c \"magenta,green,cyan\" \"npm run start:ai\" \"npm run start:server\" \"npm run start:client\"",
+    "dev": "concurrently -k -n \"ai,server,client\" -c \"magenta,green,cyan\" \"npm run start:ai\" \"npm run start:server\" \"npm run start:client\"",
+    "start:ai": "cd ai-service && python main.py",
+    "start:server": "cd server && npm start",
+    "start:client": "cd client && npm run dev",
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "test": "cd server && npm test && cd ../client && npm test -- --run"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -33,6 +33,36 @@ Monastery360 is a production-ready digital heritage platform preserving and pres
 
 ---
 
+## ⚡ VS Code Single-Command Run (All 3 Services)
+
+Open the project folder `monastery360` in **VS Code**, and run all services with **ek single command**:
+
+### Method 1: VS Code Terminal (Recommended)
+Open the integrated terminal in VS Code (`Ctrl + ~`) and type:
+```bash
+npm run dev
+```
+*(or `npm start`)*
+
+This runs all 3 services concurrently with color-coded live logs:
+- 🟣 **AI Service (FastAPI):** [http://localhost:8000](http://localhost:8000)
+- 🟢 **Backend (Express):** [http://localhost:5000](http://localhost:5000)
+- 🔵 **Frontend (React/Vite):** [http://localhost:3000](http://localhost:3000)
+
+### Method 2: VS Code Keyboard Shortcut
+Press **`Ctrl + Shift + B`** in VS Code to trigger the default build task (`Start Monastery360 (All Services)`).
+
+### Method 3: VS Code Run / Debug
+Press **`F5`** to launch all services via `.vscode/launch.json`.
+
+### Method 4: Double-Click Script (Windows)
+Double-click `start.bat` or run in terminal:
+```powershell
+.\start.bat
+```
+
+---
+
 ## 🚀 One-Command Local Run (Docker Compose)
 
 To start the entire platform (PostgreSQL, Express Backend, FastAPI AI Service, and React Frontend Nginx) in one command:
