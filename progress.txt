@@ -2,8 +2,8 @@
 
 ## Current Milestone: MVP Implementation
 - [x] Initial Spec and Project Setup (SPEC.md created)
-- [ ] Backend Scaffolding & Prisma Schema Setup
-- [ ] Backend Auth, CRUD, Seed Script & Jest Tests
+- [x] Backend Scaffolding & Prisma Schema Setup
+- [x] Backend Auth, CRUD, Seed Script & Jest Tests
 - [ ] AI Service (FastAPI + LangChain + FAISS + Gemini API)
 - [ ] Frontend Scaffolding & Tailwind Setup (React 18 + Vite)
 - [ ] Frontend Core State (Zustand) & Routing

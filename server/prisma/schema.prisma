@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(VISITOR)
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}
+
+enum Role {
+  ADMIN
+  VISITOR
+  CONTRIBUTOR
+}
+
+model Monastery {
+  id           String        @id @default(cuid())
+  name         String
+  slug         String        @unique
+  description  String
+  history      String
+  sect         String
+  era          String
+  latitude     Float
+  longitude    Float
+  address      String
+  timings      String
+  images       String[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  archiveItems ArchiveItem[]
+  virtualTours VirtualTour[]
+  festivals    Festival[]
+
+  @@map("monasteries")
+}
+
+model ArchiveItem {
+  id          String          @id @default(cuid())
+  title       String
+  category    ArchiveCategory
+  description String
+  fileUrl     String
+  fileType    String
+  monasteryId String
+  monastery   Monastery       @relation(fields: [monasteryId], references: [id], onDelete: Cascade)
+  createdAt   DateTime        @default(now())
+
+  @@map("archive_items")
+}
+
+enum ArchiveCategory {
+  MANUSCRIPT
+  MURAL
+  ARTIFACT
+  PHOTO
+  DOCUMENT
+}
+
+model VirtualTour {
+  id          String    @id @default(cuid())
+  monasteryId String
+  monastery   Monastery @relation(fields: [monasteryId], references: [id], onDelete: Cascade)
+  panoramaUrl String
+  hotspots    Json
+  createdAt   DateTime  @default(now())
+
+  @@map("virtual_tours")
+}
+
+model Festival {
+  id          String    @id @default(cuid())
+  name        String
+  date        DateTime
+  description String
+  monasteryId String
+  monastery   Monastery @relation(fields: [monasteryId], references: [id], onDelete: Cascade)
+
+  @@map("festivals")
+}
