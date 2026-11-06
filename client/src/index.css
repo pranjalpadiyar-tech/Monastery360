@@ -7,6 +7,8 @@
     background-color: #0c0b0b;
     color: #f5f2eb;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, .font-heading {
@@ -15,17 +17,170 @@
   }
 }
 
+/* Professional UI/UX Button & Interactive Design System */
+@layer components {
+  /* 1. Primary Royal Maroon Action Button */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.75rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #7a152a 0%, #911a33 50%, #631222 100%);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    box-shadow: 0 4px 14px 0 rgba(107, 20, 38, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px 0 rgba(107, 20, 38, 0.5), 0 0 16px rgba(212, 175, 55, 0.3);
+    border-color: rgba(212, 175, 55, 0.65);
+  }
+
+  .btn-primary:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 6px 0 rgba(107, 20, 38, 0.4);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 2. Radiant Himalayan Gold Button */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.75rem;
+    color: #120e0e;
+    background: linear-gradient(135deg, #d4af37 0%, #ecd077 50%, #c49d28 100%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 16px 0 rgba(212, 175, 55, 0.32), inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .btn-gold:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 22px 0 rgba(212, 175, 55, 0.55);
+  }
+
+  .btn-gold:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  /* 3. Frosted Glass Secondary Button */
+  .btn-glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 0.75rem;
+    color: #e2d9cf;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.25);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .btn-glass:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(212, 175, 55, 0.45);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  .btn-glass:active {
+    transform: translateY(1px) scale(0.98);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  /* 4. Filter / Category Pill Button */
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.4rem 0.875rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .btn-pill-active {
+    background: linear-gradient(135deg, #7a152a 0%, #631222 100%);
+    color: #ffffff;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    box-shadow: 0 2px 10px rgba(107, 20, 38, 0.4);
+  }
+
+  .btn-pill-inactive {
+    background: rgba(255, 255, 255, 0.04);
+    color: #a89b8d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .btn-pill-inactive:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+  }
+
+  /* 5. Interactive Glass Cards */
+  .card-premium {
+    background: linear-gradient(180deg, rgba(22, 18, 16, 0.85) 0%, rgba(14, 12, 11, 0.95) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-premium:hover {
+    border-color: rgba(212, 175, 55, 0.45);
+    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.8), 0 0 20px -5px rgba(212, 175, 55, 0.15);
+    transform: translateY(-2px);
+  }
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #141312;
+  background: #100e0d;
 }
 ::-webkit-scrollbar-thumb {
-  background: #3e3833;
-  border-radius: 4px;
+  background: #2f2924;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #d4af37;
@@ -35,13 +190,13 @@
 .leaflet-container {
   width: 100%;
   height: 100%;
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   background-color: #1a1816;
 }
 
 /* Pannellum viewer tweaks */
 .pnlm-container {
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   overflow: hidden;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
 }
@@ -50,14 +205,17 @@
   background-color: #6b1426 !important;
   border: 1px solid #d4af37 !important;
   color: #fff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 0.5rem !important;
 }
 
 .pnlm-tooltip span {
-  background-color: rgba(20, 15, 15, 0.9) !important;
+  background-color: rgba(20, 15, 15, 0.95) !important;
   color: #f4efe6 !important;
   border: 1px solid #d4af37 !important;
   font-family: 'Plus Jakarta Sans', sans-serif !important;
   font-size: 13px !important;
-  padding: 6px 10px !important;
-  border-radius: 6px !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.5) !important;
 }

@@ -70,7 +70,7 @@ export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal 
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-[#6b1426] via-[#85182f] to-[#d4af37] text-white rounded-full shadow-2xl hover:scale-105 transition-all duration-200 border border-[#d4af37]/40 group`}
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-5 py-3.5 btn-primary rounded-full shadow-2xl hover:scale-105 transition-all duration-300 border border-[#d4af37]/60 group"
         >
           <Sparkles className="w-5 h-5 text-[#d4af37] group-hover:rotate-12 transition-transform" />
           <span className="text-xs font-semibold tracking-wider uppercase">
@@ -215,7 +215,7 @@ export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal 
             <button
               type="submit"
               disabled={loading || !inputValue.trim()}
-              className="p-2.5 bg-[#6b1426] hover:bg-[#85182f] text-white rounded-xl disabled:opacity-50 transition border border-[#d4af37]/30 shadow"
+              className="p-2.5 btn-primary rounded-xl disabled:opacity-50 transition"
             >
               <Send className="w-4 h-4 text-[#d4af37]" />
             </button>

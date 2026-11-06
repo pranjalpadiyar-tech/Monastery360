@@ -76,10 +76,10 @@ export default function SacredGlossaryModal({ isOpen, onClose }) {
               <button
                 key={lang}
                 onClick={() => setActiveLang(lang)}
-                className={`px-2.5 py-1 rounded-lg capitalize text-[11px] font-semibold transition ${
+                className={`btn-pill text-[11px] capitalize ${
                   activeLang === lang
-                    ? 'bg-[#d4af37] text-black'
-                    : 'bg-white/5 text-[#d8cfc4] hover:text-white'
+                    ? 'btn-pill-active'
+                    : 'btn-pill-inactive'
                 }`}
               >
                 {lang}

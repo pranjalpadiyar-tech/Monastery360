@@ -156,7 +156,7 @@ export default function AboutProjectPage() {
               href="/api/openapi/export-dataset"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2 bg-[#6b1426] hover:bg-[#85182f] border border-[#d4af37]/40 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+              className="btn-primary text-xs"
             >
               <Database className="w-3.5 h-3.5 text-[#d4af37]" />
               <span>Download JSON</span>
@@ -165,14 +165,14 @@ export default function AboutProjectPage() {
               href="/api/openapi/export-csv"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2 bg-[#1a2332] hover:bg-[#223047] border border-[#64b5f6]/40 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+              className="btn-glass text-xs text-[#64b5f6] border-[#64b5f6]/40"
             >
               <Layers className="w-3.5 h-3.5 text-[#64b5f6]" />
               <span>Download CSV</span>
             </a>
             <Link
               to="/archive"
-              className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+              className="btn-glass text-xs text-emerald-400 border-emerald-500/40"
             >
               <Globe className="w-3.5 h-3.5 text-emerald-400" />
               <span>Open Data Hub</span>
@@ -223,7 +223,7 @@ export default function AboutProjectPage() {
       <div className="text-center pt-2 pb-6">
         <Link
           to="/monasteries"
-          className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-[#6b1426] via-[#85182f] to-[#d4af37] text-white font-bold text-xs rounded-xl shadow-xl hover:brightness-110 transition"
+          className="btn-primary px-8 py-3.5 text-sm shadow-xl"
         >
           <span>Explore All Digitized Monasteries</span>
           <ArrowRight className="w-4 h-4" />

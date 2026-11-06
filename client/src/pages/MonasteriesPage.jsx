@@ -96,7 +96,9 @@ export default function MonasteriesPage() {
             >
               <option value="">All Sikkim Districts</option>
               <option value="East Sikkim">East Sikkim (Gangtok & Rumtek)</option>
-              <option value="West Sikkim">West Sikkim (Pelling)</option>
+              <option value="West Sikkim">West Sikkim (Pelling & Yuksom)</option>
+              <option value="South Sikkim">South Sikkim (Namchi & Ravangla)</option>
+              <option value="North Sikkim">North Sikkim (Phodong & Labrang)</option>
             </select>
           </div>
         </div>
@@ -135,7 +137,7 @@ export default function MonasteriesPage() {
           </p>
           <button
             onClick={clearFilters}
-            className="px-4 py-2 text-xs bg-[#6b1426] text-white rounded-lg hover:bg-[#85182f]"
+            className="btn-primary text-xs"
           >
             Reset Filters
           </button>
@@ -189,14 +191,14 @@ export default function MonasteriesPage() {
                 <div className="pt-2 flex items-center gap-2">
                   <Link
                     to={`/monasteries/${m.slug}`}
-                    className="flex-1 py-2 px-3 text-center text-xs font-semibold bg-[#6b1426] hover:bg-[#85182f] text-white rounded-lg transition"
+                    className="btn-primary flex-1 text-center py-2 text-xs"
                   >
                     View Details & Tour
                   </Link>
                   <Link
                     to={`/monasteries/${m.slug}?tab=tours`}
                     title="Launch 360° Tour"
-                    className="p-2 bg-white/5 hover:bg-white/10 text-[#d4af37] border border-[#2c241c] rounded-lg transition"
+                    className="btn-glass p-2 text-[#d4af37]"
                   >
                     <Eye className="w-4 h-4" />
                   </Link>

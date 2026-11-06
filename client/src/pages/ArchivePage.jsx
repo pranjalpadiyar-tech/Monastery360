@@ -132,10 +132,10 @@ export default function ArchivePage() {
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`text-xs px-4 py-2 rounded-xl transition ${
+              className={`btn-pill ${
                 selectedCategory === cat.id
-                  ? 'bg-[#6b1426] text-white font-bold border border-[#d4af37]/40 shadow-sm'
-                  : 'bg-white/5 text-[#a89b8d] hover:bg-white/10 hover:text-white'
+                  ? 'btn-pill-active'
+                  : 'btn-pill-inactive'
               }`}
             >
               {cat.label}
@@ -275,7 +275,7 @@ export default function ArchivePage() {
                 </span>
                 <button
                   onClick={() => setActiveModalItem(null)}
-                  className="px-5 py-2 text-xs font-semibold bg-[#6b1426] text-white rounded-xl hover:bg-[#85182f]"
+                  className="btn-primary text-xs px-5 py-2"
                 >
                   Close Document
                 </button>

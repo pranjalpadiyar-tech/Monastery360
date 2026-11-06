@@ -47,20 +47,20 @@ export default function VirtualToursPage() {
       </div>
 
       {/* Monastery Selector Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#2c241c] pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-[#2c241c] pb-4">
         {monasteries.map((m) => (
           <button
             key={m.id || m.slug}
             onClick={() => setSelectedSlug(m.slug)}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition ${
               selectedSlug === m.slug
-                ? 'bg-[#6b1426] text-white border border-[#d4af37]/40 shadow-lg'
-                : 'bg-[#151210] text-[#a89b8d] border border-[#2a221b] hover:text-white hover:bg-white/5'
+                ? 'btn-primary border-[#d4af37]'
+                : 'btn-glass text-[#a89b8d]'
             }`}
           >
             <Compass className="w-4 h-4 text-[#d4af37]" />
             <span>{m.name}</span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-black/40 text-[#d4af37]">
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-black/40 text-[#d4af37] font-mono">
               {m.sect}
             </span>
           </button>

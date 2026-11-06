@@ -42,14 +42,14 @@ export default function OpenDataHub() {
           <div className="flex flex-wrap sm:flex-col gap-2 shrink-0">
             <button
               onClick={() => api.exportDataset()}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#6b1426] hover:bg-[#85182f] border border-[#d4af37]/50 text-white rounded-xl text-xs font-bold transition shadow-lg"
+              className="btn-primary text-xs shadow-lg"
             >
               <FileCode className="w-4 h-4 text-[#d4af37]" />
               <span>Download Full JSON</span>
             </button>
             <button
               onClick={() => api.exportCsvDataset()}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1a2332] hover:bg-[#223047] border border-[#64b5f6]/50 text-white rounded-xl text-xs font-bold transition shadow-lg"
+              className="btn-glass text-xs text-[#64b5f6] border-[#64b5f6]/40 shadow-lg"
             >
               <FileSpreadsheet className="w-4 h-4 text-[#64b5f6]" />
               <span>Download CSV (Tabular)</span>

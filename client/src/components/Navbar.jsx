@@ -100,13 +100,13 @@ export default function Navbar() {
               <div className="flex items-center gap-2">
                 <Link
                   to="/login"
-                  className="px-3 py-1.5 text-xs font-medium text-[#d8cfc4] hover:text-white transition"
+                  className="btn-glass px-3.5 py-1.5 text-xs font-semibold"
                 >
                   Sign In
                 </Link>
                 <Link
                   to="/signup"
-                  className="px-3.5 py-1.5 text-xs font-semibold text-[#140e0e] bg-gradient-to-r from-[#d4af37] to-[#e6ca65] hover:brightness-110 rounded-lg shadow-sm transition"
+                  className="btn-gold px-4 py-1.5 text-xs"
                 >
                   Join
                 </Link>

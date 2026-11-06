@@ -54,7 +54,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
               to="/virtual-tours"
-              className="flex items-center gap-2 px-6 py-3.5 bg-gradient-to-r from-[#6b1426] to-[#85182f] text-white rounded-xl font-semibold text-sm hover:brightness-110 shadow-lg border border-[#d4af37]/40 transition"
+              className="btn-primary px-7 py-3.5 text-sm shadow-xl"
             >
               <Eye className="w-4 h-4 text-[#d4af37]" />
               <span>Launch 360° Virtual Tours</span>
@@ -62,7 +62,7 @@ export default function HomePage() {
 
             <Link
               to="/monasteries"
-              className="flex items-center gap-2 px-6 py-3.5 bg-white/5 hover:bg-white/10 text-white rounded-xl font-semibold text-sm border border-[#2c241c] transition"
+              className="btn-glass px-6 py-3.5 text-sm"
             >
               <Compass className="w-4 h-4 text-[#d4af37]" />
               <span>Browse All Monasteries</span>
@@ -70,7 +70,7 @@ export default function HomePage() {
 
             <Link
               to="/map"
-              className="flex items-center gap-2 px-6 py-3.5 bg-white/5 hover:bg-white/10 text-white rounded-xl font-semibold text-sm border border-[#2c241c] transition"
+              className="btn-glass px-6 py-3.5 text-sm"
             >
               <MapPin className="w-4 h-4 text-[#d4af37]" />
               <span>Interactive Map</span>
@@ -118,17 +118,17 @@ export default function HomePage() {
         <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => setGlossaryOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-[#d4af37] text-xs font-semibold border border-[#d4af37]/40 transition"
+            className="btn-glass text-xs"
           >
-            <BookOpen className="w-3.5 h-3.5" />
+            <BookOpen className="w-3.5 h-3.5 text-[#d4af37]" />
             <span>Sacred Lexicon (3 Languages)</span>
           </button>
 
           <button
             onClick={() => api.exportDataset()}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6b1426] hover:bg-[#85182f] text-white text-xs font-semibold shadow-lg transition"
+            className="btn-primary text-xs"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5 text-[#d4af37]" />
             <span>Export Open JSON Dataset</span>
           </button>
         </div>
@@ -210,14 +210,15 @@ export default function HomePage() {
                 <div className="pt-2 flex items-center gap-2">
                   <Link
                     to={`/monasteries/${m.slug}`}
-                    className="flex-1 py-2 px-3 text-center text-xs font-semibold bg-[#6b1426] hover:bg-[#85182f] text-white rounded-lg transition"
+                    className="btn-primary flex-1 text-center py-2 text-xs"
                   >
-                    View Details & Tour
+                    <span>View Details & Tour</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <Link
                     to={`/monasteries/${m.slug}?tab=tours`}
                     title="Open 360° Tour"
-                    className="p-2 bg-white/5 hover:bg-white/10 text-[#d4af37] border border-[#2c241c] rounded-lg transition"
+                    className="btn-glass p-2 text-[#d4af37]"
                   >
                     <Eye className="w-4 h-4" />
                   </Link>

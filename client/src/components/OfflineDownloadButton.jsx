@@ -90,7 +90,7 @@ export default function OfflineDownloadButton({ monastery }) {
   return (
     <button
       onClick={handleDownload}
-      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1e1a17] hover:bg-[#2a221b] text-white text-xs font-semibold rounded-xl border border-[#d4af37]/40 shadow transition group"
+      className="btn-glass text-xs group"
     >
       {downloaded ? (
         <>

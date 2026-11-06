@@ -197,7 +197,7 @@ export default function ResponsibleTourismAndFeedback({ monasterySlug, monastery
             <button
               type="submit"
               disabled={submitting || !pledgeChecked}
-              className="w-full py-2.5 px-4 bg-[#6b1426] hover:bg-[#85182f] text-white font-semibold rounded-xl border border-[#d4af37]/40 shadow disabled:opacity-50 transition flex items-center justify-center gap-2"
+              className="btn-primary w-full py-2.5 px-4 flex items-center justify-center gap-2"
             >
               <span>{submitting ? 'Submitting...' : 'Post to Guestbook'}</span>
               <Send className="w-3.5 h-3.5 text-[#d4af37]" />
