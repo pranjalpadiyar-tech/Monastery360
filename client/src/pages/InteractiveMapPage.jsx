@@ -7,16 +7,19 @@ import MonasteryMap from '../components/MonasteryMap';
 export default function InteractiveMapPage() {
   const [monasteries, setMonasteries] = useState([]);
   const [circuits, setCircuits] = useState([]);
+  const [districtsWeather, setDistrictsWeather] = useState([]);
   const [selectedCircuit, setSelectedCircuit] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     Promise.all([
       api.getMonasteries(),
-      api.getPilgrimageCircuits()
-    ]).then(([monData, circData]) => {
+      api.getPilgrimageCircuits(),
+      api.getAllDistrictsWeather().catch(() => ({ districts: [] }))
+    ]).then(([monData, circData, weatherData]) => {
       setMonasteries(monData.monasteries || []);
       setCircuits(circData.circuits || []);
+      setDistrictsWeather(weatherData.districts || []);
     }).catch(console.error)
       .finally(() => setLoading(false));
   }, []);
@@ -36,6 +39,33 @@ export default function InteractiveMapPage() {
           Explore the spatial distribution of 10 holy monastic seats across East, West, South, and North Sikkim. Inspect coordinates, founding eras, live elevations, and sacred pilgrimage circuits.
         </p>
       </div>
+
+      {/* Live District Telemetry Ticker (Open-Meteo Real-Time Multi-District API) */}
+      {districtsWeather.length > 0 && (
+        <div className="bg-[#141110] border border-[#d4af37]/30 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="font-heading font-bold text-white uppercase tracking-wider text-xs">
+              Live District Weather:
+            </span>
+            <span className="text-[10px] text-emerald-400 font-mono">Open-Meteo Active</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {districtsWeather.map((d) => (
+              <div
+                key={d.key}
+                className="bg-black/40 border border-white/5 hover:border-[#d4af37]/40 px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs transition"
+              >
+                <span className="text-[#d8cfc4] font-medium">{d.name.split(' ')[0]}</span>
+                <span className="text-[#d4af37] font-bold font-mono">{d.temperature}</span>
+                <span className="text-[10px] text-[#8a7f72]">{d.condition}</span>
+                <span className="text-[10px] text-sky-400 font-mono">({d.elevation})</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Pilgrimage Circuits Bar */}
       {circuits.length > 0 && (

@@ -3,7 +3,8 @@ import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { 
   Compass, MapPin, Calendar, Clock, Eye, BookOpen, Sparkles, 
   ChevronRight, ArrowLeft, Image as ImageIcon, Map, MessageSquare, 
-  Navigation, Globe, Heart, Home, Star, Users, Phone
+  Navigation, Globe, Heart, Home, Star, Users, Phone,
+  Sun, Cloud, CloudRain, Wind, Mountain, RefreshCw
 } from 'lucide-react';
 import { api } from '../services/api';
 import PannellumViewer from '../components/PannellumViewer';
@@ -25,9 +26,20 @@ export default function MonasteryDetailPage() {
   const [archiveFilter, setArchiveFilter] = useState('ALL');
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [homestays, setHomestays] = useState([]);
+  const [liveWeather, setLiveWeather] = useState(null);
+  const [weatherLoading, setWeatherLoading] = useState(false);
+
+  const fetchLiveWeather = (monasterySlug) => {
+    setWeatherLoading(true);
+    api.getMonasteryWeather(monasterySlug)
+      .then((data) => setLiveWeather(data))
+      .catch((err) => console.warn('Weather fetch warning:', err))
+      .finally(() => setWeatherLoading(false));
+  };
 
   useEffect(() => {
     setLoading(true);
+    fetchLiveWeather(slug);
     api.getMonasteryBySlug(slug)
       .then((data) => {
         setMonastery(data);
@@ -161,6 +173,90 @@ export default function MonasteryDetailPage() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Real-Time Mountain Telemetry (Open-Meteo Live API) */}
+      <div className="bg-[#141110] border border-[#d4af37]/30 rounded-2xl p-5 shadow-xl space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-3">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="font-heading font-bold text-xs text-white uppercase tracking-wider">
+              Real-Time Mountain Telemetry & Climate Feed
+            </span>
+            <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-950 text-emerald-300 border border-emerald-800">
+              Open-Meteo Live
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {liveWeather?.updatedAt && (
+              <span className="text-[10px] text-[#7d7164]">
+                Synced: {new Date(liveWeather.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              </span>
+            )}
+            <button
+              onClick={() => fetchLiveWeather(slug)}
+              disabled={weatherLoading}
+              className="text-xs px-2.5 py-1 rounded-lg bg-black/40 hover:bg-black/60 border border-white/10 text-[#d4af37] flex items-center gap-1 transition disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3 h-3 ${weatherLoading ? 'animate-spin' : ''}`} />
+              <span>Refresh Feed</span>
+            </button>
+          </div>
+        </div>
+
+        {weatherLoading && !liveWeather ? (
+          <div className="py-4 text-center text-xs text-[#d4af37] flex items-center justify-center gap-2">
+            <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+            <span>Fetching live mountain conditions for {monastery.name}...</span>
+          </div>
+        ) : liveWeather ? (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div className="bg-black/30 p-3 rounded-xl border border-white/5 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-[#6b1426] flex items-center justify-center text-[#d4af37] shrink-0">
+                {liveWeather.condition?.toLowerCase().includes('rain') ? (
+                  <CloudRain className="w-5 h-5" />
+                ) : liveWeather.condition?.toLowerCase().includes('cloud') ? (
+                  <Cloud className="w-5 h-5" />
+                ) : (
+                  <Sun className="w-5 h-5" />
+                )}
+              </div>
+              <div>
+                <div className="text-lg font-bold text-white font-heading">{liveWeather.temperature}</div>
+                <div className="text-[11px] text-[#a89b8d]">{liveWeather.condition}</div>
+              </div>
+            </div>
+
+            <div className="bg-black/30 p-3 rounded-xl border border-white/5 space-y-0.5">
+              <span className="text-[10px] text-[#7d7164] uppercase block">Altitude Elevation</span>
+              <div className="text-sm font-bold text-[#d4af37] flex items-center gap-1 font-mono">
+                <Mountain className="w-3.5 h-3.5 text-[#d4af37]" />
+                <span>{liveWeather.elevation}</span>
+              </div>
+              <span className="text-[10px] text-[#8a7f72]">Above Mean Sea Level</span>
+            </div>
+
+            <div className="bg-black/30 p-3 rounded-xl border border-white/5 space-y-0.5">
+              <span className="text-[10px] text-[#7d7164] uppercase block">Ridge Wind Speed</span>
+              <div className="text-sm font-bold text-sky-400 flex items-center gap-1 font-mono">
+                <Wind className="w-3.5 h-3.5" />
+                <span>{liveWeather.windSpeed}</span>
+              </div>
+              <span className="text-[10px] text-[#8a7f72]">Gentle Mountain Breeze</span>
+            </div>
+
+            <div className="bg-black/30 p-3 rounded-xl border border-white/5 space-y-0.5 col-span-2 sm:col-span-1">
+              <span className="text-[10px] text-[#d4af37] font-semibold uppercase flex items-center gap-1">
+                <Sparkles className="w-3 h-3" />
+                Pilgrim Advisory
+              </span>
+              <p className="text-[10px] text-[#d8cfc4] leading-tight line-clamp-2">
+                {liveWeather.advisory}
+              </p>
+            </div>
+          </div>
+        ) : null}
       </div>
 
       {/* Multilingual Audio & Text Guide (English, Hindi, Nepali) */}

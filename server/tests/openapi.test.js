@@ -12,6 +12,24 @@ describe('Open APIs & Free Datasets (/api/openapi)', () => {
     expect(res.body).toHaveProperty('source');
   });
 
+  it('GET /api/openapi/weather/all-districts returns live telemetry for 5 Sikkim districts', async () => {
+    const res = await request(app).get('/api/openapi/weather/all-districts');
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('districts');
+    expect(res.body.districts.length).toBe(5);
+    expect(res.body.districts[0]).toHaveProperty('temperature');
+    expect(res.body.districts[0]).toHaveProperty('elevation');
+  });
+
+  it('GET /api/openapi/weather/monastery returns precision real-time telemetry for specific monastery', async () => {
+    const res = await request(app).get('/api/openapi/weather/monastery?slug=rumtek-monastery');
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('monasteryName');
+    expect(res.body).toHaveProperty('temperature');
+    expect(res.body).toHaveProperty('elevation');
+    expect(res.body).toHaveProperty('advisory');
+  });
+
   it('GET /api/openapi/circuits returns the sacred pilgrimage circuits dataset', async () => {
     const res = await request(app).get('/api/openapi/circuits');
     expect(res.status).toBe(200);

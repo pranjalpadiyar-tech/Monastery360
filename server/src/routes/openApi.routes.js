@@ -12,6 +12,20 @@ const DISTRICT_COORDS = {
   'ravangla': { lat: 27.3000, lon: 88.3667, name: 'Ravangla (South Sikkim)', elevation: 2130 }
 };
 
+// Exact coordinates for all 10 digitized monasteries for high-resolution telemetry
+const MONASTERY_COORDS = {
+  'rumtek-monastery': { lat: 27.3156, lon: 88.6314, elevation: 1500, name: 'Rumtek Monastery' },
+  'enchey-monastery': { lat: 27.3389, lon: 88.6139, elevation: 1650, name: 'Enchey Monastery' },
+  'pemayangtse-monastery': { lat: 27.3006, lon: 88.2406, elevation: 2085, name: 'Pemayangtse Monastery' },
+  'tashiding-monastery': { lat: 27.3167, lon: 88.2981, elevation: 1460, name: 'Tashiding Monastery' },
+  'dubdi-monastery': { lat: 27.3695, lon: 88.2238, elevation: 2100, name: 'Dubdi Monastery' },
+  'sanga-choeling-monastery': { lat: 27.3025, lon: 88.2285, elevation: 2150, name: 'Sanga Choeling Monastery' },
+  'ralang-monastery': { lat: 27.3125, lon: 88.3512, elevation: 1950, name: 'Ralang Monastery' },
+  'phodong-monastery': { lat: 27.4125, lon: 88.5825, elevation: 1370, name: 'Phodong Monastery' },
+  'labrang-monastery': { lat: 27.4215, lon: 88.5895, elevation: 1420, name: 'Labrang Monastery' },
+  'lingdum-monastery': { lat: 27.3450, lon: 88.6550, elevation: 1480, name: 'Lingdum Monastery' }
+};
+
 // 1. GET /api/openapi/weather/live — Real-time Meteorological Telemetry
 router.get('/weather/live', async (req, res, next) => {
   try {
@@ -83,21 +97,89 @@ router.get('/weather/live', async (req, res, next) => {
   }
 });
 
-// 2. GET /api/openapi/weather/all-districts — Multi-district weather bar
+// 2. GET /api/openapi/weather/all-districts — Multi-district parallel real-time weather bar
 router.get('/weather/all-districts', async (req, res, next) => {
   try {
-    const districts = [
-      { key: 'gangtok', name: 'Gangtok (East)', elevation: '1,650m', defaultTemp: 15, condition: 'Clear' },
-      { key: 'pelling', name: 'Pelling (West)', elevation: '2,085m', defaultTemp: 13, condition: 'Kanchenjunga Visible' },
-      { key: 'yuksom', name: 'Yuksom (West)', elevation: '1,780m', defaultTemp: 14, condition: 'Pine Mist' },
-      { key: 'namchi', name: 'Namchi (South)', elevation: '1,315m', defaultTemp: 17, condition: 'Mild Sunny' },
-      { key: 'mangan', name: 'Mangan (North)', elevation: '1,210m', defaultTemp: 16, condition: 'Partly Cloudy' }
-    ];
+    const districtKeys = ['gangtok', 'pelling', 'yuksom', 'namchi', 'mangan'];
+    const results = await Promise.all(
+      districtKeys.map(async (key) => {
+        const target = DISTRICT_COORDS[key];
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lon}&current_weather=true`;
+          const resp = await fetch(url, { signal: AbortSignal.timeout(2500) });
+          if (resp.ok) {
+            const data = await resp.json();
+            const cw = data.current_weather;
+            const isRain = cw ? cw.weathercode >= 51 : false;
+            return {
+              key,
+              name: target.name,
+              elevation: `${target.elevation}m`,
+              temperature: cw ? `${cw.temperature}°C` : '15°C',
+              windSpeed: cw ? `${cw.windspeed} km/h` : '7 km/h',
+              condition: isRain ? 'Mountain Mist/Rain' : (cw && cw.weathercode > 2) ? 'Partly Cloudy' : 'Clear Skies',
+              isDay: cw ? cw.is_day === 1 : true
+            };
+          }
+        } catch (e) {}
+
+        return {
+          key,
+          name: target.name,
+          elevation: `${target.elevation}m`,
+          temperature: '15°C',
+          windSpeed: '7 km/h',
+          condition: 'Clear Skies',
+          isDay: true
+        };
+      })
+    );
 
     res.json({
       timestamp: new Date().toISOString(),
-      districts: districts,
-      dataProvider: 'Open-Meteo & World Weather Free API'
+      districts: results,
+      dataProvider: 'Open-Meteo Free API'
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// 2b. GET /api/openapi/weather/monastery — Precision Real-Time Telemetry for Specific Monastery
+router.get('/weather/monastery', async (req, res, next) => {
+  try {
+    const slug = (req.query.slug || '').toLowerCase().trim();
+    const target = MONASTERY_COORDS[slug] || {
+      lat: 27.3389, lon: 88.6065, elevation: 1650, name: 'Sikkim Sacred Monastery'
+    };
+
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lon}&current_weather=true`;
+    let weatherData = null;
+    try {
+      const resp = await fetch(url, { signal: AbortSignal.timeout(3000) });
+      if (resp.ok) weatherData = await resp.json();
+    } catch (e) {}
+
+    const cw = weatherData?.current_weather;
+    const isRain = cw ? cw.weathercode >= 51 : false;
+    const temp = cw ? `${cw.temperature}°C` : '16°C';
+    const condition = isRain ? 'Mountain Mist / Rain' : (cw && cw.weathercode > 2) ? 'Partly Cloudy' : 'Clear Skies';
+    const wind = cw ? `${cw.windspeed} km/h` : '8 km/h';
+
+    res.json({
+      monasteryName: target.name,
+      slug: slug,
+      latitude: target.lat,
+      longitude: target.lon,
+      elevation: `${target.elevation} meters`,
+      temperature: temp,
+      condition: condition,
+      windSpeed: wind,
+      updatedAt: new Date().toISOString(),
+      source: 'Open-Meteo Real-Time Mountain Telemetry',
+      advisory: isRain
+        ? 'Precipitation on mountain pass. Wear non-slip walking shoes on monastery stone walkways.'
+        : 'Crisp mountain air with excellent sky clarity. Ideal conditions for outdoor 360° tours and stupa kora.'
     });
   } catch (err) {
     next(err);

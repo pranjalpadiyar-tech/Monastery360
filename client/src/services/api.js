@@ -151,6 +151,10 @@ export const api = {
     return fetchWithAuth('/openapi/weather/all-districts');
   },
 
+  getMonasteryWeather: (slug) => {
+    return fetchWithAuth(`/openapi/weather/monastery?slug=${encodeURIComponent(slug)}`);
+  },
+
   getPilgrimageCircuits: () => {
     return fetchWithAuth('/openapi/circuits');
   },

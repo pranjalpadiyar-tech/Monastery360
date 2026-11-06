@@ -22,15 +22,15 @@ export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal 
   const [loading, setLoading] = useState(false);
 
   const suggestedQuestions = monasteryName ? [
+    `Current live weather at ${monasteryName}?`,
     `Who founded ${monasteryName} and in what era?`,
-    `What sacred Cham dances and festivals take place here?`,
-    `What are the nearby attractions around ${monasteryName}?`,
-    `What are the visiting hours and sacred rules?`
+    `What are the sacred visiting rules and photography etiquette?`,
+    `What festivals take place here?`
   ] : [
-    `Current weather in Gangtok kaisa hai?`,
-    `Which is the oldest monastery in Sikkim?`,
-    `How to reach Sikkim from Bagdogra / NJP?`,
-    `Tell me about Mount Kanchenjunga.`
+    `🌤️ Gangtok live weather kaisa hai?`,
+    `❄️ Sikkim me snowfall kab hoti hai?`,
+    `🚗 How to reach Sikkim from Bagdogra / NJP?`,
+    `☸️ Buddha ke 4 aarya satya kya hain?`
   ];
 
   const handleSend = async (questionText) => {
@@ -129,6 +129,17 @@ export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal 
                   }`}
                 >
                   <p className="whitespace-pre-line">{m.content}</p>
+
+                  {/* Real-time sync badge */}
+                  {m.sources && m.sources.some(s => {
+                    const str = `${s.sourceType || ''} ${s.topic || ''} ${s.title || ''}`.toLowerCase();
+                    return str.includes('real-time') || str.includes('weather') || str.includes('meteorological') || str.includes('live');
+                  }) && (
+                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 mt-2 rounded bg-emerald-950/80 border border-emerald-700/50 text-[10px] text-emerald-300 font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>⚡ Live Real-Time Telemetry Grounded</span>
+                    </div>
+                  )}
 
                   {/* Sources citation */}
                   {m.sources && m.sources.length > 0 && (

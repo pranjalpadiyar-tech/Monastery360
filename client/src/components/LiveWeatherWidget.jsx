@@ -14,12 +14,14 @@ export default function LiveWeatherWidget() {
   const [selectedLoc, setSelectedLoc] = useState('gangtok');
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [lastUpdated, setLastUpdated] = useState(null);
 
   const fetchWeather = async (locKey) => {
     setLoading(true);
     try {
       const data = await api.getLiveWeather(locKey);
       setWeather(data);
+      setLastUpdated(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
     } catch (err) {
       console.warn('Weather fetch error:', err);
     } finally {
@@ -29,6 +31,11 @@ export default function LiveWeatherWidget() {
 
   useEffect(() => {
     fetchWeather(selectedLoc);
+    // Real-time automatic polling every 60 seconds
+    const interval = setInterval(() => {
+      fetchWeather(selectedLoc);
+    }, 60000);
+    return () => clearInterval(interval);
   }, [selectedLoc]);
 
   return (
@@ -41,13 +48,20 @@ export default function LiveWeatherWidget() {
             <span>Open-Meteo Live Mountain Weather Telemetry</span>
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           </div>
-          <h3 className="font-heading font-bold text-lg text-white">
-            Real-Time Climate & Pilgrimage Advisory
-          </h3>
+          <div className="flex items-center gap-3">
+            <h3 className="font-heading font-bold text-lg text-white">
+              Real-Time Climate & Pilgrimage Advisory
+            </h3>
+            {lastUpdated && (
+              <span className="text-[10px] text-[#7d7164] hidden sm:inline">
+                (Synced: {lastUpdated})
+              </span>
+            )}
+          </div>
         </div>
 
-        {/* Location selector pills */}
-        <div className="flex flex-wrap gap-1.5">
+        {/* Location selector pills & Refresh Button */}
+        <div className="flex flex-wrap items-center gap-1.5">
           {LOCATIONS.map((loc) => (
             <button
               key={loc.key}
@@ -61,6 +75,14 @@ export default function LiveWeatherWidget() {
               {loc.label}
             </button>
           ))}
+          <button
+            onClick={() => fetchWeather(selectedLoc)}
+            disabled={loading}
+            title="Refresh Real-Time Data"
+            className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-[#d4af37] transition border border-white/10 disabled:opacity-50 ml-1"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+          </button>
         </div>
       </div>
 
