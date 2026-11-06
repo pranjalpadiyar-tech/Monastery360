@@ -22,3 +22,4 @@
 - [x] End-to-end Verification (40 backend Jest tests pass, 3 Vitest client tests pass, Vite build successful) & Atomic Git Commits
 - [x] Deep Heritage Knowledge Engine & Smart Concept Extraction (State symbols, 1975 accession, 6 districts, Chogyals, Bhumchu, Sangtok Palri, Sacred lakes, Nathu La, Tribal heritage, and targeted answers for any query)
 - [x] Full Automated Verification: 45 Backend Jest Tests Pass (100%), 3 Vitest Tests Pass, Vite Build Clean, 3 Daemon Microservices Live
+- [x] Removed Project Vision Page & Navigation Link from Navbar per user instruction (Navbar & routing updated)
