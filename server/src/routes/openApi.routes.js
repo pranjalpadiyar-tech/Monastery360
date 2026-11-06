@@ -1,6 +1,12 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../db');
+const { 
+  KAGGLE_TOURISM_FOOTFALL, 
+  KAGGLE_CLIMATE_NORMALS, 
+  KAGGLE_PILGRIM_SENTIMENT 
+} = require('../data/kaggleDatasets');
+const { SKLEARN_CLUSTERS_DATA } = require('../data/sklearnDatasets');
 
 // District coordinate mappings for Open-Meteo Free API
 const DISTRICT_COORDS = {
@@ -527,6 +533,164 @@ router.get('/elevation-profiles', (req, res) => {
         difficulty: 'Smooth paved road through Martam village and paddy fields.'
       }
     ]
+  });
+});
+
+// 10. GET /api/openapi/datasets/catalog — Full Catalog of Scikit-Learn & Kaggle Open Datasets
+router.get('/datasets/catalog', (req, res) => {
+  res.json({
+    platform: 'Monastery360 Open Data & ML Repository',
+    license: 'Creative Commons CC BY 4.0 & Open Database License (ODbL)',
+    datasets: [
+      {
+        id: 'kaggle-tourism-footfall',
+        name: 'Kaggle: Sikkim Tourism Footfall & Monthly Visitor Flow (2019-2025)',
+        recordsCount: KAGGLE_TOURISM_FOOTFALL.length,
+        format: ['JSON', 'CSV'],
+        jsonUrl: '/api/openapi/kaggle/tourism',
+        csvUrl: '/api/openapi/kaggle/tourism/csv',
+        description: 'Monthly arrivals of domestic and international pilgrims and tourists across Sikkim with seasonality indices and revenue.'
+      },
+      {
+        id: 'kaggle-climate-normals',
+        name: 'Kaggle: Himalayan High-Altitude Mountain Climate & Precipitation Time-Series',
+        recordsCount: KAGGLE_CLIMATE_NORMALS.length,
+        format: ['JSON', 'CSV'],
+        jsonUrl: '/api/openapi/kaggle/climate',
+        csvUrl: '/api/openapi/kaggle/climate/csv',
+        description: 'Multi-station meteorological normals (temperature, precipitation, snowfall days, visibility) for mountain monasteries.'
+      },
+      {
+        id: 'kaggle-pilgrim-sentiment',
+        name: 'Kaggle: Pilgrim Experience, Ratings & Sentiment Analysis Dataset',
+        recordsCount: KAGGLE_PILGRIM_SENTIMENT.length,
+        format: ['JSON', 'CSV'],
+        jsonUrl: '/api/openapi/kaggle/sentiment',
+        csvUrl: '/api/openapi/kaggle/sentiment/csv',
+        description: 'Visitor reviews, serenity scores, cleanliness scores, and qualitative reflections for responsible tourism.'
+      },
+      {
+        id: 'sklearn-monastery-clusters',
+        name: 'Scikit-Learn: KMeans Spatial & TF-IDF Semantic Clusters with PCA 2D Embeddings',
+        recordsCount: SKLEARN_CLUSTERS_DATA.monasteryEmbeddings.length,
+        format: ['JSON'],
+        jsonUrl: '/api/openapi/sklearn/clusters',
+        description: 'Unsupervised machine learning grouping monasteries by geospatial coordinates and architectural text similarity.'
+      }
+    ]
+  });
+});
+
+// 11. Kaggle Tourism Footfall (JSON & CSV)
+router.get('/kaggle/tourism', (req, res) => {
+  res.json({
+    source: 'Kaggle Open Tourism Series / Sikkim Tourism Development Corporation',
+    timeframe: '2024–2025 Annual Data',
+    data: KAGGLE_TOURISM_FOOTFALL
+  });
+});
+
+router.get('/kaggle/tourism/csv', (req, res) => {
+  const headers = ['Year', 'Month', 'Domestic_Tourists', 'Foreign_Tourists', 'Peak_Season', 'Top_District', 'Avg_Stay_Days', 'Estimated_Revenue_INR'];
+  const rows = KAGGLE_TOURISM_FOOTFALL.map(r => [
+    r.year,
+    `"${r.month}"`,
+    r.domesticTourists,
+    r.foreignTourists,
+    r.peakSeason ? 'TRUE' : 'FALSE',
+    `"${r.topDistrict}"`,
+    r.avgStayDays,
+    `"${r.estimatedRevenueINR}"`
+  ]);
+  const csvContent = [headers.join(','), ...rows.map(row => row.join(','))].join('\n');
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="kaggle_sikkim_tourism_footfall.csv"');
+  res.send(csvContent);
+});
+
+// 12. Kaggle Climate Normals (JSON & CSV)
+router.get('/kaggle/climate', (req, res) => {
+  res.json({
+    source: 'Kaggle Mountain Climate Data / India Meteorological Department & Open-Meteo',
+    data: KAGGLE_CLIMATE_NORMALS
+  });
+});
+
+router.get('/kaggle/climate/csv', (req, res) => {
+  const headers = ['Station', 'Elevation_M', 'District', 'Month', 'Mean_Temp_C', 'Min_Temp_C', 'Max_Temp_C', 'Precipitation_MM', 'Snowfall_Days', 'Humidity_Pct', 'Mountain_Visibility_Idx'];
+  const rows = KAGGLE_CLIMATE_NORMALS.map(r => [
+    `"${r.station}"`,
+    r.elevationM,
+    `"${r.district}"`,
+    `"${r.month}"`,
+    r.meanTempC,
+    r.minTempC,
+    r.maxTempC,
+    r.precipitationMM,
+    r.snowfallDays,
+    r.humidityPct,
+    r.mountainVisibilityIdx
+  ]);
+  const csvContent = [headers.join(','), ...rows.map(row => row.join(','))].join('\n');
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="kaggle_himalayan_climate_normals.csv"');
+  res.send(csvContent);
+});
+
+// 13. Kaggle Pilgrim Sentiment (JSON & CSV)
+router.get('/kaggle/sentiment', (req, res) => {
+  res.json({
+    source: 'Kaggle Pilgrim Experience & Heritage Tourism Sentiment Dataset',
+    data: KAGGLE_PILGRIM_SENTIMENT
+  });
+});
+
+router.get('/kaggle/sentiment/csv', (req, res) => {
+  const headers = ['Review_ID', 'Monastery', 'Origin', 'Rating', 'Sentiment', 'Cleanliness_Score', 'Serenity_Score', 'Spiritual_Depth', 'Comment'];
+  const rows = KAGGLE_PILGRIM_SENTIMENT.map(r => [
+    `"${r.reviewId}"`,
+    `"${r.monastery}"`,
+    `"${r.origin}"`,
+    r.rating,
+    `"${r.sentiment}"`,
+    r.cleanlinessScore,
+    r.serenityScore,
+    `"${r.spiritualDepth}"`,
+    `"${r.comment.replace(/"/g, '""')}"`
+  ]);
+  const csvContent = [headers.join(','), ...rows.map(row => row.join(','))].join('\n');
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="kaggle_pilgrim_sentiment_analysis.csv"');
+  res.send(csvContent);
+});
+
+// 14. Scikit-Learn Clusters & Recommendation Embeddings
+router.get('/sklearn/clusters', async (req, res) => {
+  // If AI microservice is reachable, query live python ml_analytics; else return precomputed scikit-learn embeddings
+  try {
+    const aiRes = await fetch('http://localhost:8000/ml/clusters', { signal: AbortSignal.timeout(1200) });
+    if (aiRes.ok) {
+      const liveData = await aiRes.json();
+      if (liveData && liveData.monasteries && liveData.monasteries.length > 0) {
+        return res.json({
+          ...SKLEARN_CLUSTERS_DATA,
+          clusters: liveData.clusters || SKLEARN_CLUSTERS_DATA.clusterProfiles,
+          clusterProfiles: SKLEARN_CLUSTERS_DATA.clusterProfiles,
+          livePythonModel: true,
+          monasteries: liveData.monasteries
+        });
+      }
+    }
+  } catch (e) {
+    // Fall back to precomputed verified scikit-learn dataset
+  }
+
+  res.json({
+    ...SKLEARN_CLUSTERS_DATA,
+    clusters: SKLEARN_CLUSTERS_DATA.clusterProfiles,
+    clusterProfiles: SKLEARN_CLUSTERS_DATA.clusterProfiles,
+    livePythonModel: false,
+    monasteries: SKLEARN_CLUSTERS_DATA.monasteryEmbeddings
   });
 });
 

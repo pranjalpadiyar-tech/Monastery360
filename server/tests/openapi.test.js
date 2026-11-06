@@ -79,4 +79,62 @@ describe('Open APIs & Free Datasets (/api/openapi)', () => {
     expect(res.body.trails.length).toBeGreaterThanOrEqual(3);
     expect(res.body.trails[0]).toHaveProperty('elevationGain');
   });
+
+  it('GET /api/openapi/datasets/catalog returns catalog of Scikit-Learn & Kaggle datasets', async () => {
+    const res = await request(app).get('/api/openapi/datasets/catalog');
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('datasets');
+    expect(res.body.datasets.length).toBe(4);
+    expect(res.body.datasets.some(d => d.id === 'sklearn-monastery-clusters')).toBe(true);
+    expect(res.body.datasets.some(d => d.id === 'kaggle-tourism-footfall')).toBe(true);
+  });
+
+  it('GET /api/openapi/kaggle/tourism returns JSON tourism footfall series and CSV export', async () => {
+    const jsonRes = await request(app).get('/api/openapi/kaggle/tourism');
+    expect(jsonRes.status).toBe(200);
+    expect(jsonRes.body).toHaveProperty('data');
+    expect(jsonRes.body.data.length).toBe(12);
+    expect(jsonRes.body.data[0]).toHaveProperty('domesticTourists');
+
+    const csvRes = await request(app).get('/api/openapi/kaggle/tourism/csv');
+    expect(csvRes.status).toBe(200);
+    expect(csvRes.headers['content-type']).toContain('text/csv');
+    expect(csvRes.text).toContain('Domestic_Tourists');
+  });
+
+  it('GET /api/openapi/kaggle/climate returns high-altitude climate normals and CSV export', async () => {
+    const jsonRes = await request(app).get('/api/openapi/kaggle/climate');
+    expect(jsonRes.status).toBe(200);
+    expect(jsonRes.body).toHaveProperty('data');
+    expect(jsonRes.body.data.length).toBe(12);
+    expect(jsonRes.body.data[0]).toHaveProperty('station');
+
+    const csvRes = await request(app).get('/api/openapi/kaggle/climate/csv');
+    expect(csvRes.status).toBe(200);
+    expect(csvRes.headers['content-type']).toContain('text/csv');
+    expect(csvRes.text).toContain('Mountain_Visibility_Idx');
+  });
+
+  it('GET /api/openapi/kaggle/sentiment returns pilgrim sentiment ratings and CSV export', async () => {
+    const jsonRes = await request(app).get('/api/openapi/kaggle/sentiment');
+    expect(jsonRes.status).toBe(200);
+    expect(jsonRes.body).toHaveProperty('data');
+    expect(jsonRes.body.data.length).toBe(8);
+
+    const csvRes = await request(app).get('/api/openapi/kaggle/sentiment/csv');
+    expect(csvRes.status).toBe(200);
+    expect(csvRes.headers['content-type']).toContain('text/csv');
+    expect(csvRes.text).toContain('Serenity_Score');
+  });
+
+  it('GET /api/openapi/sklearn/clusters returns ML KMeans clusters and recommendations', async () => {
+    const res = await request(app).get('/api/openapi/sklearn/clusters');
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('clusters');
+    expect(res.body.clusters.length).toBe(3);
+    expect(res.body).toHaveProperty('monasteries');
+    expect(res.body.monasteries.length).toBe(10);
+    expect(res.body.monasteries[0]).toHaveProperty('similarityScore');
+    expect(res.body.monasteries[0]).toHaveProperty('name');
+  });
 });

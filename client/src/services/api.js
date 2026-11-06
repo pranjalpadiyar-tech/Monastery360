@@ -181,5 +181,38 @@ export const api = {
 
   exportCsvDataset: () => {
     window.open(`${API_BASE}/openapi/export-csv`, '_blank');
+  },
+
+  // Scikit-Learn & Kaggle Datasets
+  getDatasetsCatalog: () => {
+    return fetchWithAuth('/openapi/datasets/catalog');
+  },
+
+  getKaggleTourism: () => {
+    return fetchWithAuth('/openapi/kaggle/tourism');
+  },
+
+  getKaggleClimate: () => {
+    return fetchWithAuth('/openapi/kaggle/climate');
+  },
+
+  getKaggleSentiment: () => {
+    return fetchWithAuth('/openapi/kaggle/sentiment');
+  },
+
+  getSklearnClusters: () => {
+    return fetchWithAuth('/openapi/sklearn/clusters');
+  },
+
+  exportKaggleTourismCsv: () => {
+    window.open(`${API_BASE}/openapi/kaggle/tourism/csv`, '_blank');
+  },
+
+  exportKaggleClimateCsv: () => {
+    window.open(`${API_BASE}/openapi/kaggle/climate/csv`, '_blank');
+  },
+
+  exportKaggleSentimentCsv: () => {
+    window.open(`${API_BASE}/openapi/kaggle/sentiment/csv`, '_blank');
   }
 };

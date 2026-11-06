@@ -160,6 +160,11 @@ def health_check():
         "documents_indexed": len(MONASTERY_DOCS)
     }
 
+@app.get("/ml/clusters")
+def get_ml_clusters(k: int = 3):
+    from ml_analytics import compute_sklearn_clusters
+    return compute_sklearn_clusters(k=k)
+
 @app.post("/chat", response_model=ChatResponse)
 async def chat(query: Query):
     question = query.question.strip()
