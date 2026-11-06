@@ -37,4 +37,28 @@ describe('Open APIs & Free Datasets (/api/openapi)', () => {
     expect(res.body).toHaveProperty('license');
     expect(res.body.monasteries.length).toBeGreaterThanOrEqual(5);
   });
+
+  it('GET /api/openapi/export-csv returns tabular CSV open data', async () => {
+    const res = await request(app).get('/api/openapi/export-csv');
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toContain('text/csv');
+    expect(res.text).toContain('Name,Slug,Sect,Era');
+    expect(res.text).toContain('Rumtek');
+  });
+
+  it('GET /api/openapi/asi-monuments returns ASI protected monuments dataset', async () => {
+    const res = await request(app).get('/api/openapi/asi-monuments');
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('monuments');
+    expect(res.body.monuments.length).toBeGreaterThanOrEqual(4);
+    expect(res.body.monuments[0]).toHaveProperty('id', 'N-SK-1');
+  });
+
+  it('GET /api/openapi/elevation-profiles returns mountain hiking and trail elevation gains', async () => {
+    const res = await request(app).get('/api/openapi/elevation-profiles');
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('trails');
+    expect(res.body.trails.length).toBeGreaterThanOrEqual(3);
+    expect(res.body.trails[0]).toHaveProperty('elevationGain');
+  });
 });

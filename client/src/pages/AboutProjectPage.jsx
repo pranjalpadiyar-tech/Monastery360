@@ -140,6 +140,66 @@ export default function AboutProjectPage() {
         </div>
       </section>
 
+      {/* Free Open APIs & Public Datasets Commitment */}
+      <section className="bg-[#14110f] border border-[#2a221b] rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <span className="text-xs text-[#d4af37] uppercase font-bold tracking-wider">Open Science & Digital Humanities</span>
+            <h3 className="text-xl font-heading font-bold text-white">100% Free APIs & Public Datasets</h3>
+            <p className="text-xs text-[#a89b8d] max-w-xl">
+              Monastery360 is built entirely on open protocols, public-domain media archives, open meteorological stations, and government open data (OGD).
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <a
+              href="/api/openapi/export-dataset"
+              target="_blank"
+              rel="noreferrer"
+              className="px-4 py-2 bg-[#6b1426] hover:bg-[#85182f] border border-[#d4af37]/40 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+            >
+              <Database className="w-3.5 h-3.5 text-[#d4af37]" />
+              <span>Download JSON</span>
+            </a>
+            <a
+              href="/api/openapi/export-csv"
+              target="_blank"
+              rel="noreferrer"
+              className="px-4 py-2 bg-[#1a2332] hover:bg-[#223047] border border-[#64b5f6]/40 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+            >
+              <Layers className="w-3.5 h-3.5 text-[#64b5f6]" />
+              <span>Download CSV</span>
+            </a>
+            <Link
+              to="/archive"
+              className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+            >
+              <Globe className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Open Data Hub</span>
+            </Link>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-[#a89b8d]">
+          <div className="p-3 bg-black/30 rounded-xl border border-white/5">
+            <strong className="text-white block mb-0.5">Open-Meteo</strong>
+            Real-time elevation & weather without rate limits or keys.
+          </div>
+          <div className="p-3 bg-black/30 rounded-xl border border-white/5">
+            <strong className="text-white block mb-0.5">Wikimedia Commons</strong>
+            Live public-domain cultural photography & CC-BY media.
+          </div>
+          <div className="p-3 bg-black/30 rounded-xl border border-white/5">
+            <strong className="text-white block mb-0.5">OpenStreetMap</strong>
+            Open GIS road network & hiking trail topography.
+          </div>
+          <div className="p-3 bg-black/30 rounded-xl border border-white/5">
+            <strong className="text-white block mb-0.5">ASI & UNESCO OGD</strong>
+            National Monuments of India & Mixed Heritage records.
+          </div>
+        </div>
+      </section>
+
       {/* Sustainable Development Goals Alignment */}
       <section className="rounded-3xl bg-gradient-to-r from-[#1c1214] via-[#24171a] to-[#1a1411] border border-[#d4af37]/30 p-6 sm:p-8 space-y-4 shadow-xl">
         <h3 className="font-heading font-bold text-lg text-white">United Nations Sustainable Development Goals (SDGs)</h3>

@@ -163,7 +163,19 @@ export const api = {
     return fetchWithAuth('/openapi/glossary');
   },
 
+  getAsiMonuments: () => {
+    return fetchWithAuth('/openapi/asi-monuments');
+  },
+
+  getElevationProfiles: () => {
+    return fetchWithAuth('/openapi/elevation-profiles');
+  },
+
   exportDataset: () => {
     window.open(`${API_BASE}/openapi/export-dataset`, '_blank');
+  },
+
+  exportCsvDataset: () => {
+    window.open(`${API_BASE}/openapi/export-csv`, '_blank');
   }
 };

@@ -34,17 +34,26 @@ export default function Footer() {
           <div>
             <h4 className="font-heading text-white text-xs tracking-wider uppercase mb-3 text-[#d4af37]">Open Data & APIs</h4>
             <ul className="space-y-2 text-xs">
-              <li><span className="text-[#d8cfc4]">OpenStreetMap GIS</span></li>
+              <li><span className="text-[#d8cfc4]">OpenStreetMap GIS & Elevation</span></li>
               <li><span className="text-[#d8cfc4]">Open-Meteo Mountain Climate</span></li>
               <li><span className="text-[#d8cfc4]">Wikimedia Commons Public Media</span></li>
-              <li>
+              <li><span className="text-[#d8cfc4]">ASI National Monuments & UNESCO</span></li>
+              <li className="pt-1 flex flex-col gap-1.5">
                 <a
                   href="/api/openapi/export-dataset"
                   target="_blank"
                   rel="noreferrer"
                   className="text-[#d4af37] hover:underline flex items-center gap-1 font-semibold"
                 >
-                  <span>Download JSON Dataset</span>
+                  <span>📥 Download JSON Open Dataset</span>
+                </a>
+                <a
+                  href="/api/openapi/export-csv"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#64b5f6] hover:underline flex items-center gap-1 font-semibold"
+                >
+                  <span>📊 Download CSV (Data Science/GIS)</span>
                 </a>
               </li>
             </ul>

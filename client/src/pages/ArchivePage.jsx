@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, Filter, Search, Eye, X, Tag, Globe, Sparkles } from 'lucide-react';
+import { BookOpen, Filter, Search, Eye, X, Tag, Globe, Sparkles, Database } from 'lucide-react';
 import { api } from '../services/api';
 import WikimediaCommonsExplorer from '../components/WikimediaCommonsExplorer';
+import OpenDataHub from '../components/OpenDataHub';
 
 const CATEGORIES = [
   { id: 'ALL', label: 'All Collections' },
@@ -100,9 +101,26 @@ export default function ArchivePage() {
             Free API
           </span>
         </button>
+
+        <button
+          onClick={() => setActiveTab('opendata')}
+          className={`pb-3 text-xs font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition ${
+            activeTab === 'opendata'
+              ? 'border-[#d4af37] text-white'
+              : 'border-transparent text-[#a89b8d] hover:text-white'
+          }`}
+        >
+          <Database className="w-4 h-4 text-[#d4af37]" />
+          <span>Open Data & Elevation Hub</span>
+          <span className="px-1.5 py-0.2 rounded text-[9px] bg-[#6b1426] text-[#d4af37] border border-[#d4af37]/40">
+            ASI & DEM
+          </span>
+        </button>
       </div>
 
-      {activeTab === 'wikimedia' ? (
+      {activeTab === 'opendata' ? (
+        <OpenDataHub />
+      ) : activeTab === 'wikimedia' ? (
         <WikimediaCommonsExplorer />
       ) : (
         <>
