@@ -43,6 +43,27 @@ export const useAuthStore = create((set, get) => ({
     }
   },
 
+  loginWithGoogle: async ({ email, name, avatar }) => {
+    set({ loading: true, error: null });
+    try {
+      const res = await fetch(`${API_BASE}/auth/google`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, name, avatar })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Google Sign-In failed');
+      }
+      get().setAuth(data.user, data.accessToken, data.refreshToken);
+      set({ loading: false });
+      return data.user;
+    } catch (err) {
+      set({ loading: false, error: err.message });
+      throw err;
+    }
+  },
+
   signup: async (name, email, password, role = 'VISITOR') => {
     set({ loading: true, error: null });
     try {

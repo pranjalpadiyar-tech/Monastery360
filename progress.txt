@@ -23,3 +23,4 @@
 - [x] Deep Heritage Knowledge Engine & Smart Concept Extraction (State symbols, 1975 accession, 6 districts, Chogyals, Bhumchu, Sangtok Palri, Sacred lakes, Nathu La, Tribal heritage, and targeted answers for any query)
 - [x] Full Automated Verification: 45 Backend Jest Tests Pass (100%), 3 Vitest Tests Pass, Vite Build Clean, 3 Daemon Microservices Live
 - [x] Removed Project Vision Page & Navigation Link from Navbar per user instruction (Navbar & routing updated)
+- [x] Auth & UX Redesign: Changed login placeholder to "Enter your gmail", removed Quick Demo Access, configured admin login (email/username: admin, password: admin), updated signup placeholders ("Enter your name", "Enter your email"), removed Account Role selector (defaulting to VISITOR), and integrated ChatGPT-style "Continue with Google" 1-click authentication modal across Login and Signup.

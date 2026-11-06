@@ -592,14 +592,31 @@ function initInMemoryStore() {
     }
   ];
 
-  const adminHash = bcrypt.hashSync("Admin123!", 10);
+  const adminHash = bcrypt.hashSync("admin", 10);
+  const adminLegacyHash = bcrypt.hashSync("Admin123!", 10);
   const visitorHash = bcrypt.hashSync("Visitor123!", 10);
 
   inMemoryStore.users.push(
     {
       id: "usr_admin",
-      email: "admin@monastery360.org",
+      email: "admin",
       password: adminHash,
+      name: "Heritage Administrator",
+      role: "ADMIN",
+      createdAt: new Date()
+    },
+    {
+      id: "usr_admin_gmail",
+      email: "admin@gmail.com",
+      password: adminHash,
+      name: "Heritage Administrator",
+      role: "ADMIN",
+      createdAt: new Date()
+    },
+    {
+      id: "usr_admin_legacy",
+      email: "admin@monastery360.org",
+      password: adminLegacyHash,
       name: "Heritage Administrator",
       role: "ADMIN",
       createdAt: new Date()
@@ -698,7 +715,23 @@ const db = {
         return prisma.user.findUnique({ where });
       }
       return inMemoryStore.users.find(u => 
-        (where.id && u.id === where.id) || (where.email && u.email === where.email)
+        (where.id && u.id === where.id) || (where.email && u.email.toLowerCase() === where.email.toLowerCase())
+      ) || null;
+    },
+    findFirst: async ({ where }) => {
+      if (isPostgresAvailable) {
+        return prisma.user.findFirst({ where });
+      }
+      if (where.OR && Array.isArray(where.OR)) {
+        return inMemoryStore.users.find(u => {
+          return where.OR.some(clause => {
+            return (clause.id && u.id === clause.id) || 
+                   (clause.email && u.email.toLowerCase() === clause.email.toLowerCase());
+          });
+        }) || null;
+      }
+      return inMemoryStore.users.find(u => 
+        (where.id && u.id === where.id) || (where.email && u.email.toLowerCase() === where.email.toLowerCase())
       ) || null;
     },
     create: async ({ data }) => {
