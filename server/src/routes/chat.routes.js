@@ -11,8 +11,18 @@ const chatSchema = z.object({
 
 const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'http://localhost:8000';
 
+// In-Memory Weather Cache (10 minutes TTL)
+const WEATHER_CACHE = new Map();
+const WEATHER_CACHE_TTL = 10 * 60 * 1000;
+
 // Real-time Live Weather Fetcher
 async function fetchRealtimeWeather(location = 'Gangtok') {
+  const cacheKey = location.toLowerCase();
+  const cached = WEATHER_CACHE.get(cacheKey);
+  if (cached && Date.now() < cached.exp) {
+    return cached.data;
+  }
+
   try {
     const url = `https://wttr.in/${encodeURIComponent(location)}?format=j1`;
     const res = await fetch(url, { headers: { 'User-Agent': 'Monastery360/2.0' }, signal: AbortSignal.timeout(3500) });
@@ -24,7 +34,7 @@ async function fetchRealtimeWeather(location = 'Gangtok') {
         const temp = current.temp_C;
         const humidity = current.humidity;
         const wind = current.windspeedKmph;
-        return {
+        const result = {
           answer: `🌤️ Real-Time Live Weather in ${location}, Sikkim:\n• Condition: ${desc}\n• Temperature: ${temp}°C\n• Humidity: ${humidity}%\n• Wind Speed: ${wind} km/h\n\nTips for travelers: Mountain weather can change quickly, so carry layered woolens and a light waterproof jacket.`,
           sources: [
             {
@@ -34,6 +44,8 @@ async function fetchRealtimeWeather(location = 'Gangtok') {
             }
           ]
         };
+        WEATHER_CACHE.set(cacheKey, { data: result, exp: Date.now() + WEATHER_CACHE_TTL });
+        return result;
       }
     }
   } catch (err) {

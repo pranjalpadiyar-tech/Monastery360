@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { MessageSquare, Sparkles, Send, X, Bot, User, BookOpen, ExternalLink, Globe } from 'lucide-react';
+import { MessageSquare, Sparkles, Send, X, Bot, User, BookOpen, ExternalLink, Globe, Copy, Check } from 'lucide-react';
 import { api } from '../services/api';
 
 export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal = false }) {
@@ -9,10 +9,13 @@ export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal 
   const activeSlug = monasterySlug || (pathMatch ? pathMatch[1] : null);
 
   const [isOpen, setIsOpen] = useState(false);
+  const [copiedIdx, setCopiedIdx] = useState(null);
+  const messagesEndRef = useRef(null);
+
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: `Tashi Delek! I am your Real-Time AI Heritage Guide for ${
+      content: `Tashi Delek! I am your High-Efficiency AI Heritage Guide for ${
         monasteryName || "Sikkim's sacred monasteries"
       }. You can ask me anything about Sikkim monasteries, live weather, history, Cham mask dances, travel routes, or general facts in English, हिन्दी, or नेपाली. I provide instant, grounded answers with live sources!`,
       sources: []
@@ -21,16 +24,32 @@ export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal 
   const [inputValue, setInputValue] = useState('');
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    if (isOpen) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages, loading, isOpen]);
+
+  const handleCopy = (text, idx) => {
+    navigator.clipboard?.writeText(text);
+    setCopiedIdx(idx);
+    setTimeout(() => setCopiedIdx(null), 2000);
+  };
+
   const suggestedQuestions = monasteryName ? [
     `Current live weather at ${monasteryName}?`,
     `Who founded ${monasteryName} and in what era?`,
     `What are the sacred visiting rules and photography etiquette?`,
     `What festivals take place here?`
   ] : [
-    `🌤️ Gangtok live weather kaisa hai?`,
-    `❄️ Sikkim me snowfall kab hoti hai?`,
-    `🚗 How to reach Sikkim from Bagdogra / NJP?`,
-    `☸️ Buddha ke 4 aarya satya kya hain?`
+    `🌤️ Gangtok live weather?`,
+    `🏛️ Rumtek monastery history`,
+    `🏔️ Kanchenjunga unchai kitni hai?`,
+    `👑 Chogyal & Sikkim 1975 history`,
+    `🌿 State animal of Sikkim?`,
+    `🎭 Bhumchu holy water ceremony`,
+    `🇮🇳 Bharat ke pradhan mantri?`,
+    `🚗 Bagdogra to Gangtok distance?`
   ];
 
   const handleSend = async (questionText) => {
@@ -158,18 +177,41 @@ export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal 
                       ))}
                     </div>
                   )}
+                  {/* Copy message button */}
+                  {m.role === 'assistant' && (
+                    <div className="mt-2 pt-1 flex justify-end">
+                      <button
+                        onClick={() => handleCopy(m.content, idx)}
+                        className="text-[10px] text-[#a89b8d] hover:text-[#d4af37] flex items-center gap-1 transition"
+                        title="Copy message"
+                      >
+                        {copiedIdx === idx ? (
+                          <>
+                            <Check className="w-3 h-3 text-emerald-400" />
+                            <span className="text-emerald-400">Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3 h-3" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
 
             {loading && (
-              <div className="flex gap-2 items-center text-[#d4af37] text-xs bg-black/30 p-2.5 rounded-xl border border-white/5">
+              <div className="flex gap-2 items-center text-[#d4af37] text-xs bg-black/30 p-2.5 rounded-xl border border-white/5 animate-pulse">
                 <div className="w-5 h-5 rounded-full bg-[#6b1426] flex items-center justify-center shrink-0 animate-spin">
                   <Globe className="w-3 h-3 text-[#d4af37]" />
                 </div>
-                <span>Searching archives & live web for grounded response...</span>
+                <span>Searching real-world knowledge & neural index...</span>
               </div>
             )}
+            <div ref={messagesEndRef} />
           </div>
 
           {/* Quick suggestions */}
