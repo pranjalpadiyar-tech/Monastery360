@@ -46,6 +46,7 @@ router.get('/', async (req, res, next) => {
 
     const monasteries = await db.monastery.findMany({
       where: Object.keys(where).length > 0 ? where : undefined,
+      include: { virtualTours: true },
       orderBy: { name: 'asc' }
     });
 

@@ -63,11 +63,60 @@ const comprehensiveMonasteriesData = [
     ],
     virtualTours: [
       {
+        title: "Main Prayer Hall (Lhakhang & Golden Stupa)",
+        roomName: "Main Prayer Hall",
         panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Grand central sanctuary housing silk brocade thangkas, sacred relics, and the golden throne of the 16th Gyalwa Karmapa.",
         hotspots: [
-          { pitch: -2.1, yaw: 132.9, type: "info", text: "Main Prayer Hall (Lhakhang) - housing sacred thangkas and golden stupa." },
-          { pitch: 1.5, yaw: -50.2, type: "info", text: "Courtyard of Sacred Cham Mask Dances." },
-          { pitch: -15.0, yaw: 10.0, type: "info", text: "Monastic College (Karma Shri Nalanda Institute)." }
+          { pitch: -2.1, yaw: 132.9, type: "info", text: "Sacred Golden Stupa containing the holy relics of the 16th Karmapa." },
+          { pitch: 1.5, yaw: -50.2, type: "info", text: "Central Altar & Golden Buddha Shakyamuni statue." },
+          { pitch: -15.0, yaw: 10.0, type: "info", text: "Thangka galleries of the Karma Kagyu Golden Rosary masters." }
+        ]
+      },
+      {
+        title: "Grand Courtyard of Sacred Cham Mask Dances",
+        roomName: "Cham Courtyard",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Expansive flagstone arena where monks in silk costumes perform sacred Gutor Chham dances on Losar eve.",
+        hotspots: [
+          { pitch: 0, yaw: 90, type: "info", text: "Central ceremonial flagpole (Darchok) with consecrated prayer flags." },
+          { pitch: -5, yaw: -45, type: "info", text: "Spectator galleries overlooking the Gangtok hill ridges." },
+          { pitch: 10, yaw: 170, type: "info", text: "Entrance stairs leading to the upper shrine halls." }
+        ]
+      },
+      {
+        title: "Karma Shri Nalanda Institute (Monastic College)",
+        roomName: "Nalanda Institute",
+        panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?auto=format&fit=crop&w=400&q=80",
+        description: "Renowned international center of higher Buddhist studies, dialectics, debate halls, and philosophical classrooms.",
+        hotspots: [
+          { pitch: 5, yaw: 40, type: "info", text: "Dialectical debate floor where senior monks engage in Buddhist logic debates." },
+          { pitch: -8, yaw: 120, type: "info", text: "Golden statues of Nagarjuna, Asanga, and Mahayana philosophers." }
+        ]
+      },
+      {
+        title: "Ancient Scripture & Xylograph Library Vault",
+        roomName: "Scripture Vault",
+        panoramaUrl: "https://pannellum.org/images/jfk.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=80",
+        description: "Sacred library preserving rare hand-printed Tibetan block-print scriptures, Kangyur, and Sanskrit commentaries.",
+        hotspots: [
+          { pitch: 0, yaw: 60, type: "info", text: "Hand-carved Derge wooden xylograph printing blocks." },
+          { pitch: -10, yaw: -70, type: "info", text: "Silk-wrapped Sanskrit palm-leaf manuscripts preserved in glass reliquaries." }
+        ]
+      },
+      {
+        title: "Entrance Gateway & Himalayan Ridge Path",
+        roomName: "Entrance Gateway",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+        description: "Scenic paved mountain trail lined with massive copper prayer wheels and pine trees leading into the monastery.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Four Great Heavenly Kings (Lokapala) entrance wall murals." },
+          { pitch: -12, yaw: 110, type: "info", text: "Copper prayer wheels turned by arriving pilgrims." }
         ]
       }
     ],
@@ -141,10 +190,45 @@ const comprehensiveMonasteriesData = [
     ],
     virtualTours: [
       {
-        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        title: "Main Tantric Sanctuary & Guru Shrine",
+        roomName: "Main Sanctuary",
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1582650625119-3a31f8418b7d?auto=format&fit=crop&w=400&q=80",
+        description: "Intimate inner sanctum housing statues of Guru Padmasambhava, Avalokiteshvara, and protective wrathful deities.",
         hotspots: [
           { pitch: 0, yaw: 100, type: "info", text: "Main Sanctuary dedicated to Guru Padmasambhava, Loketeswara, and Buddha." },
           { pitch: -10, yaw: -30, type: "info", text: "Entrance Porch with wheel of life and guardian deities." }
+        ]
+      },
+      {
+        title: "Detor Cham Sacred Dance Courtyard",
+        roomName: "Detor Cham Arena",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1609137144820-21f4ec38d8f0?auto=format&fit=crop&w=400&q=80",
+        description: "Courtyard overlooking the Gangtok ridge where monks perform the miraculous Singhe Chaam snow lion dance.",
+        hotspots: [
+          { pitch: 0, yaw: 120, type: "info", text: "Spectacular panoramic viewpoint of Gangtok city and Kanchenjunga." },
+          { pitch: -12, yaw: -60, type: "info", text: "Lama Musicians pavilion where cymbals, long horns (dungchen), and drums resonate." }
+        ]
+      },
+      {
+        title: "Hermit Lama Druptob Karpo Meditation Grove",
+        roomName: "Meditation Grove",
+        panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+        description: "Historic hermitage shrine built on the original 1840 site where the flying tantric master Druptob Karpo meditated.",
+        hotspots: [
+          { pitch: 5, yaw: 50, type: "info", text: "Altar of Flying Master Druptob Karpo." }
+        ]
+      },
+      {
+        title: "Pine Forest Approach & Prayer Flag Pathway",
+        roomName: "Pine Forest Pathway",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+        description: "Peaceful hillside path shaded by towering Himalayan pine trees and colorful lungta prayer flags fluttering in the breeze.",
+        hotspots: [
+          { pitch: 0, yaw: 10, type: "info", text: "Gateway chorten greeting visitors with auspicious Sanskrit mantras." }
         ]
       }
     ],
@@ -206,10 +290,45 @@ const comprehensiveMonasteriesData = [
     ],
     virtualTours: [
       {
+        title: "Sangtok Palri (7-Tiered Wooden Celestial Palace)",
+        roomName: "Sangtok Palri Palace",
         panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=400&q=80",
+        description: "The crown jewel of Sikkim: a miraculous 7-tiered wooden sculpture representing Guru Padmasambhava's heavenly realm Zangdok Palri.",
         hotspots: [
           { pitch: 5, yaw: 15, type: "info", text: "Top Floor housing the celestial palace model Zandog Palri." },
           { pitch: -8, yaw: 120, type: "info", text: "Main Altar with supreme statues of Guru Rinpoche." }
+        ]
+      },
+      {
+        title: "Premier Nyingma Grand Assembly Hall (Lhakhang)",
+        roomName: "Main Assembly Hall",
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+        description: "Three-storied timber hall where the Ta-tshang monks (pure monks of Tibetan descent) conduct sovereign state pujas.",
+        hotspots: [
+          { pitch: 0, yaw: -70, type: "info", text: "Head Lama (Khanchhen) ceremonial throne." },
+          { pitch: -10, yaw: 80, type: "info", text: "Mural of the Three Pioneer Saints of Sikkim (Lhatsun, Kathok, and Ngadak)." }
+        ]
+      },
+      {
+        title: "Monastic Library of Tantric Manuscripts",
+        roomName: "Tantric Library",
+        panoramaUrl: "https://pannellum.org/images/jfk.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=80",
+        description: "Ancient archival archive storing hand-written xylographs and secret Nyingma Dzogchen meditation texts.",
+        hotspots: [
+          { pitch: 0, yaw: 45, type: "info", text: "17th-century original Terma scriptures revealed by Lhatsun Namkha Jigme." }
+        ]
+      },
+      {
+        title: "Pelling High Ridge & Kanchenjunga Vantage Point",
+        roomName: "Himalayan Ridge",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "High-altitude courtyard at 2,085 meters offering breathtaking uninterrupted views of the five peaks of Mount Kanchenjunga.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Direct line-of-sight to the historic ruins of Rabdentse royal palace below." }
         ]
       }
     ],
@@ -271,10 +390,44 @@ const comprehensiveMonasteriesData = [
     ],
     virtualTours: [
       {
+        title: "Chorten Thongwa Rangdrol (Stupa of Liberation)",
+        roomName: "Holy Stupa Courtyard",
         panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "The sacred stupa believed to wash away all negative karma and sins upon mere sight.",
         hotspots: [
           { pitch: 0, yaw: 45, type: "info", text: "Chorten Thongwa Rangdrol — the stupa that liberates upon sight." },
           { pitch: -5, yaw: -80, type: "info", text: "Main Temple housing Guru Padmasambhava image." }
+        ]
+      },
+      {
+        title: "Bhumchu Holy Water Sealed Sanctuary",
+        roomName: "Bhumchu Sanctuary",
+        panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "The mystical locked inner chamber where the consecrated holy water vase is kept under police and lamas' seal.",
+        hotspots: [
+          { pitch: 5, yaw: 0, type: "info", text: "Sacred Bhumchu altar where the sealed holy water vase is divined each March." }
+        ]
+      },
+      {
+        title: "River Confluence Ridge (Rangeet & Rathong Rivers)",
+        roomName: "River Ridge Overlook",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+        description: "The sacred heart-shaped hill crowned by Tashiding, flanked by two turquoise glacial rivers.",
+        hotspots: [
+          { pitch: 0, yaw: 110, type: "info", text: "Rathong and Rangeet rivers confluence gorge view." }
+        ]
+      },
+      {
+        title: "Historic Woodblock Mani Stone Sanctuary",
+        roomName: "Mani Stone Terrace",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+        description: "Terrace carved with thousands of slate stones inscribed with 'Om Mani Padme Hum'.",
+        hotspots: [
+          { pitch: 0, yaw: 30, type: "info", text: "Centuries-old stone inscriptions carved by devoted pilgrims." }
         ]
       }
     ],
@@ -324,9 +477,33 @@ const comprehensiveMonasteriesData = [
     ],
     virtualTours: [
       {
-        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        title: "Historic Two-Tiered Stone Lhakhang & Altar",
+        roomName: "Stone Lhakhang",
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80",
+        description: "Oldest existing monastery structure in Sikkim, crafted from solid river stones in 1701 AD.",
         hotspots: [
-          { pitch: 0, yaw: 120, type: "info", text: "Historic stone entrance and pine ridge view." }
+          { pitch: 0, yaw: 120, type: "info", text: "Historic stone entrance and consecrated ancient altar." }
+        ]
+      },
+      {
+        title: "Yuksom Pine Crest & Hermitage Trail",
+        roomName: "Pine Crest Overlook",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Secluded forest ridge at 2,100 meters where hermit monks retreated in silent meditation.",
+        hotspots: [
+          { pitch: 0, yaw: 90, type: "info", text: "Forest trail descending toward the Norbugang Coronation Throne." }
+        ]
+      },
+      {
+        title: "Lhatsun Chempo Memorial Meditation Shrine",
+        roomName: "Lhatsun Shrine",
+        panoramaUrl: "https://pannellum.org/images/jfk.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=80",
+        description: "Inner memorial hall preserving holy statues of the pioneer saint who flew over Mount Kanchenjunga.",
+        hotspots: [
+          { pitch: 5, yaw: 0, type: "info", text: "Gilded statue of pioneer sage Lhatsun Namkha Jigme." }
         ]
       }
     ],
@@ -368,9 +545,35 @@ const comprehensiveMonasteriesData = [
     ],
     virtualTours: [
       {
+        title: "Main Guhyamantra Prayer Hall & Ancient Relics",
+        roomName: "Main Sanctuary",
         panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Founded in 1697 AD, this hall houses 17th-century clay statues and sacred Guhyamantra esoteric scriptures.",
         hotspots: [
-          { pitch: 0, yaw: 0, type: "info", text: "Ridge entrance overlooking Kanchenjunga snow peaks." }
+          { pitch: 0, yaw: 0, type: "info", text: "Altar of Guru Padmasambhava consecrated in 1697 AD." },
+          { pitch: 5, yaw: 90, type: "info", text: "Ancient xylograph scripture library preserved on silk woodblocks." }
+        ]
+      },
+      {
+        title: "Chenrezig Skywalk & Kanchenjunga Ridge",
+        roomName: "Chenrezig Ridge Overlook",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Panoramic cliffside overlook at 2,150m offering an unobstructed view of Mount Kanchenjunga and the glass skywalk.",
+        hotspots: [
+          { pitch: 0, yaw: -45, type: "info", text: "Monumental Chenrezig statue and glass skywalk platform." },
+          { pitch: 5, yaw: 120, type: "info", text: "Panoramic view of Mount Kanchenjunga peak (8,586m)." }
+        ]
+      },
+      {
+        title: "Sacred Pine Hermitage Meditation Trail",
+        roomName: "Hermitage Trail",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+        description: "The peaceful forest path where pioneer yogis retreated for three-year silent meditation retreats.",
+        hotspots: [
+          { pitch: 0, yaw: 60, type: "info", text: "Ancient stone meditation cave and prayer flag grove." }
         ]
       }
     ],
@@ -412,9 +615,44 @@ const comprehensiveMonasteriesData = [
     ],
     virtualTours: [
       {
+        title: "Palchen Chosling Grand Assembly Hall & Golden Buddhas",
+        roomName: "Palchen Assembly Hall",
         panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?auto=format&fit=crop&w=400&q=80",
+        description: "Monumental hall housing colossal gilded statues of the Buddha, Guru Padmasambhava, and Karma Kagyu lineage masters.",
         hotspots: [
-          { pitch: 5, yaw: 90, type: "info", text: "Palchen Chosling grand assembly hall with colossal golden Buddhas." }
+          { pitch: 5, yaw: 90, type: "info", text: "Colossal gilded statues of Buddha and Kagyu masters." },
+          { pitch: -5, yaw: -60, type: "info", text: "Intricate traditional timber pillars carved with auspicious dragons." }
+        ]
+      },
+      {
+        title: "Mahakala Sacred Cham Dance Courtyard",
+        roomName: "Cham Arena",
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Vast outdoor arena where hundreds of lamas gather annually in November for the dramatic Mahakala Cham.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Central Cham arena marked for the sacred monastic circle dances." }
+        ]
+      },
+      {
+        title: "Old Ralang Historic Shrine (1768 AD)",
+        roomName: "Old Ralang Sanctuary",
+        panoramaUrl: "https://pannellum.org/images/jfk.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "The original 18th-century sanctuary blessed by the miraculous rice grains thrown from Tibet by the 9th Karmapa.",
+        hotspots: [
+          { pitch: 0, yaw: 45, type: "info", text: "Original 1768 stone shrine housing sacred relics and thangkas." }
+        ]
+      },
+      {
+        title: "Ravangla Himalayan Crest Viewpoint",
+        roomName: "Ravangla Crest",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80",
+        description: "Sweeping views of the southern Sikkim peaks and rolling tea gardens of Temi.",
+        hotspots: [
+          { pitch: 0, yaw: 135, type: "info", text: "Himalayan panoramic horizon overlooking Ravangla valley." }
         ]
       }
     ],
@@ -456,9 +694,34 @@ const comprehensiveMonasteriesData = [
     ],
     virtualTours: [
       {
+        title: "Ancient Frescoes Inner Sanctuary & Altar",
+        roomName: "Frescoes Sanctuary",
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Sacred 18th-century inner shrine with authentic mural paintings depicting the 84 Mahasiddhas and Karma Kagyu gurus.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Original 18th-century wall frescoes of the Mahasiddhas." },
+          { pitch: 5, yaw: 75, type: "info", text: "Consecrated gilded altar of Gyurmed Namgyal era." }
+        ]
+      },
+      {
+        title: "North Sikkim Teesta Valley Monastic Terrace",
+        roomName: "Valley Overlook",
         panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80",
+        description: "Terrace offering majestic vistas across the green mountain ranges and the winding Teesta river basin in North Sikkim.",
         hotspots: [
           { pitch: 0, yaw: 180, type: "info", text: "Courtyard overlooking the Teesta valley in North Sikkim." }
+        ]
+      },
+      {
+        title: "Phodong Cham Dance Outer Courtyard",
+        roomName: "Monastic Courtyard",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Open flagstone court where over 260 monks assemble for sacred ritual prayers and lunar mask dances.",
+        hotspots: [
+          { pitch: 0, yaw: 45, type: "info", text: "Monastic assembly flags and entrance to monastic quarters." }
         ]
       }
     ],
@@ -500,9 +763,34 @@ const comprehensiveMonasteriesData = [
     ],
     virtualTours: [
       {
+        title: "Unique Octagonal Stone Lhakhang & Altar",
+        roomName: "Octagonal Lhakhang",
         panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+        description: "Distinctive 1814 AD three-tier octagonal stone sanctuary — one of only a few in the entire Buddhist world.",
         hotspots: [
-          { pitch: 0, yaw: 0, type: "info", text: "Unique octagonal stone interior of Labrang Lhakhang." }
+          { pitch: 0, yaw: 0, type: "info", text: "Unique octagonal stone interior of Labrang Lhakhang." },
+          { pitch: -5, yaw: 85, type: "info", text: "Antique copper-gilt butter lamps and ancient ceremonial thrones." }
+        ]
+      },
+      {
+        title: "Royal Tumlong Capital Heritage Terrace",
+        roomName: "Tumlong Heritage Terrace",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Overlook honoring Tumlong, the 19th-century capital of the Chhogyals of Sikkim.",
+        hotspots: [
+          { pitch: 0, yaw: 110, type: "info", text: "Tumlong palace ruins ridge and lush hillsides of North Sikkim." }
+        ]
+      },
+      {
+        title: "Ancient Musical Horns & Regalia Gallery",
+        roomName: "Regalia Gallery",
+        panoramaUrl: "https://pannellum.org/images/jfk.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=80",
+        description: "Preserves two-meter long telescoping brass horns (Dungchen) and royal Namgyal artifacts.",
+        hotspots: [
+          { pitch: 0, yaw: -30, type: "info", text: "Sacred monastic instruments and centuries-old thangkas." }
         ]
       }
     ],
@@ -544,9 +832,44 @@ const comprehensiveMonasteriesData = [
     ],
     virtualTours: [
       {
+        title: "Colossal Golden Buddha Grand Sanctuary",
+        roomName: "Golden Buddha Hall",
         panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?auto=format&fit=crop&w=400&q=80",
+        description: "Spectacular 5-meter gilded Buddha Shakyamuni flanked by intricately painted murals and silk banners.",
+        hotspots: [
+          { pitch: 5, yaw: 0, type: "info", text: "5-meter gilded Buddha Shakyamuni consecrated by 12th Zurmang Gharwang Rinpoche." },
+          { pitch: -5, yaw: 90, type: "info", text: "Monks' chanting cushions and traditional ceremonial drum stations." }
+        ]
+      },
+      {
+        title: "Grand Losar Mask Dance Flagstone Courtyard",
+        roomName: "Losar Cham Courtyard",
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Massive open prayer courtyard with hundreds of fluttering prayer flags where annual Losar dances take place.",
         hotspots: [
           { pitch: 0, yaw: 45, type: "info", text: "Massive open prayer courtyard with rows of prayer flags." }
+        ]
+      },
+      {
+        title: "Zurmang Buddhist College Upper Gallery",
+        roomName: "College Balcony",
+        panoramaUrl: "https://pannellum.org/images/jfk.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=80",
+        description: "Upper colonnaded gallery overlooking the courtyard, housing Buddhist philosophy study rooms.",
+        hotspots: [
+          { pitch: 0, yaw: 90, type: "info", text: "Zurmang Buddhist Institute philosophy classrooms and debate terraces." }
+        ]
+      },
+      {
+        title: "Ranka Forest & Green Valley Panorama",
+        roomName: "Ranka Forest Overlook",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Sweeping views of pine-clad hillsides surrounding Ranka and the mist rising over the valley.",
+        hotspots: [
+          { pitch: 0, yaw: -120, type: "info", text: "Pine-clad mountain ridges of East Sikkim." }
         ]
       }
     ],
@@ -667,6 +990,10 @@ function initInMemoryStore() {
       inMemoryStore.virtualTours.push({
         id: `tour_${m.slug}_${t}`,
         monasteryId: mId,
+        title: m.virtualTours[t].title || `Viewpoint ${t + 1}`,
+        roomName: m.virtualTours[t].roomName || m.virtualTours[t].title || `View ${t + 1}`,
+        thumbnailUrl: m.virtualTours[t].thumbnailUrl || m.images?.[0] || m.virtualTours[t].panoramaUrl,
+        description: m.virtualTours[t].description || '',
         panoramaUrl: m.virtualTours[t].panoramaUrl,
         hotspots: m.virtualTours[t].hotspots,
         createdAt: new Date()
@@ -779,6 +1106,21 @@ const db = {
             });
           });
         }
+      }
+      if (args.include) {
+        results = results.map(m => {
+          const mon = { ...m };
+          if (args.include.virtualTours) {
+            mon.virtualTours = inMemoryStore.virtualTours.filter(t => t.monasteryId === m.id);
+          }
+          if (args.include.festivals) {
+            mon.festivals = inMemoryStore.festivals.filter(f => f.monasteryId === m.id);
+          }
+          if (args.include.archiveItems) {
+            mon.archiveItems = inMemoryStore.archiveItems.filter(a => a.monasteryId === m.id);
+          }
+          return mon;
+        });
       }
       return results;
     },
