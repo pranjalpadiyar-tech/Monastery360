@@ -12,7 +12,6 @@ async function fetchWithAuth(url, options = {}) {
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  // If not FormData, default to application/json
   if (!(options.body instanceof FormData) && !headers['Content-Type']) {
     headers['Content-Type'] = 'application/json';
   }
@@ -110,6 +109,36 @@ export const api = {
     return fetchWithAuth('/feedback', {
       method: 'POST',
       body: JSON.stringify(feedbackData),
+    });
+  },
+
+  // Community Integration & Local Services
+  getCommunityAll: () => {
+    return fetchWithAuth('/community/all');
+  },
+
+  getCommunityHomestays: (monasterySlug) => {
+    const qs = monasterySlug ? `?monasterySlug=${monasterySlug}` : '';
+    return fetchWithAuth(`/community/homestays${qs}`);
+  },
+
+  getCommunityGuides: (region) => {
+    const qs = region ? `?region=${encodeURIComponent(region)}` : '';
+    return fetchWithAuth(`/community/guides${qs}`);
+  },
+
+  getCommunityArtisans: () => {
+    return fetchWithAuth('/community/artisans');
+  },
+
+  getCommunityTransport: () => {
+    return fetchWithAuth('/community/transport');
+  },
+
+  submitCommunityInquiry: (inquiryData) => {
+    return fetchWithAuth('/community/inquire', {
+      method: 'POST',
+      body: JSON.stringify(inquiryData),
     });
   }
 };

@@ -3,7 +3,7 @@ import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { 
   Compass, MapPin, Calendar, Clock, Eye, BookOpen, Sparkles, 
   ChevronRight, ArrowLeft, Image as ImageIcon, Map, MessageSquare, 
-  Navigation, Globe, Heart
+  Navigation, Globe, Heart, Home, Star, Users, Phone
 } from 'lucide-react';
 import { api } from '../services/api';
 import PannellumViewer from '../components/PannellumViewer';
@@ -24,12 +24,17 @@ export default function MonasteryDetailPage() {
   const [activeTab, setActiveTab] = useState(initialTab);
   const [archiveFilter, setArchiveFilter] = useState('ALL');
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [homestays, setHomestays] = useState([]);
 
   useEffect(() => {
     setLoading(true);
     api.getMonasteryBySlug(slug)
       .then((data) => {
         setMonastery(data);
+        return api.getCommunityHomestays(slug);
+      })
+      .then((res) => {
+        if (res && res.homestays) setHomestays(res.homestays);
       })
       .catch((err) => {
         setError(err.message);
@@ -167,7 +172,8 @@ export default function MonasteryDetailPage() {
           { id: 'overview', label: 'Overview & History', icon: BookOpen },
           { id: 'tours', label: '360° Virtual Tour', icon: Eye },
           { id: 'attractions', label: `Nearby Attractions (${nearbyAttractions.length})`, icon: Navigation },
-          { id: 'archive', label: `Digital Archive (${archiveItems.length})`, icon: ImageIcon },
+          { id: 'stays', label: `Village Homestays (${homestays.length})`, icon: Home },
+          { id: 'archive', label: `Sacred Archive (${archiveItems.length})`, icon: ImageIcon },
           { id: 'festivals', label: `Festivals (${festivals.length})`, icon: Calendar },
           { id: 'map', label: 'Map & Circuit Route', icon: MapPin },
           { id: 'feedback', label: 'Guestbook & Etiquette', icon: MessageSquare }
@@ -242,7 +248,7 @@ export default function MonasteryDetailPage() {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#241e18]">
+              <div className="pt-3 border-t border-[#241e18] space-y-2">
                 <button
                   onClick={() => handleTabChange('tours')}
                   className="w-full py-2.5 px-4 bg-[#6b1426] hover:bg-[#85182f] text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 shadow transition"
@@ -250,6 +256,13 @@ export default function MonasteryDetailPage() {
                   <Eye className="w-4 h-4 text-[#d4af37]" />
                   <span>Enter 360° Panoramic View</span>
                 </button>
+                <Link
+                  to="/community-services"
+                  className="w-full py-2 px-4 bg-white/5 hover:bg-white/10 text-[#d4af37] text-xs font-semibold rounded-xl flex items-center justify-center gap-2 border border-[#2c241c] transition"
+                >
+                  <Home className="w-3.5 h-3.5" />
+                  <span>Book Village Homestays</span>
+                </Link>
               </div>
             </div>
           </div>
@@ -314,6 +327,69 @@ export default function MonasteryDetailPage() {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {/* Tab: Village Stays */}
+      {activeTab === 'stays' && (
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-xl font-heading font-bold text-white">
+                Community Homestays near {monastery.name}
+              </h2>
+              <p className="text-xs text-[#a89b8d]">
+                Stay with native Bhutia & Lepcha hosts. Enjoy authentic organic local cuisine and quiet morning temple walks.
+              </p>
+            </div>
+            <Link
+              to="/community-services"
+              className="text-xs text-[#d4af37] font-semibold hover:underline"
+            >
+              Browse All Sikkim Stays →
+            </Link>
+          </div>
+
+          {homestays.length === 0 ? (
+            <div className="bg-[#14110f] border border-[#2a221b] rounded-2xl p-8 text-center text-xs text-[#a89b8d]">
+              Browse community homestays in nearby surrounding villages on our <Link to="/community-services" className="text-[#d4af37] underline">Community Hub</Link>.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {homestays.map((hs) => (
+                <div
+                  key={hs.id}
+                  className="bg-[#151210] border border-[#2a221b] rounded-2xl overflow-hidden shadow-xl flex flex-col justify-between"
+                >
+                  <div className="h-52 relative">
+                    <img src={hs.image} alt={hs.name} className="w-full h-full object-cover" />
+                    <span className="absolute bottom-3 right-3 px-3 py-1 bg-black/75 backdrop-blur-md text-[#d4af37] text-xs font-bold rounded-lg border border-white/10">
+                      {hs.pricePerNight} / night
+                    </span>
+                  </div>
+                  <div className="p-5 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-heading font-bold text-base text-white">{hs.name}</h3>
+                      <div className="flex items-center gap-1 text-xs text-[#d4af37]">
+                        <Star className="w-3.5 h-3.5 fill-[#d4af37]" />
+                        <span>{hs.rating}</span>
+                      </div>
+                    </div>
+                    <p className="text-xs text-[#a89b8d]">{hs.description}</p>
+                    <div className="pt-2 border-t border-[#241e18] flex items-center justify-between">
+                      <span className="text-[11px] text-[#7d7164]">Host: {hs.hostName}</span>
+                      <Link
+                        to="/community-services"
+                        className="px-3 py-1.5 bg-[#6b1426] text-white text-xs font-semibold rounded-lg hover:bg-[#85182f]"
+                      >
+                        Inquire Stay
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
