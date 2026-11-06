@@ -13,4 +13,10 @@
 - [x] Frontend AI Heritage Assistant Chat Widget with Citations
 - [x] Frontend Admin Portal (Monastery CRUD, Archive Upload)
 - [x] Docker Compose, .env.example & README.md Documentation
-- [x] End-to-end Verification & Git Commits
+- [x] Open APIs, Real-time Meteorological Telemetry (Open-Meteo & wttr.in), ASI Heritage & Elevation Profiles
+- [x] AI Assistant Real-Time Adaptive Reasoning Engine (Wikipedia search fallback + dynamic query synthesis)
+- [x] Professional Developer UI/UX Polish: Design System buttons (.btn-primary, .btn-gold, .btn-glass, .btn-pill) & cards (.card-premium)
+- [x] Scikit-Learn ML Analytics (KMeans k=3 Spatial Clustering, PCA 2D Projection, TF-IDF Cosine Similarity)
+- [x] Kaggle Research Datasets (Tourism Footfall 2024-2025, Himalayan Climate Normals, Pilgrim Sentiment) with instant CSV downloads
+- [x] Interactive Frontend Hub in OpenDataHub.jsx with Scikit-Learn & Kaggle subtabs
+- [x] End-to-end Verification (40 backend Jest tests pass, 3 Vitest client tests pass, Vite build successful) & Atomic Git Commits
