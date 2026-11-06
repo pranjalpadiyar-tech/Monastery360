@@ -140,5 +140,30 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(inquiryData),
     });
+  },
+
+  // Open APIs & Free Datasets
+  getLiveWeather: (location = 'gangtok') => {
+    return fetchWithAuth(`/openapi/weather/live?location=${encodeURIComponent(location)}`);
+  },
+
+  getAllDistrictsWeather: () => {
+    return fetchWithAuth('/openapi/weather/all-districts');
+  },
+
+  getPilgrimageCircuits: () => {
+    return fetchWithAuth('/openapi/circuits');
+  },
+
+  searchWikimediaCommons: (query = 'Sikkim monastery', limit = 12) => {
+    return fetchWithAuth(`/openapi/wikimedia?query=${encodeURIComponent(query)}&limit=${limit}`);
+  },
+
+  getGlossary: () => {
+    return fetchWithAuth('/openapi/glossary');
+  },
+
+  exportDataset: () => {
+    window.open(`${API_BASE}/openapi/export-dataset`, '_blank');
   }
 };

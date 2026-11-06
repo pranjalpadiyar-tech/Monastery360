@@ -339,6 +339,226 @@ const comprehensiveMonasteriesData = [
         fileType: "image/jpeg"
       }
     ]
+  },
+  {
+    name: "Sanga Choeling Monastery",
+    slug: "sanga-choeling-monastery",
+    sect: "Nyingma",
+    era: "1697 AD",
+    latitude: 27.3056,
+    longitude: 88.2274,
+    address: "Pelling, West Sikkim 737113",
+    timings: "6:00 AM – 5:00 PM daily",
+    description: "Perched on a high ridge opposite Pemayangtse at 2,150m, Sanga Choeling is the second oldest monastery in Sikkim, reachable by a beautiful 45-minute walking trail through pine groves.",
+    history: "Founded in 1697 AD by Lhatsun Namkha Jigme, Sanga Choeling ('Island of the Guhyamantra Teaching') was built to preserve sacred esoteric Nyingma practices. It features antique statues, rare xylographs, and a monumental Chenrezig statue on the adjacent ridge with breathtaking Himalayan vistas.",
+    images: [
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Chenrezig Skywalk", distance: "0.2 km", description: "Glass skywalk offering a thrilling aerial view over Pelling valley and Mount Kanchenjunga." },
+      { name: "Pelling Helipad Viewpoint", distance: "2 km", description: "Vantage point with uninterrupted views of the Kanchenjunga range at sunrise." }
+    ],
+    festivals: [
+      {
+        name: "Lhabab Duchen & Sangha Prayers",
+        date: new Date("2026-11-01T00:00:00.000Z"),
+        description: "Annual congregational prayer and butter lamp offerings honoring Guru Padmasambhava."
+      }
+    ],
+    virtualTours: [
+      {
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Ridge entrance overlooking Kanchenjunga snow peaks." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "17th Century Bronze Padmasambhava Relic",
+        category: "ARTIFACT",
+        description: "Consecrated bronze figurine placed during the initial 1697 foundation by pioneer saint Lhatsun Namkha Jigme.",
+        fileUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Ralang Monastery",
+    slug: "ralang-monastery",
+    sect: "Kagyu",
+    era: "1768 AD (Old Ralang), 1995 (Palchen Chosling)",
+    latitude: 27.2889,
+    longitude: 88.3583,
+    address: "Ralang, Namchi, South Sikkim 737139",
+    timings: "6:00 AM – 6:00 PM daily",
+    description: "A prominent Karma Kagyu monastery established after the 9th Karmapa blessed the site with miraculous rice grains from Tibet. Home to the monumental Palchen Chosling temple.",
+    history: "Ralang Monastery in South Sikkim was founded in 1768 AD by the fourth Chhogyal to commemorate the miraculous arrival of consecrated rice cast into the air from Tibet by the 9th Karmapa Wangchuk Dorje. In 1995, the colossal Palchen Chosling Monastery was consecrated by the 12th Gyaltsab Rinpoche, housing magnificent golden Buddha statues and hundreds of monks.",
+    images: [
+      "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Ravangla Buddha Park", distance: "12 km", description: "Giant 130ft seated Buddha statue surrounded by manicured Himalayan meditation gardens." },
+      { name: "Ralong Hot Springs (Chachu)", distance: "7 km", description: "Natural sulfur thermal springs believed to hold therapeutic healing properties." }
+    ],
+    festivals: [
+      {
+        name: "Mahakala Cham Dance",
+        date: new Date("2026-11-25T00:00:00.000Z"),
+        description: "Spectacular masked dance festival performed annually in November in honor of protector deity Mahakala."
+      }
+    ],
+    virtualTours: [
+      {
+        panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        hotspots: [
+          { pitch: 5, yaw: 90, type: "info", text: "Palchen Chosling grand assembly hall with colossal golden Buddhas." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "18th-century Mahakala Silk Appliqué Thangka",
+        category: "ARTIFACT",
+        description: "Rare five-meter silk tapestry brought out exclusively during the November Mahakala Cham festival.",
+        fileUrl: "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Phodong Monastery",
+    slug: "phodong-monastery",
+    sect: "Kagyu",
+    era: "1740 AD",
+    latitude: 27.4194,
+    longitude: 88.5833,
+    address: "Phodong, North Sikkim 737116",
+    timings: "7:00 AM – 5:30 PM daily",
+    description: "Commissioned in 1740 AD by the fourth Chhogyal Gyurmed Namgyal, Phodong is one of Sikkim's six foremost monasteries, preserving ancient frescoes, murals, and scriptures.",
+    history: "Phodong Monastery belongs to the Karma Kagyu lineage and is situated 38 km north of Gangtok in North Sikkim. Reconstructed with stone and timber following the 1905 earthquake, it retains its priceless 18th-century murals, thangkas, and an active community of over 260 ordained monks.",
+    images: [
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Labrang Monastery", distance: "4 km", description: "Unique octagonal stone monastery built in 1814 AD." },
+      { name: "Seven Sisters Waterfalls", distance: "18 km", description: "Breathtaking cascade dropping down seven distinct tiers along the North Sikkim highway." }
+    ],
+    festivals: [
+      {
+        name: "Phodong Cham Mask Dance",
+        date: new Date("2026-12-18T00:00:00.000Z"),
+        description: "Annual monastic Cham dance celebrated on the 28th and 29th days of the 10th Tibetan lunar month."
+      }
+    ],
+    virtualTours: [
+      {
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        hotspots: [
+          { pitch: 0, yaw: 180, type: "info", text: "Courtyard overlooking the Teesta valley in North Sikkim." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "18th-Century Kagyu Lineage Frescoes",
+        category: "MURAL",
+        description: "Detailed wall paintings preserved on the monastery's second-tier shrine depicting the 84 Mahasiddhas.",
+        fileUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Labrang Monastery",
+    slug: "labrang-monastery",
+    sect: "Nyingma",
+    era: "1814 AD",
+    latitude: 27.4250,
+    longitude: 88.5910,
+    address: "Tumlong, North Sikkim 737116",
+    timings: "7:00 AM – 5:00 PM daily",
+    description: "Famous for its unique octagonal three-storied stone architecture and ancient museum of antique statues, musical horns, and royal regalia from Tumlong capital.",
+    history: "Constructed in 1814 AD by Gyalshe Rigzing Chempow near Tumlong (the third capital of the Namgyal kingdom), Labrang Monastery ('Lamas' Residence') follows the Nyingma order. Its distinctive octagonal timber-and-stone structure is a singular masterpiece of Himalayan religious design.",
+    images: [
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Tumlong Palace Ruins", distance: "2 km", description: "Historical ruins of the 19th-century royal palace of the Chhogyals of Sikkim." },
+      { name: "Phodong Monastery", distance: "4 km", description: "Historic 18th-century Karma Kagyu monastic seat." }
+    ],
+    festivals: [
+      {
+        name: "Tumlong Cultural Prayers",
+        date: new Date("2026-09-15T00:00:00.000Z"),
+        description: "Special ancestral prayers held in commemoration of the former royal capital."
+      }
+    ],
+    virtualTours: [
+      {
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Unique octagonal stone interior of Labrang Lhakhang." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "1814 Consecration Decree Manuscript",
+        category: "DOCUMENT",
+        description: "Original royal edict inscribed in gold ink on traditional handmade mulberry paper granting lands to Labrang.",
+        fileUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Lingdum Monastery",
+    slug: "lingdum-monastery",
+    sect: "Kagyu",
+    era: "1999 AD",
+    latitude: 27.3278,
+    longitude: 88.5861,
+    address: "Ranka, East Sikkim 737102",
+    timings: "6:00 AM – 6:00 PM daily",
+    description: "Pal Zurmang Kagyud Monastery, situated in scenic Ranka, showcases majestic classical Tibetan architecture, expansive prayer courtyards, and a grand golden Buddha statue.",
+    history: "Consecrated in 1999 under the divine vision of the 12th Zurmang Gharwang Rinpoche, Lingdum Monastery is a modern spiritual marvel nestled among green mountain ridges near Gangtok. The complex features a 5-meter gilded Buddha Shakyamuni, sprawling courtyards for annual Cham performances, and the Zurmang Buddhist College.",
+    images: [
+      "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Banjhakri Falls & Energy Park", distance: "6 km", description: "Scenic 100ft waterfall surrounded by lush ethnic shamans (Jhakri) theme park." },
+      { name: "Gangtok Ropeway", distance: "14 km", description: "Cable car offering sweeping aerial views over Gangtok city and valley." }
+    ],
+    festivals: [
+      {
+        name: "Losar Mask Dance Festival",
+        date: new Date("2027-02-09T00:00:00.000Z"),
+        description: "Four days of sacred Cham dances performed in the vast courtyards to welcome the Tibetan New Year."
+      }
+    ],
+    virtualTours: [
+      {
+        panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        hotspots: [
+          { pitch: 0, yaw: 45, type: "info", text: "Massive open prayer courtyard with rows of prayer flags." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "2000 Consecration Ceremony Photograph",
+        category: "PHOTO",
+        description: "Photograph documenting the grand consecration by high Tibetan and Sikkimese Rinpoches in the assembly hall.",
+        fileUrl: "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
   }
 ];
 

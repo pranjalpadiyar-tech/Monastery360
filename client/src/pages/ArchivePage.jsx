@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, Filter, Search, Eye, X, Tag } from 'lucide-react';
+import { BookOpen, Filter, Search, Eye, X, Tag, Globe, Sparkles } from 'lucide-react';
 import { api } from '../services/api';
+import WikimediaCommonsExplorer from '../components/WikimediaCommonsExplorer';
 
 const CATEGORIES = [
   { id: 'ALL', label: 'All Collections' },
@@ -12,6 +13,7 @@ const CATEGORIES = [
 ];
 
 export default function ArchivePage() {
+  const [activeTab, setActiveTab] = useState('curated'); // 'curated' | 'wikimedia'
   const [items, setItems] = useState([]);
   const [monasteries, setMonasteries] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -70,7 +72,41 @@ export default function ArchivePage() {
         </p>
       </div>
 
-      {/* Filter and Category Pills */}
+      {/* Archive Source Tabs */}
+      <div className="flex border-b border-[#2c241c] gap-6">
+        <button
+          onClick={() => setActiveTab('curated')}
+          className={`pb-3 text-xs font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition ${
+            activeTab === 'curated'
+              ? 'border-[#d4af37] text-white'
+              : 'border-transparent text-[#a89b8d] hover:text-white'
+          }`}
+        >
+          <BookOpen className="w-4 h-4 text-[#d4af37]" />
+          <span>Curated Monastic Collections ({items.length})</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('wikimedia')}
+          className={`pb-3 text-xs font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition ${
+            activeTab === 'wikimedia'
+              ? 'border-[#d4af37] text-white'
+              : 'border-transparent text-[#a89b8d] hover:text-white'
+          }`}
+        >
+          <Globe className="w-4 h-4 text-emerald-400" />
+          <span>Wikimedia Commons Live Open Dataset</span>
+          <span className="px-1.5 py-0.2 rounded text-[9px] bg-emerald-950 text-emerald-300 border border-emerald-800">
+            Free API
+          </span>
+        </button>
+      </div>
+
+      {activeTab === 'wikimedia' ? (
+        <WikimediaCommonsExplorer />
+      ) : (
+        <>
+          {/* Filter and Category Pills */}
       <div className="bg-[#14110f] border border-[#2a221b] p-5 rounded-2xl shadow-lg space-y-4">
         {/* Category Pills */}
         <div className="flex flex-wrap gap-2">
@@ -175,6 +211,8 @@ export default function ArchivePage() {
             </div>
           ))}
         </div>
+      )}
+      </>
       )}
 
       {/* Detail Modal */}

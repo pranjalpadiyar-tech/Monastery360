@@ -32,19 +32,29 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-heading text-white text-xs tracking-wider uppercase mb-3 text-[#d4af37]">Featured Monasteries</h4>
+            <h4 className="font-heading text-white text-xs tracking-wider uppercase mb-3 text-[#d4af37]">Open Data & APIs</h4>
             <ul className="space-y-2 text-xs">
-              <li><Link to="/monasteries/rumtek-monastery" className="hover:text-white transition">Rumtek Monastery (Kagyu)</Link></li>
-              <li><Link to="/monasteries/enchey-monastery" className="hover:text-white transition">Enchey Monastery (Nyingma)</Link></li>
-              <li><Link to="/monasteries/pemayangtse-monastery" className="hover:text-white transition">Pemayangtse Monastery (Nyingma)</Link></li>
+              <li><span className="text-[#d8cfc4]">OpenStreetMap GIS</span></li>
+              <li><span className="text-[#d8cfc4]">Open-Meteo Mountain Climate</span></li>
+              <li><span className="text-[#d8cfc4]">Wikimedia Commons Public Media</span></li>
+              <li>
+                <a
+                  href="/api/openapi/export-dataset"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#d4af37] hover:underline flex items-center gap-1 font-semibold"
+                >
+                  <span>Download JSON Dataset</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="border-t border-[#1c1815] mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#7d7164]">
-          <p>© {new Date().getFullYear()} Monastery360 Heritage Platform. All sacred rights preserved.</p>
-          <p className="flex items-center gap-1 mt-2 sm:mt-0">
-            Crafted for Sikkim's Living Monastic Legacy
+          <p>© {new Date().getFullYear()} Monastery360 Heritage Platform • Creative Commons CC BY 4.0 Open Data.</p>
+          <p className="flex items-center gap-1 mt-2 sm:mt-0 text-[#d4af37]">
+            Powered by Open APIs & Free Himalayan Cultural Datasets
           </p>
         </div>
       </div>

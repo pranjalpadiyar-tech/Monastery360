@@ -1,0 +1,40 @@
+const request = require('supertest');
+const app = require('../src/app');
+
+describe('Open APIs & Free Datasets (/api/openapi)', () => {
+  it('GET /api/openapi/weather/live returns real-time mountain meteorological telemetry', async () => {
+    const res = await request(app).get('/api/openapi/weather/live?location=gangtok');
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('location');
+    expect(res.body).toHaveProperty('temperature');
+    expect(res.body).toHaveProperty('elevation');
+    expect(res.body).toHaveProperty('condition');
+    expect(res.body).toHaveProperty('source');
+  });
+
+  it('GET /api/openapi/circuits returns the sacred pilgrimage circuits dataset', async () => {
+    const res = await request(app).get('/api/openapi/circuits');
+    expect(res.status).toBe(200);
+    expect(res.body.circuits).toBeDefined();
+    expect(res.body.circuits.length).toBeGreaterThanOrEqual(3);
+    expect(res.body.circuits[0].name).toContain('Western Pilgrimage');
+  });
+
+  it('GET /api/openapi/glossary returns the multi-lingual sacred monastic terminology dataset', async () => {
+    const res = await request(app).get('/api/openapi/glossary');
+    expect(res.status).toBe(200);
+    expect(res.body.terms).toBeDefined();
+    expect(res.body.terms.length).toBeGreaterThanOrEqual(5);
+    expect(res.body.terms[0]).toHaveProperty('english');
+    expect(res.body.terms[0]).toHaveProperty('hindi');
+    expect(res.body.terms[0]).toHaveProperty('nepali');
+  });
+
+  it('GET /api/openapi/export-dataset returns full platform open data export in JSON', async () => {
+    const res = await request(app).get('/api/openapi/export-dataset');
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('platform');
+    expect(res.body).toHaveProperty('license');
+    expect(res.body.monasteries.length).toBeGreaterThanOrEqual(5);
+  });
+});

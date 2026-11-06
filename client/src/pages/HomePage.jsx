@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, Eye, MapPin, Sparkles, ArrowRight, BookOpen, Calendar, ShieldCheck } from 'lucide-react';
+import { Compass, Eye, MapPin, Sparkles, ArrowRight, BookOpen, Calendar, ShieldCheck, Download, Globe, CloudSun } from 'lucide-react';
 import { api } from '../services/api';
 import MonasteryMap from '../components/MonasteryMap';
+import LiveWeatherWidget from '../components/LiveWeatherWidget';
+import SacredGlossaryModal from '../components/SacredGlossaryModal';
 
 export default function HomePage() {
   const [monasteries, setMonasteries] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
 
   useEffect(() => {
     api.getMonasteries()
@@ -79,10 +82,10 @@ export default function HomePage() {
       {/* Highlights Counters */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Sacred Monasteries Seeded', value: '3 Major Seats', desc: 'Rumtek, Enchey, Pemayangtse' },
-          { label: '360° Virtual Tours', value: '100% Immersive', desc: 'Courtyards & Sanctums' },
-          { label: 'Sacred Cham Mask Dances', value: '7+ Festivals', desc: 'Saga Dawa, Detor Cham & more' },
-          { label: 'AI Heritage Assistant', value: 'Grounded RAG', desc: 'Source cited responses' },
+          { label: 'Monasteries Digitized', value: '10 Monasteries', desc: 'Across all 4 Sikkim districts' },
+          { label: '360° Virtual Tours', value: '100% Immersive', desc: 'Pannellum High-Res Panoramas' },
+          { label: 'Free Open Datasets', value: 'Open-Meteo & OSM', desc: 'Real-time telemetry & GIS' },
+          { label: 'AI Heritage Assistant', value: 'Real-Time RAG', desc: 'Wikipedia & Live Web Grounded' },
         ].map((item, idx) => (
           <div
             key={idx}
@@ -94,6 +97,48 @@ export default function HomePage() {
           </div>
         ))}
       </section>
+
+      {/* Real-time Mountain Weather Widget (Free Open-Meteo & wttr.in APIs) */}
+      <section>
+        <LiveWeatherWidget />
+      </section>
+
+      {/* Free Open Datasets Action Bar */}
+      <section className="bg-gradient-to-r from-[#171213] via-[#201518] to-[#161210] border border-[#d4af37]/30 rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
+        <div className="space-y-1">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#d4af37] flex items-center gap-2">
+            <Globe className="w-4 h-4 text-[#d4af37]" />
+            <span>Open Culture & Public Domain Data Initiative</span>
+          </div>
+          <p className="text-xs text-[#d8cfc4]">
+            Monastery360 integrates OpenStreetMap GIS, Wikimedia Commons digital archives, and Open-Meteo telemetry under CC BY 4.0.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            onClick={() => setGlossaryOpen(true)}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-[#d4af37] text-xs font-semibold border border-[#d4af37]/40 transition"
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Sacred Lexicon (3 Languages)</span>
+          </button>
+
+          <button
+            onClick={() => api.exportDataset()}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6b1426] hover:bg-[#85182f] text-white text-xs font-semibold shadow-lg transition"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Export Open JSON Dataset</span>
+          </button>
+        </div>
+      </section>
+
+      {/* Sacred Glossary Modal */}
+      <SacredGlossaryModal
+        isOpen={glossaryOpen}
+        onClose={() => setGlossaryOpen(false)}
+      />
 
       {/* Featured Monasteries */}
       <section className="space-y-6">
