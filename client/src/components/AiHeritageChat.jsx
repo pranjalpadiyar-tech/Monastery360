@@ -7,9 +7,9 @@ export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal 
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: `Tashi Delek! I am your AI Heritage Guide for ${
+      content: `Tashi Delek! I am your Real-Time AI Heritage Guide for ${
         monasteryName || "Sikkim's sacred monasteries"
-      }. You can ask me anything about Sikkim monasteries, history, lamas, Cham mask dances, travel routes, or general facts in English, हिन्दी, or नेपाली. I search live records and the web to give you grounded answers!`,
+      }. You can ask me anything about Sikkim monasteries, live weather, history, Cham mask dances, travel routes, or general facts in English, हिन्दी, or नेपाली. I provide instant, grounded answers with live sources!`,
       sources: []
     }
   ]);
@@ -22,10 +22,10 @@ export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal 
     `What are the nearby attractions around ${monasteryName}?`,
     `What are the visiting hours and sacred rules?`
   ] : [
+    `Current weather in Gangtok kaisa hai?`,
     `Which is the oldest monastery in Sikkim?`,
-    `Tell me about the sacred Bhumchu holy water festival.`,
-    `What is the history of Buddhism in Sikkim?`,
-    `How to visit Rumtek and Pemayangtse monasteries?`
+    `How to reach Sikkim from Bagdogra / NJP?`,
+    `Tell me about Mount Kanchenjunga.`
   ];
 
   const handleSend = async (questionText) => {

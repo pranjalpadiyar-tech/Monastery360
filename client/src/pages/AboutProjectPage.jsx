@@ -1,7 +1,7 @@
 import React from 'react';
 import { 
   Award, BookOpen, Compass, Layers, ShieldCheck, Heart, Users, 
-  Cpu, Database, Sparkles, Globe, Eye, MapPin, CheckCircle2 
+  Cpu, Database, Sparkles, Globe, Eye, MapPin, CheckCircle2, ArrowRight 
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
