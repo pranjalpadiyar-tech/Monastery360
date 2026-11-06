@@ -882,6 +882,700 @@ const comprehensiveMonasteriesData = [
         fileType: "image/jpeg"
       }
     ]
+  },
+  {
+    name: "Rinchenpong Monastery",
+    slug: "rinchenpong-monastery",
+    sect: "Nyingma",
+    era: "1730 AD",
+    latitude: 27.2403,
+    longitude: 88.2678,
+    address: "Rinchenpong, West Sikkim 737111",
+    timings: "6:00 AM – 5:30 PM daily",
+    description: "Perched on a high ridge at 1,700m in West Sikkim, Rinchenpong is celebrated for preserving the rare Ati Buddha (Adi Buddha / Kuntuzangpo) statue depicting primordial cosmic oneness in the Yab-Yum posture.",
+    history: "Established in 1730 AD during the reign of the third Chhogyal Chagdor Namgyal, Rinchenpong Monastery is the third oldest monastery in Sikkim. It holds immense historical importance due to the legendary Poisoned Pokhri (pond) where local Lepcha warriors poisoned British invasion forces in 1860, and its sanctum preserves an exceptionally rare clay statue of Ati Buddha (Kuntuzangpo).",
+    images: [
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Poisoned Pokhri", distance: "0.5 km", description: "Historic pond where Lepcha warriors poisoned the water to thwart the British invasion in 1860." },
+      { name: "Resum Gompa", distance: "3 km", description: "Historic monastery retreat set in dense rhododendron and oak forests." },
+      { name: "Rinchenpong Heritage House", distance: "1 km", description: "Traditional 150-year-old wooden Sikkimese heritage bungalow." }
+    ],
+    festivals: [
+      {
+        name: "Lhabab Duchen & Butter Lamp Offerings",
+        date: new Date("2026-11-01T00:00:00.000Z"),
+        description: "Special congregation offering 1,000 butter lamps to the Ati Buddha."
+      }
+    ],
+    virtualTours: [
+      {
+        title: "Ati Buddha Primordial Sanctuary & Rare Yab-Yum Altar",
+        roomName: "Ati Buddha Shrine",
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Sanctum housing the rare 1730 AD consecrated Ati Buddha depicting primordial cosmic oneness.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Primordial Ati Buddha (Kuntuzangpo) statue in Yab-Yum posture." },
+          { pitch: 5, yaw: 80, type: "info", text: "Historic wooden pillars carved with eight auspicious Buddhist symbols." }
+        ]
+      },
+      {
+        title: "Rinchenpong Mountain Crest & Kanchenjunga Overlook",
+        roomName: "Himalayan Ridge",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80",
+        description: "Panoramic view of Mount Kanchenjunga and Mount Kabru rising above West Sikkim forests.",
+        hotspots: [
+          { pitch: 0, yaw: 110, type: "info", text: "Mount Kanchenjunga and Kumbhakarna peaks horizon." }
+        ]
+      },
+      {
+        title: "Historic Resum Gompa Forest Trail",
+        roomName: "Forest Pathway",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+        description: "Peaceful stone-paved pilgrimage path shaded by ancient cryptomeria pine trees.",
+        hotspots: [
+          { pitch: 0, yaw: -45, type: "info", text: "Historic pine path leading toward the British-era Poisoned Pokhri." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "18th-Century Gilded Ati Buddha Thangka",
+        category: "ARTIFACT",
+        description: "Sacred painting depicting the primordial Adi Buddha Samantabhadra, venerated since 1730 AD.",
+        fileUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Tolung Monastery",
+    slug: "tolung-monastery",
+    sect: "Kagyu",
+    era: "1860 AD",
+    latitude: 27.5683,
+    longitude: 88.4239,
+    address: "Dzongu Reserve, Mangan, North Sikkim 737116",
+    timings: "8:00 AM – 4:00 PM (Restricted access)",
+    description: "One of the most remote and sacred wilderness sanctuaries in the Himalayas, nestled in the pristine Lepcha heartland of Dzongu. Preserves the holy relics and spiritual treasures of Lhatsun Namkha Jigme.",
+    history: "Tolung Monastery in North Sikkim's Dzongu indigenous reserve was founded in the reign of Chhogyal Tsugphud Namgyal to safeguard Sikkim's most sacred relics from the Gurkha invasion of the late 18th and early 19th centuries. Every three years, in the Year of the Dragon, the sealed metal chests are opened for the public ritual sunning and darshan of relics.",
+    images: [
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Dzongu Indigenous Reserve", distance: "0 km", description: "Protected sanctuary preserving Lepcha ethnic traditions and pristine wilderness." },
+      { name: "Lingzya Waterfall", distance: "12 km", description: "Dramatic high cascade tumbling through tropical evergreen rainforest." }
+    ],
+    festivals: [
+      {
+        name: "Kagyat Mask Dance & Relic Exhibition",
+        date: new Date("2026-12-28T00:00:00.000Z"),
+        description: "Special triennial ritual exhibition of ancient sacred relics of Lhatsun Namkha Jigme."
+      }
+    ],
+    virtualTours: [
+      {
+        title: "Sacred Sealed Reliquary Inner Chamber",
+        roomName: "Relic Chamber",
+        panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80",
+        description: "Inner vault where sealed iron boxes preserve the holy robes, conch shells, and scriptures of pioneer saints.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Sealed iron trunks housing sacred 17th-century relics." },
+          { pitch: 5, yaw: 60, type: "info", text: "Ancient silver stupas consecrated by Chhogyal Tsugphud Namgyal." }
+        ]
+      },
+      {
+        title: "Tolung Alpine River Gorge Terrace",
+        roomName: "Dzongu Gorge",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Pristine Himalayan gorge flanked by ancient mossy forests and snowbound peaks.",
+        hotspots: [
+          { pitch: 0, yaw: 120, type: "info", text: "Wild glacial river gorge of upper Dzongu valley." }
+        ]
+      },
+      {
+        title: "Ancient Pine Hermitage Courtyard",
+        roomName: "Hermitage Court",
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Flagstone courtyard where secluded monastic ceremonies and butter lamp prayers take place.",
+        hotspots: [
+          { pitch: 0, yaw: 45, type: "info", text: "Ancient juniper offering furnace and meditation stone." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "Lhatsun Chempo's Consecrated Bone Flute Relic",
+        category: "ARTIFACT",
+        description: "Sacred 17th-century thighbone trumpet (Kangling) attributed to founder saint Lhatsun Namkha Jigme.",
+        fileUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Sinon Monastery",
+    slug: "sinon-monastery",
+    sect: "Nyingma",
+    era: "1716 AD",
+    latitude: 27.3200,
+    longitude: 88.2500,
+    address: "Sinon, near Tashiding, West Sikkim 737111",
+    timings: "6:00 AM – 5:00 PM daily",
+    description: "Built in 1716 atop a commanding ridge above the Rangit river, Sinon ('Suppressor of Demons') was constructed by Pedi Wangmo, daughter of the 2nd Chogyal Tensung Namgyal.",
+    history: "Sinon Monastery ('The Suppressor of Fear and Evil') was founded in 1716 AD by Royal Princess Pedi Wangmo atop a magnificent hill above the Rathong-Rangeet river valley. It forms an essential link in the sacred Yuksom-Tashiding pilgrimage triangle, noted for its exquisite wall frescoes depicting peaceful and wrathful deities.",
+    images: [
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Tashiding Monastery", distance: "8 km", description: "Sacred monastery housing the Chorten Thongwa Rangdrol." },
+      { name: "Phur Tsachu Hot Springs", distance: "14 km", description: "Therapeutic mineral sulfur pools situated along the riverbank." }
+    ],
+    festivals: [
+      {
+        name: "Lhabab Duchen & Mani Prayers",
+        date: new Date("2026-11-01T00:00:00.000Z"),
+        description: "Congregation of West Sikkim villagers for 24-hour non-stop Mani recitation."
+      }
+    ],
+    virtualTours: [
+      {
+        title: "Main Sinon Altar & Tantric Frescoes",
+        roomName: "Sinon Lhakhang",
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Original 18th-century sanctuary preserving the Guru Padmasambhava Eight Manifestations altar.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Altar of the Eight Manifestations of Guru Rinpoche." },
+          { pitch: 5, yaw: 85, type: "info", text: "Historical wall frescoes of protector deity Mahakala." }
+        ]
+      },
+      {
+        title: "Rangit River Gorge Panoramic Terrace",
+        roomName: "Rangit Viewpoint",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Commanding views over the cascading Rangeet river gorge and southern Himalayan hills.",
+        hotspots: [
+          { pitch: 0, yaw: 110, type: "info", text: "Deep river gorge where the Rangeet river flows south toward Bengal." }
+        ]
+      },
+      {
+        title: "Ancient Mani Prayer Wheel Pavilion",
+        roomName: "Mani Pavilion",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+        description: "Colonnade of embossed bronze prayer wheels turned continuously by visiting pilgrims.",
+        hotspots: [
+          { pitch: 0, yaw: -30, type: "info", text: "Historic heavy bronze prayer wheels filled with millions of mantras." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "1716 Consecration Stone Inscription",
+        category: "DOCUMENT",
+        description: "Carved stone tablet documenting Princess Pedi Wangmo's royal patronage of the monastery.",
+        fileUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Kewzing Monastery",
+    slug: "kewzing-monastery",
+    sect: "Nyingma",
+    era: "19th Century AD",
+    latitude: 27.3015,
+    longitude: 88.3375,
+    address: "Kewzing, near Ravangla, South Sikkim 737139",
+    timings: "6:30 AM – 5:30 PM daily",
+    description: "Surrounded by lush cardamom hills and sacred hillsides, Kewzing Monastery provides a tranquil meditation retreat between Ravangla and Legship.",
+    history: "Founded in the mid-19th century in the picturesque village of Kewzing ('the land of wheat and cardamom'), this serene monastery preserves authentic Nyingma rituals and serves as a major community center for the regional Bhutia and Lepcha families.",
+    images: [
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Maenam Wildlife Sanctuary", distance: "4 km", description: "High-altitude cloud forest preserve home to red pandas and medicinal plants." },
+      { name: "Rayong Sunrise Viewpoint", distance: "6 km", description: "Breathtaking spot to catch first light hitting the Himalayan peaks." }
+    ],
+    festivals: [
+      {
+        name: "Saga Dawa Celebrations",
+        date: new Date("2026-06-04T00:00:00.000Z"),
+        description: "Sacred festival commemorating Buddha Shakyamuni's birth, enlightenment, and parinirvana."
+      }
+    ],
+    virtualTours: [
+      {
+        title: "Main Meditation Hall & Butter Lamp Shrine",
+        roomName: "Meditation Hall",
+        panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+        description: "Serene prayer sanctum illuminated by hundreds of golden brass butter lamps.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Main altar of Buddha Shakyamuni and Avalokiteshvara." },
+          { pitch: -5, yaw: 75, type: "info", text: "Rows of traditional meditation cushions for resident monks." }
+        ]
+      },
+      {
+        title: "Maenam Mountain Ridge Overlook",
+        roomName: "Maenam Overlook",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Vantage point looking up toward the mist-clad heights of Maenam Hill (3,140m).",
+        hotspots: [
+          { pitch: 0, yaw: 135, type: "info", text: "Dense cloud forest canopy of Maenam Sanctuary." }
+        ]
+      },
+      {
+        title: "Cardamom Grove Monastic Garden",
+        roomName: "Monastic Garden",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Peaceful terraced monastery garden with aromatic cardamom plantations and prayer flags.",
+        hotspots: [
+          { pitch: 0, yaw: 50, type: "info", text: "Monastery herbal and medicinal garden." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "19th-Century Bodhisattva Wood Carving",
+        category: "ARTIFACT",
+        description: "Exquisite hand-carved cedar Bodhisattva image preserved in the private abbot chamber.",
+        fileUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Lachen Monastery (Ngodub Choling)",
+    slug: "lachen-monastery",
+    sect: "Nyingma",
+    era: "1858 AD",
+    latitude: 27.7167,
+    longitude: 88.5572,
+    address: "Lachen, North Sikkim 737120",
+    timings: "6:00 AM – 6:00 PM daily",
+    description: "Perched at 2,750m in North Sikkim's apple valleys on the route to sacred Gurudongmar Lake, Lachen Monastery preserves ancient prayer wheels, woodblock carvings, and Tibetan ceremonial drums.",
+    history: "Founded in 1858 AD by Lama Karchen Dorje with the blessing of the 8th Chhogyal, Lachen Monastery ('The Haven of Good Fortune') serves the high-altitude Lachenpa tribal community. Its massive prayer hall overlooks glacial pine peaks and hosts the vibrant annual Chaam dances before high winter snows arrive.",
+    images: [
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Gurudongmar Sacred Lake", distance: "66 km", description: "One of the highest freshwater lakes in the world at 5,430m, consecrated by Guru Padmasambhava." },
+      { name: "Chopta Valley", distance: "30 km", description: "High-altitude alpine valley adorned with rhododendrons and meandering alpine streams." }
+    ],
+    festivals: [
+      {
+        name: "Lachen Losoong Mask Dance",
+        date: new Date("2026-12-22T00:00:00.000Z"),
+        description: "Winter harvest masked dances performed in traditional fur-lined yak-wool costumes."
+      }
+    ],
+    virtualTours: [
+      {
+        title: "High-Altitude Assembly Hall & Gilded Buddha",
+        roomName: "Lachen Assembly Hall",
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80",
+        description: "Great prayer hall built with massive cedar timbers to endure freezing Himalayan winters.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Three-meter gilded Buddha Shakyamuni flanked by Tibetan scroll thangkas." },
+          { pitch: -5, yaw: 90, type: "info", text: "Traditional ceremonial long horn (Dungchen) stands." }
+        ]
+      },
+      {
+        title: "Snow-Capped Alpine Valley Overlook",
+        roomName: "Alpine Valley Overlook",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Breathtaking views of the 6,000-meter snow peaks enclosing Lachen village at 2,750m.",
+        hotspots: [
+          { pitch: 0, yaw: 110, type: "info", text: "Perpetually snow-capped mountain crests of North Sikkim." }
+        ]
+      },
+      {
+        title: "Ancient Timber Courtyard & Prayer Wheels",
+        roomName: "Timber Courtyard",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Heavy timber veranda lined with stone mani carvings and prayer wheels.",
+        hotspots: [
+          { pitch: 0, yaw: -40, type: "info", text: "Hand-turned wooden prayer wheels with Sanskrit dharanis." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "1858 Royal Charter Grant by the 8th Chhogyal",
+        category: "DOCUMENT",
+        description: "Mulberry paper scroll granting ancestral highland grazing rights to the monastery.",
+        fileUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Lachung Monastery (Samten Choling)",
+    slug: "lachung-monastery",
+    sect: "Nyingma",
+    era: "1880 AD",
+    latitude: 27.6891,
+    longitude: 88.7430,
+    address: "Lachung, Yumthang Valley, North Sikkim 737120",
+    timings: "6:00 AM – 6:00 PM daily",
+    description: "Situated at an elevation of 2,900m amid the dramatic rocky peaks and rhododendron forests of Lachung, Samten Choling serves as the spiritual lighthouse of Yumthang valley.",
+    history: "Constructed in 1880 AD amid towering alpine rock pinnacles, Samten Choling Monastery in Lachung was established to cater to the spiritual needs of the Dzumsa governed Lachungpa people. It preserves beautiful clay statues of Guru Padmasambhava and displays remarkable colorful woodwork.",
+    images: [
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Yumthang Valley of Flowers", distance: "24 km", description: "World-famous valley bursting with 24 species of wild rhododendrons in spring." },
+      { name: "Zero Point (Yume Samdong)", distance: "50 km", description: "Perpetual snowline situated at 4,724m where the road ends near the Tibetan plateau." },
+      { name: "Katao Snow Peak", distance: "28 km", description: "Adventure high peak offering pristine snow fields." }
+    ],
+    festivals: [
+      {
+        name: "Lachung Mask Dance Festival",
+        date: new Date("2026-12-15T00:00:00.000Z"),
+        description: "Sacred Cham performance attended by the entire village community dressed in traditional handwoven attire."
+      }
+    ],
+    virtualTours: [
+      {
+        title: "Samten Choling Sanctuary & Guru Rinpoche Altar",
+        roomName: "Sanctuary Altar",
+        panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Intricately hand-painted main sanctum housing Guru Padmasambhava with Avalokiteshvara.",
+        hotspots: [
+          { pitch: 5, yaw: 0, type: "info", text: "Guru Padmasambhava central altar adorned with silk brocades." },
+          { pitch: -5, yaw: 85, type: "info", text: "Vibrant ceiling mandalas painted with natural mineral pigments." }
+        ]
+      },
+      {
+        title: "Rhododendron Valley & Snow Peaks Ridge",
+        roomName: "Valley Ridge",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?auto=format&fit=crop&w=400&q=80",
+        description: "Panoramic vista over the river terraces and snow peaks guarding Yumthang valley at 2,900m.",
+        hotspots: [
+          { pitch: 0, yaw: 130, type: "info", text: "Towering granite peaks rising steeply above the Lachung Chu river." }
+        ]
+      },
+      {
+        title: "Traditional Lachungpa Prayer Flag Terraces",
+        roomName: "Prayer Flag Terraces",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Fluttering white prayer banners (Lungta) inscribed with peace prayers across the valley.",
+        hotspots: [
+          { pitch: 0, yaw: -60, type: "info", text: "Ancient village Dzumsa gathering stone court." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "Late 19th-Century Copper Altar Lamp Set",
+        category: "ARTIFACT",
+        description: "Set of seven consecrated repoussé copper offering bowls used in daily morning water offerings.",
+        fileUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Karthok Monastery",
+    slug: "karthok-monastery",
+    sect: "Nyingma",
+    era: "1700 AD",
+    latitude: 27.3712,
+    longitude: 88.2255,
+    address: "Yuksom, West Sikkim 737113",
+    timings: "6:00 AM – 5:00 PM daily",
+    description: "Founded beside holy Kathok Lake, Karthok is one of the three premier Yuksom monasteries tied to the 1642 coronation of the first Chogyal of Sikkim.",
+    history: "Karthok Monastery was established by Kathok Rigzin Chenpo, one of the three pioneer Tibetan lamas who crowned Phuntsog Namgyal as the first King of Sikkim at Norbugang in 1642. The monastery stands beside the tranquil emerald waters of Kathok Lake, which is revered as holy water for spiritual purification.",
+    images: [
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Kathok Lake", distance: "0.1 km", description: "Sacred emerald lake where lamas consecrated holy coronation water." },
+      { name: "Norbugang Coronation Stone", distance: "1.5 km", description: "The historic throne where the first Chhogyal of Sikkim was consecrated in 1642." },
+      { name: "Dubdi Monastery", distance: "2.5 km", description: "Sikkim's oldest monastery situated on the pine crest above." }
+    ],
+    festivals: [
+      {
+        name: "Kathok Holy Water Festival",
+        date: new Date("2026-10-18T00:00:00.000Z"),
+        description: "Annual ceremony offering consecrated milk and prayers to the sacred lake water spirits."
+      }
+    ],
+    virtualTours: [
+      {
+        title: "Kathok Sacred Lake Water Shrine",
+        roomName: "Lake Shrine",
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Tranquil stone shrine reflecting across the emerald waters of Kathok Lake.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Holy Kathok Lake water reflection and prayer flags." },
+          { pitch: 5, yaw: 80, type: "info", text: "Stone altar dedicated to Kathok Rigzin Chenpo." }
+        ]
+      },
+      {
+        title: "Holy Coronation Ridge Overlook",
+        roomName: "Coronation Ridge",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80",
+        description: "Looking across the Yuksom valley toward the historic Norbugang stone throne.",
+        hotspots: [
+          { pitch: 0, yaw: 95, type: "info", text: "Yuksom historic plateau — birth cradle of the kingdom of Sikkim." }
+        ]
+      },
+      {
+        title: "Ancient Kathok Lama Assembly Court",
+        roomName: "Lama Court",
+        panoramaUrl: "https://pannellum.org/images/jfk.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=80",
+        description: "Historical stone sanctum preserving ancient statues and early Nyingma scriptures.",
+        hotspots: [
+          { pitch: 0, yaw: 35, type: "info", text: "Antique stone butter lamps and consecrated wooden thrones." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "1642 Coronation Commemoration Scroll",
+        category: "DOCUMENT",
+        description: "Traditional manuscript recounting the spiritual pact between the three pioneer lamas at Yuksom.",
+        fileUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Phensang Monastery",
+    slug: "phensang-monastery",
+    sect: "Nyingma",
+    era: "1721 AD",
+    latitude: 27.4333,
+    longitude: 88.6000,
+    address: "Phensang, North Sikkim 737116",
+    timings: "7:00 AM – 5:00 PM daily",
+    description: "Founded in 1721 during the time of the 3rd Lhatsun Rinpoche, Phensang Monastery houses one of the largest monastic orders in North Sikkim with vibrant annual sacred dances.",
+    history: "Phensang Monastery in North Sikkim was established in 1721 AD by the 3rd Lhatsun Jigme Pawo. Reconstructed in 1948 after an accidental fire with royal assistance, it now houses over 300 monks and is renowned for its elaborate Cham dances during the Tibetan New Year (Losar).",
+    images: [
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Phodong Monastery", distance: "6 km", description: "Major Karma Kagyu monastery with ancient frescoes." },
+      { name: "Seven Sisters Waterfalls", distance: "14 km", description: "Spectacular multi-tiered cascade along North Sikkim highway." }
+    ],
+    festivals: [
+      {
+        name: "Phensang Sacred Chaam",
+        date: new Date("2026-12-19T00:00:00.000Z"),
+        description: "Grand annual mask dance celebrating the victory of Dharma over demonic negative forces."
+      }
+    ],
+    virtualTours: [
+      {
+        title: "Phensang Grand Assembly Hall",
+        roomName: "Grand Assembly Hall",
+        panoramaUrl: "https://pannellum.org/images/alma.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+        description: "Expansive hall accommodating over 300 chanting lamas during congregational services.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Statue of 3rd Lhatsun Rinpoche and Guru Padmasambhava." },
+          { pitch: 5, yaw: 70, type: "info", text: "Gold-embossed pillars depicting mythical Garudas and Snow Lions." }
+        ]
+      },
+      {
+        title: "North Sikkim Mountain Terrace",
+        roomName: "Mountain Terrace",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Terrace offering wide panoramas of the misty valleys of North Sikkim.",
+        hotspots: [
+          { pitch: 0, yaw: 110, type: "info", text: "Verdant mountain ridges rolling down toward the Teesta river." }
+        ]
+      },
+      {
+        title: "Sacred Cham Mask Dance Courtyard",
+        roomName: "Cham Courtyard",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Stone amphitheater where the annual December Chaam mask dances are held.",
+        hotspots: [
+          { pitch: 0, yaw: -30, type: "info", text: "Central dance circle dedicated to Mahakala and protector deities." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "18th-Century Gilded Bronze Vajrasattva",
+        category: "ARTIFACT",
+        description: "Precious bronze figure holding vajra and bell used in tantric purification ceremonies.",
+        fileUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Chawang Ani Monastery",
+    slug: "chawang-ani-monastery",
+    sect: "Nyingma",
+    era: "19th Century AD",
+    latitude: 27.4415,
+    longitude: 88.6080,
+    address: "Phensang Ridge, North Sikkim 737116",
+    timings: "7:00 AM – 4:30 PM daily",
+    description: "One of Sikkim's historic nunneries (Ani Gompa), tucked away peacefully on a slope near Phensang, offering an inspiring center of devotion and meditative seclusion for Buddhist nuns.",
+    history: "Chawang Ani Monastery was built in the late 19th century as a dedicated meditative retreat for ordained women (anis) in Sikkim. Perched quietly amid terraced cornfields and pine trees, the nunnery is famous for its serene daily Tara prayers and delicate butter sculptures (tormas).",
+    images: [
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Phensang Monastery", distance: "3 km", description: "Historic 18th-century Nyingma monastic seat." },
+      { name: "Kabi Lungchok", distance: "16 km", description: "Sacred historical forest grove where Lepcha and Bhutia blood brotherhood treaty was signed." }
+    ],
+    festivals: [
+      {
+        name: "Tara Puja & Butter Lamp Festival",
+        date: new Date("2026-08-25T00:00:00.000Z"),
+        description: "Special congregational chanting of the 21 Praises to Tara for universal peace and compassion."
+      }
+    ],
+    virtualTours: [
+      {
+        title: "Nunnery Prayer Lhakhang & Tara Shrine",
+        roomName: "Tara Sanctuary",
+        panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Gentle and tranquil shrine hall dedicated to Green Tara (Jetsun Drolma), mother of all Buddhas.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Green Tara (Jetsun Drolma) statue symbolizing swift compassionate action." },
+          { pitch: -5, yaw: 65, type: "info", text: "Intricate handmade colored butter sculptures (Torma) crafted by nuns." }
+        ]
+      },
+      {
+        title: "Quiet Pine Crest Meditation Garden",
+        roomName: "Pine Garden",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Secluded mountain bench overlooking misty hills, dedicated to silent vipassana meditation.",
+        hotspots: [
+          { pitch: 0, yaw: 110, type: "info", text: "Peaceful forest trail connecting meditation cottages." }
+        ]
+      },
+      {
+        title: "Traditional Stone Living Quarters Walkway",
+        roomName: "Quarters Pathway",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+        description: "Paved river-stone walkway flanked by blooming hydrangeas and prayer wheels.",
+        hotspots: [
+          { pitch: 0, yaw: 40, type: "info", text: "Traditional stone dwelling quarters for resident Buddhist nuns." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "19th-Century Green Tara Silk Thangka",
+        category: "ARTIFACT",
+        description: "Finely embroidered silk tapestry depicting the 21 forms of Mother Tara.",
+        fileUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
+  },
+  {
+    name: "Bermoik Monastery",
+    slug: "bermoik-monastery",
+    sect: "Nyingma",
+    era: "1952 AD",
+    latitude: 27.2150,
+    longitude: 88.3500,
+    address: "Bermoik, South Sikkim 737126",
+    timings: "6:00 AM – 6:00 PM daily",
+    description: "Established along the mountain slopes of South Sikkim, Bermoik Monastery features scenic terraced lookouts over the Rangeet river basin and ornate gold-leaf wooden shrines.",
+    history: "Bermoik Monastery was founded in 1952 by local devotees under the guidance of venerable lamas to serve as a beacon of Buddhist learning in southern Sikkim. The monastery stands amid terraced orchards and boasts exceptional woodwork executed in classical Himalayan style.",
+    images: [
+      "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80"
+    ],
+    nearbyAttractions: [
+      { name: "Namchi Char Dham (Siddhesvara Dhaam)", distance: "12 km", description: "Magnificent pilgrimage complex perched on Solophok hill in South Sikkim." },
+      { name: "Samdruptse Hill", distance: "14 km", description: "Colossal 45m gold-and-copper statue of Guru Padmasambhava overlooking Sikkim." },
+      { name: "Temi Tea Garden", distance: "18 km", description: "Sikkim's only commercial organic tea estate sweeping along gentle mountain ridges." }
+    ],
+    festivals: [
+      {
+        name: "Guru Rinpoche Tsechu",
+        date: new Date("2026-07-24T00:00:00.000Z"),
+        description: "Celebration of the birth of Guru Padmasambhava on the 10th day of the fifth lunar month."
+      }
+    ],
+    virtualTours: [
+      {
+        title: "Gold-Leaf Buddha Shrine & Chanting Hall",
+        roomName: "Gold Leaf Shrine",
+        panoramaUrl: "https://pannellum.org/images/bma-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?auto=format&fit=crop&w=400&q=80",
+        description: "Main shrine hall resplendent with gold-leaf timber filigree, silk hangings, and brass butter lamps.",
+        hotspots: [
+          { pitch: 0, yaw: 0, type: "info", text: "Central golden Buddha Shakyamuni flanked by Shariputra and Maudgalyayana." },
+          { pitch: 5, yaw: 70, type: "info", text: "Gold-leaf carved dragon panels framing the abbot throne." }
+        ]
+      },
+      {
+        title: "Rangeet River Valley Panorama Terrace",
+        roomName: "Rangeet Valley Overlook",
+        panoramaUrl: "https://pannellum.org/images/cerro-toco-0.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        description: "Wide terrace commanding sweeping views of South Sikkim's tea estates and the Rangeet gorge.",
+        hotspots: [
+          { pitch: 0, yaw: 120, type: "info", text: "Rangeet river basin valley extending toward Namchi." }
+        ]
+      },
+      {
+        title: "Hillside Prayer Wheel & Juniper Colonnade",
+        roomName: "Juniper Colonnade",
+        panoramaUrl: "https://pannellum.org/images/charles-street.jpg",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80",
+        description: "Open mountain walkway scented with fragrant burning juniper branches (Sang).",
+        hotspots: [
+          { pitch: 0, yaw: 45, type: "info", text: "Traditional stone incense burner for morning Sang offerings." }
+        ]
+      }
+    ],
+    archiveItems: [
+      {
+        title: "1952 Foundation Stone Edict",
+        category: "DOCUMENT",
+        description: "Handwritten historical charter documenting the community dedication of the monastery lands.",
+        fileUrl: "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?auto=format&fit=crop&w=800&q=80",
+        fileType: "image/jpeg"
+      }
+    ]
   }
 ];
 

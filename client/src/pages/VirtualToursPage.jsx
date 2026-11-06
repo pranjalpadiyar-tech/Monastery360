@@ -259,7 +259,7 @@ export default function VirtualToursPage() {
           <div>
             <h3 className="text-xl font-heading font-bold text-white flex items-center gap-2">
               <Layers className="w-5 h-5 text-[#d4af37]" />
-              Explore All 10 Sikkim Monasteries in 360°
+              Explore All {monasteries.length || 20} Sikkim Monasteries in 360°
             </h3>
             <p className="text-xs text-[#a89b8d] mt-0.5">
               Filter by district, sect, or search any shrine room across Sikkim.

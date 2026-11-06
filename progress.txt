@@ -37,3 +37,18 @@
      - District & Sect Filters + Live Search: Added District (East, West, South, North) and Sect (Nyingma, Kagyu) filtering, and room search.
      - Sacred Pilgrimage Etiquette Guide: Added modal detailing clockwise Kora circumambulation, altar conduct, butter lamp offerings, and photography protocols.
      - All 45 backend Jest tests passed, all 7 Vitest frontend tests passed, Vite production build successful.
+32: - [x] Expanded Monasteries from 10 to 20:
+     - Added 10 authentic, historically documented monasteries across Sikkim in `server/src/db.js`:
+       11. Rinchenpong Monastery (West Sikkim, 1730 AD, Ati Buddha Yab-Yum shrine, 3 viewports)
+       12. Tolung Monastery (North Sikkim Dzongu, 1860 AD, sealed relic vault, 3 viewports)
+       13. Sinon Monastery (West Sikkim, 1716 AD, princess Pedi Wangmo foundation, 3 viewports)
+       14. Kewzing Monastery (South Sikkim, 19th c., Maenam ridge cardamom groves, 3 viewports)
+       15. Lachen Monastery / Ngodub Choling (North Sikkim, 1858 AD, alpine 2,750m valley, 3 viewports)
+       16. Lachung Monastery / Samten Choling (North Sikkim, 1880 AD, Yumthang valley 2,900m, 3 viewports)
+       17. Karthok Monastery (West Sikkim Yuksom, 1700 AD, holy coronation lake shrine, 3 viewports)
+       18. Phensang Monastery (North Sikkim, 1721 AD, 3rd Lhatsun seat with 300 monks, 3 viewports)
+       19. Chawang Ani Monastery (North Sikkim, 19th c., historic Ani nunnery and Tara sanctuary, 3 viewports)
+       20. Bermoik Monastery (South Sikkim, 1952 AD, gold-leaf woodwork & Rangeet valley terrace, 3 viewports)
+     - Increased total 360° virtual tour viewpoints from 37 to 67 across all 20 monasteries.
+     - Updated `VirtualToursPage.jsx` directory headers and quick stats to dynamically support 20 sanctuaries.
+     - Verified with 45 Jest backend tests, 7 Vitest client tests, and a production Vite build.
