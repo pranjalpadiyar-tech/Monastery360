@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Compass, BookOpen, MapPin, Eye, Shield, LogOut, Menu, X, Users, Award } from 'lucide-react';
+import { Compass, BookOpen, MapPin, Eye, Shield, LogOut, Menu, X, Users } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
 
 export default function Navbar() {
@@ -60,10 +60,6 @@ export default function Navbar() {
             <NavLink to="/community-services" className={navLinkClass}>
               <Users className="w-3.5 h-3.5 text-[#d4af37]" />
               Local Services & Stays
-            </NavLink>
-            <NavLink to="/about-project" className={navLinkClass}>
-              <Award className="w-3.5 h-3.5 text-[#d4af37]" />
-              Project Vision
             </NavLink>
             {isAdmin() && (
               <NavLink to="/admin" className={navLinkClass}>
@@ -163,13 +159,6 @@ export default function Navbar() {
             className="block px-3 py-2 rounded-md text-base font-medium text-[#d4af37] hover:text-white"
           >
             Local Services & Stays
-          </Link>
-          <Link
-            to="/about-project"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2 rounded-md text-base font-medium text-white"
-          >
-            Project Vision
           </Link>
           {isAdmin() && (
             <Link

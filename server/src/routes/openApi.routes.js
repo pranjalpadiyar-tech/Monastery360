@@ -672,12 +672,28 @@ router.get('/sklearn/clusters', async (req, res) => {
     if (aiRes.ok) {
       const liveData = await aiRes.json();
       if (liveData && liveData.monasteries && liveData.monasteries.length > 0) {
+        const rawList = liveData.monasteries.length === 10 ? liveData.monasteries : SKLEARN_CLUSTERS_DATA.monasteryEmbeddings;
+        const normalizedMonasteries = rawList.map(m => ({
+          ...m,
+          clusterId: m.clusterId !== undefined ? m.clusterId : m.cluster_id,
+          cluster_id: m.clusterId !== undefined ? m.clusterId : m.cluster_id,
+          pcaX: m.pcaX !== undefined ? m.pcaX : m.pca_x,
+          pca_x: m.pcaX !== undefined ? m.pcaX : m.pca_x,
+          pcaY: m.pcaY !== undefined ? m.pcaY : m.pca_y,
+          pca_y: m.pcaY !== undefined ? m.pcaY : m.pca_y,
+          topSimilar: m.topSimilar || m.recommended_similar || m.recommendedSimilar,
+          recommendedSimilar: m.recommendedSimilar || m.recommended_similar || m.topSimilar,
+          recommended_similar: m.recommendedSimilar || m.recommended_similar || m.topSimilar,
+          similarityScore: m.similarityScore !== undefined ? m.similarityScore : m.similarity_score,
+          similarity_score: m.similarityScore !== undefined ? m.similarityScore : m.similarity_score
+        }));
+
         return res.json({
           ...SKLEARN_CLUSTERS_DATA,
           clusters: liveData.clusters || SKLEARN_CLUSTERS_DATA.clusterProfiles,
           clusterProfiles: SKLEARN_CLUSTERS_DATA.clusterProfiles,
           livePythonModel: true,
-          monasteries: liveData.monasteries.length === 10 ? liveData.monasteries : SKLEARN_CLUSTERS_DATA.monasteryEmbeddings
+          monasteries: normalizedMonasteries
         });
       }
     }

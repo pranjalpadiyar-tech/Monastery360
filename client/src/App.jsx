@@ -9,7 +9,6 @@ import VirtualToursPage from './pages/VirtualToursPage';
 import InteractiveMapPage from './pages/InteractiveMapPage';
 import ArchivePage from './pages/ArchivePage';
 import CommunityServicesPage from './pages/CommunityServicesPage';
-import AboutProjectPage from './pages/AboutProjectPage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
@@ -29,7 +28,7 @@ export default function App() {
             <Route path="/map" element={<InteractiveMapPage />} />
             <Route path="/archive" element={<ArchivePage />} />
             <Route path="/community-services" element={<CommunityServicesPage />} />
-            <Route path="/about-project" element={<AboutProjectPage />} />
+            <Route path="/about-project" element={<Navigate to="/" replace />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
             <Route path="/admin" element={<AdminDashboardPage />} />
