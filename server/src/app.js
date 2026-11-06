@@ -5,6 +5,7 @@ const monasteryRoutes = require('./routes/monastery.routes');
 const archiveRoutes = require('./routes/archive.routes');
 const festivalRoutes = require('./routes/festival.routes');
 const chatRoutes = require('./routes/chat.routes');
+const feedbackRoutes = require('./routes/feedback.routes');
 
 const app = express();
 
@@ -32,6 +33,7 @@ app.use('/api/monasteries', monasteryRoutes);
 app.use('/api/archive', archiveRoutes);
 app.use('/api/festivals', festivalRoutes);
 app.use('/api/chat', chatRoutes);
+app.use('/api/feedback', feedbackRoutes);
 
 // 404 handler
 app.use((req, res, next) => {

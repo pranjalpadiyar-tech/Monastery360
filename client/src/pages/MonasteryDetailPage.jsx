@@ -2,12 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { 
   Compass, MapPin, Calendar, Clock, Eye, BookOpen, Sparkles, 
-  ChevronRight, ArrowLeft, Image as ImageIcon, CheckCircle, Tag
+  ChevronRight, ArrowLeft, Image as ImageIcon, Map, MessageSquare, 
+  Navigation, Globe, Heart
 } from 'lucide-react';
 import { api } from '../services/api';
 import PannellumViewer from '../components/PannellumViewer';
 import MonasteryMap from '../components/MonasteryMap';
 import AiHeritageChat from '../components/AiHeritageChat';
+import MultilingualAudioGuide from '../components/MultilingualAudioGuide';
+import OfflineDownloadButton from '../components/OfflineDownloadButton';
+import ResponsibleTourismAndFeedback from '../components/ResponsibleTourismAndFeedback';
 
 export default function MonasteryDetailPage() {
   const { slug } = useParams();
@@ -77,16 +81,22 @@ export default function MonasteryDetailPage() {
 
   const virtualTours = monastery.virtualTours || [];
   const festivals = monastery.festivals || [];
+  const nearbyAttractions = monastery.nearbyAttractions || [];
 
   return (
     <div className="space-y-10">
-      {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-[#a89b8d]">
-        <Link to="/" className="hover:text-white transition">Home</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
-        <Link to="/monasteries" className="hover:text-white transition">Monasteries</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-[#d4af37] font-medium">{monastery.name}</span>
+      {/* Breadcrumb & Action bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#a89b8d]">
+        <div className="flex items-center gap-2">
+          <Link to="/" className="hover:text-white transition">Home</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <Link to="/monasteries" className="hover:text-white transition">Monasteries</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span className="text-[#d4af37] font-medium">{monastery.name}</span>
+        </div>
+
+        {/* Offline Download Tool */}
+        <OfflineDownloadButton monastery={monastery} />
       </div>
 
       {/* Hero Header */}
@@ -148,14 +158,19 @@ export default function MonasteryDetailPage() {
         </div>
       </div>
 
+      {/* Multilingual Audio & Text Guide (English, Hindi, Nepali) */}
+      <MultilingualAudioGuide monastery={monastery} />
+
       {/* Tabs Navigation */}
       <div className="flex border-b border-[#2c241c] gap-2 overflow-x-auto pb-1 scrollbar-none">
         {[
           { id: 'overview', label: 'Overview & History', icon: BookOpen },
           { id: 'tours', label: '360° Virtual Tour', icon: Eye },
+          { id: 'attractions', label: `Nearby Attractions (${nearbyAttractions.length})`, icon: Navigation },
           { id: 'archive', label: `Digital Archive (${archiveItems.length})`, icon: ImageIcon },
           { id: 'festivals', label: `Festivals (${festivals.length})`, icon: Calendar },
-          { id: 'map', label: 'Interactive Map', icon: MapPin },
+          { id: 'map', label: 'Map & Circuit Route', icon: MapPin },
+          { id: 'feedback', label: 'Guestbook & Etiquette', icon: MessageSquare }
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -261,18 +276,58 @@ export default function MonasteryDetailPage() {
         </div>
       )}
 
+      {/* Tab: Nearby Attractions */}
+      {activeTab === 'attractions' && (
+        <div className="space-y-6">
+          <div>
+            <h2 className="text-xl font-heading font-bold text-white">
+              Nearby Attractions & Natural Landscapes
+            </h2>
+            <p className="text-xs text-[#a89b8d]">
+              Sacred lakes, historic royal ruins, viewpoints, and botanical parks located near {monastery.name}.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {nearbyAttractions.map((att, idx) => (
+              <div
+                key={idx}
+                className="bg-[#161311] border border-[#2a221b] rounded-2xl p-6 shadow-xl space-y-3 flex flex-col justify-between"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="px-2 py-0.5 rounded bg-[#6b1426] text-white text-[10px] font-bold">
+                      {att.distance} away
+                    </span>
+                    <Navigation className="w-4 h-4 text-[#d4af37]" />
+                  </div>
+                  <h3 className="font-heading font-bold text-base text-white">
+                    {att.name}
+                  </h3>
+                  <p className="text-xs text-[#d8cfc4] leading-relaxed">
+                    {att.description}
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-[#241e18] text-[11px] text-[#d4af37] font-semibold">
+                  Part of {monastery.name} Day Trail
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Tab 3: Digital Archive */}
       {activeTab === 'archive' && (
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-xl font-heading font-bold text-white">Digital Sacred Archive</h2>
-              <p className="text-xs text-[#a89b8d]">Manuscripts, murals, sacred cham masks, and historical records.</p>
+              <p className="text-xs text-[#a89b8d]">Historical photos, manuscripts, murals, sacred cham masks, and documents.</p>
             </div>
 
-            {/* Category pills */}
             <div className="flex flex-wrap gap-1.5">
-              {['ALL', 'ARTIFACT', 'MURAL', 'MANUSCRIPT', 'DOCUMENT', 'PHOTO'].map((cat) => (
+              {['ALL', 'PHOTO', 'ARTIFACT', 'MURAL', 'MANUSCRIPT', 'DOCUMENT'].map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setArchiveFilter(cat)}
@@ -282,7 +337,7 @@ export default function MonasteryDetailPage() {
                       : 'bg-white/5 text-[#a89b8d] hover:bg-white/10'
                   }`}
                 >
-                  {cat}
+                  {cat === 'PHOTO' ? '📷 Historical Photos' : cat}
                 </button>
               ))}
             </div>
@@ -369,11 +424,11 @@ export default function MonasteryDetailPage() {
         </div>
       )}
 
-      {/* Tab 5: Map & Location */}
+      {/* Tab 5: Map & Circuit */}
       {activeTab === 'map' && (
         <div className="space-y-4">
           <div>
-            <h2 className="text-xl font-heading font-bold text-white">Geographic Location</h2>
+            <h2 className="text-xl font-heading font-bold text-white">Geographic Location & Route</h2>
             <p className="text-xs text-[#a89b8d]">{monastery.address}</p>
           </div>
           <MonasteryMap
@@ -385,7 +440,15 @@ export default function MonasteryDetailPage() {
         </div>
       )}
 
-      {/* AI Heritage Assistant Widget (Always active on monastery detail page) */}
+      {/* Tab 6: Feedback & Responsible Tourism */}
+      {activeTab === 'feedback' && (
+        <ResponsibleTourismAndFeedback
+          monasterySlug={monastery.slug}
+          monasteryName={monastery.name}
+        />
+      )}
+
+      {/* AI Heritage Assistant Widget */}
       <AiHeritageChat
         monasterySlug={monastery.slug}
         monasteryName={monastery.name}

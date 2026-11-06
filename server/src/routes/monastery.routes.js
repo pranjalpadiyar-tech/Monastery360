@@ -16,7 +16,8 @@ const monasterySchema = z.object({
   longitude: z.number().or(z.string().regex(/^-?\d+(\.\d+)?$/).transform(Number)),
   address: z.string().min(5, 'Address is required'),
   timings: z.string().min(3, 'Timings are required'),
-  images: z.array(z.string().url()).optional().default([])
+  images: z.array(z.string().url()).optional().default([]),
+  nearbyAttractions: z.array(z.any()).optional().default([])
 });
 
 const monasteryUpdateSchema = monasterySchema.partial();
@@ -86,7 +87,6 @@ router.get('/:id/tours', async (req, res, next) => {
   try {
     const { id } = req.params;
 
-    // Supports querying by either monastery ID or slug
     let monastery = await db.monastery.findUnique({ where: { id } });
     if (!monastery) {
       monastery = await db.monastery.findUnique({ where: { slug: id } });

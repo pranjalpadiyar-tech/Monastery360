@@ -1,5 +1,5 @@
 """
-Seed knowledge documents for Sikkim Monasteries (Rumtek, Enchey, Pemayangtse)
+Comprehensive knowledge documents for Sikkim Monasteries (Rumtek, Enchey, Pemayangtse, Tashiding, Dubdi, Ralang, Phodong, Lingdum)
 """
 
 MONASTERY_DOCS = [
@@ -96,5 +96,65 @@ representing Guru Padmasambhava's heavenly celestial palace, hand-carved over 5 
 Festivals celebrated:
 1. Guru Drakmar Chamm festival: traditional masked dances embodying Guru Drakmar (wrathful manifestation of Guru Padmasambhava), held annually on 28th-29th day of 12th lunar month (Feb).
 2. Leu Dun Bum-Ther Monlam Chenmo: a 10-day grand prayer recitation festival attended by monks and devotees from across the Himalayas."""
+    },
+    {
+        "monastery": "Tashiding Monastery",
+        "monastery_slug": "tashiding-monastery",
+        "topic": "Spiritual Heart & Bhumchu Holy Water Festival",
+        "sect": "Nyingma",
+        "era": "1641 AD (original), 1717 AD",
+        "address": "Tashiding, West Sikkim 737111",
+        "timings": "6:00 AM – 6:00 PM daily",
+        "text": """Tashiding Monastery ('The Devoted Central Glory') sits atop a sacred conical hill flanked by the holy Rathong and Rangeet rivers in West Sikkim.
+Founded in 1641 AD by Ngadak Sempa Chempo Phunshok Rigzing, it was chosen by Guru Padmasambhava who blessed the site by shooting an arrow.
+It is home to the world-famous Chorten Thongwa Rangdrol ('Stupa that cleanses sins upon mere sight') and the annual Bhumchu Festival,
+during which a holy vase filled with consecrated water is unsealed to divine the future peace, harvest, and well-being of Sikkim and the world."""
+    },
+    {
+        "monastery": "Dubdi Monastery",
+        "monastery_slug": "dubdi-monastery",
+        "topic": "The Hermitage & Oldest Monastery in Sikkim",
+        "sect": "Nyingma",
+        "era": "1701 AD",
+        "address": "Yuksom, West Sikkim 737113",
+        "timings": "7:00 AM – 5:00 PM daily",
+        "text": """Dubdi Monastery ('The Hermitage' or 'Retreat of the Ascetic') is recognized as the first and oldest Buddhist monastery founded in Sikkim, established in 1701 AD.
+It was founded by patron saint Lhatsun Namkha Jigme during the reign of the first Chhogyal Phuntsog Namgyal above historical Yuksom.
+Set amid dense rhododendron, chestnut, and pine forests at 2,100 meters, Dubdi's two-storied stone shrine preserves ancient statues of the three pioneer saints and rare xylographs."""
+    },
+    {
+        "monastery": "Ralang Monastery",
+        "monastery_slug": "ralang-monastery",
+        "topic": "Sacred Grains of the 9th Karmapa & Palchen Chosling",
+        "sect": "Kagyu",
+        "era": "1768 AD (Old Ralang), 1995 (Palchen Chosling)",
+        "address": "Ralang, Namchi, South Sikkim 737139",
+        "timings": "6:00 AM – 6:00 PM daily",
+        "text": """Ralang Monastery in South Sikkim was founded in 1768 AD after the 9th Gyalwa Karmapa Wangchuk Dorje in Tibet tossed consecrated grains of rice into the sky, which miraculously fell upon the hills of Ralang.
+In 1995, the colossal New Ralang (Palchen Chosling Monastery) was built by the 12th Gyaltsab Rinpoche.
+Ralang hosts the famous annual Mahakala Cham masked dance festival in November and the grand Pang Lhabsol celebrations."""
+    },
+    {
+        "monastery": "Phodong Monastery",
+        "monastery_slug": "phodong-monastery",
+        "topic": "North Sikkim Kagyu Heritage & Murals",
+        "sect": "Kagyu",
+        "era": "1740 AD",
+        "address": "Phodong, North Sikkim 737116",
+        "timings": "7:00 AM – 5:30 PM daily",
+        "text": """Phodong Monastery, commissioned in 1740 AD by the fourth Chhogyal Gyurmed Namgyal, is one of the six foremost monasteries of Sikkim.
+Located 38 km north of Gangtok in North Sikkim, it belongs to the Karma Kagyu lineage and houses precious 18th-century frescoes, antique thangkas, and ancient scriptures.
+Its annual Cham dance festival held on the 28th and 29th days of the 10th Tibetan month is famed throughout the Himalayas."""
+    },
+    {
+        "monastery": "Lingdum (Ranka) Monastery",
+        "monastery_slug": "lingdum-monastery",
+        "topic": "Pal Zurmang Kagyud Architecture",
+        "sect": "Kagyu",
+        "era": "1999 AD",
+        "address": "Ranka, East Sikkim 737102",
+        "timings": "6:00 AM – 6:00 PM daily",
+        "text": """Lingdum Monastery (Pal Zurmang Kagyud Monastery) in Ranka, East Sikkim, was consecrated in 1999 under the direction of the 12th Zurmang Gharwang Rinpoche.
+Surrounded by forested mountain ridges, Lingdum is renowned for its magnificent classical Tibetan architecture, sprawling prayer courtyards, towering golden Buddha statues, and monastic university for Buddhist higher studies."""
     }
 ]

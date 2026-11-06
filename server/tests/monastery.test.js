@@ -56,8 +56,8 @@ describe('Monastery API Endpoints', () => {
     const res = await request(app)
       .post('/api/monasteries')
       .send({
-        name: 'Tashiding Monastery',
-        slug: 'tashiding-monastery'
+        name: 'Sanga Choeling Monastery',
+        slug: 'sanga-choeling-test'
       });
     expect(res.status).toBe(401);
   });
@@ -67,24 +67,24 @@ describe('Monastery API Endpoints', () => {
       .post('/api/monasteries')
       .set('Authorization', `Bearer ${visitorToken}`)
       .send({
-        name: 'Tashiding Monastery',
-        slug: 'tashiding-monastery'
+        name: 'Sanga Choeling Monastery',
+        slug: 'sanga-choeling-test'
       });
     expect(res.status).toBe(403);
   });
 
   it('POST /api/monasteries with admin token should create monastery', async () => {
     const newMonastery = {
-      name: 'Tashiding Monastery',
-      slug: 'tashiding-monastery',
+      name: 'Sanga Choeling Monastery',
+      slug: 'sanga-choeling-test',
       sect: 'Nyingma',
-      era: '1641 AD',
-      latitude: 27.3167,
-      longitude: 88.2981,
-      address: 'Tashiding, West Sikkim 737111',
-      timings: '7:00 AM – 5:30 PM daily',
-      description: 'Sacred monastery renowned for the Holy Water Festival (Bhumchu).',
-      history: 'Founded in 1641 AD by Ngadak Sempa Chempo Phunshok Rigzing, one of the three pioneer lamas who sanctified Sikkim.',
+      era: '1697 AD',
+      latitude: 27.2950,
+      longitude: 88.2300,
+      address: 'Pelling Ridge, West Sikkim 737113',
+      timings: '7:00 AM – 5:00 PM daily',
+      description: 'One of the oldest sanctuaries perched along the high mountain ridge opposite Pemayangtse.',
+      history: 'Constructed in 1697 AD by Lama Lhatsun Chhenpo, accessible by a heritage forest walking trail.',
       images: ['https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80']
     };
 
@@ -94,7 +94,7 @@ describe('Monastery API Endpoints', () => {
       .send(newMonastery);
 
     expect(res.status).toBe(201);
-    expect(res.body.monastery.slug).toBe('tashiding-monastery');
+    expect(res.body.monastery.slug).toBe('sanga-choeling-test');
 
     // Clean up created monastery
     const delRes = await request(app)

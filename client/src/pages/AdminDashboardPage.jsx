@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { 
   Shield, Plus, Trash2, Edit3, Upload, CheckCircle, AlertCircle, X, 
-  Compass, BookOpen, Layers, ArrowRight 
+  Compass, BookOpen, Layers, ArrowRight, Navigation
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
 import { api } from '../services/api';
@@ -20,7 +20,8 @@ const monasterySchema = z.object({
   timings: z.string().min(3, 'Timings are required'),
   description: z.string().min(10, 'Description must be at least 10 characters'),
   history: z.string().min(10, 'History must be at least 10 characters'),
-  imageUrl: z.string().url().optional()
+  imageUrl: z.string().url().optional(),
+  nearbyAttractionsText: z.string().optional()
 });
 
 const archiveSchema = z.object({
@@ -47,7 +48,6 @@ export default function AdminDashboardPage() {
     register: registerMonastery,
     handleSubmit: handleMonasterySubmit,
     reset: resetMonasteryForm,
-    setValue: setMonasteryValue,
     formState: { errors: monasteryErrors, isSubmitting: isMonasterySubmitting }
   } = useForm({
     resolver: zodResolver(monasterySchema)
@@ -111,13 +111,18 @@ export default function AdminDashboardPage() {
       timings: '6:00 AM – 6:00 PM daily',
       description: '',
       history: '',
-      imageUrl: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80'
+      imageUrl: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80',
+      nearbyAttractionsText: 'Botanical Garden (2 km), Sacred Lake (15 km)'
     });
     setIsMonasteryModalOpen(true);
   };
 
   const openEditMonastery = (m) => {
     setEditingMonastery(m);
+    const attractionsStr = (m.nearbyAttractions || [])
+      .map(a => `${a.name} (${a.distance})`)
+      .join(', ');
+
     resetMonasteryForm({
       name: m.name,
       slug: m.slug,
@@ -129,12 +134,24 @@ export default function AdminDashboardPage() {
       timings: m.timings,
       description: m.description,
       history: m.history,
-      imageUrl: m.images && m.images[0] ? m.images[0] : ''
+      imageUrl: m.images && m.images[0] ? m.images[0] : '',
+      nearbyAttractionsText: attractionsStr
     });
     setIsMonasteryModalOpen(true);
   };
 
   const onSaveMonastery = async (data) => {
+    // Parse nearby attractions text
+    const attractions = (data.nearbyAttractionsText || '')
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean)
+      .map(item => ({
+        name: item,
+        distance: "Nearby",
+        description: `Scenic attraction near ${data.name}`
+      }));
+
     const payload = {
       name: data.name,
       slug: data.slug,
@@ -146,7 +163,8 @@ export default function AdminDashboardPage() {
       timings: data.timings,
       description: data.description,
       history: data.history,
-      images: data.imageUrl ? [data.imageUrl] : []
+      images: data.imageUrl ? [data.imageUrl] : [],
+      nearbyAttractions: attractions.length > 0 ? attractions : (editingMonastery?.nearbyAttractions || [])
     };
 
     try {
@@ -201,7 +219,7 @@ export default function AdminDashboardPage() {
             Monastery & Archive Management
           </h1>
           <p className="text-xs text-[#a89b8d]">
-            Logged in as {user.name} ({user.email}). Manage sanctuaries and curate digital archives.
+            Logged in as {user.name} ({user.email}). Manage sanctuaries, add historical photos, and curate digital archives.
           </p>
         </div>
 
@@ -247,7 +265,7 @@ export default function AdminDashboardPage() {
         <div className="p-5 border-b border-[#241e18] flex items-center justify-between">
           <h2 className="font-heading font-bold text-base text-white flex items-center gap-2">
             <Compass className="w-4 h-4 text-[#d4af37]" />
-            Seeded Monasteries ({monasteries.length})
+            Active Monasteries Database ({monasteries.length})
           </h2>
           <span className="text-xs text-[#a89b8d]">Full CRUD Controls</span>
         </div>
@@ -407,6 +425,16 @@ export default function AdminDashboardPage() {
               </div>
 
               <div>
+                <label className="block text-[#d8cfc4] font-semibold mb-1">Nearby Attractions (comma separated)</label>
+                <input
+                  type="text"
+                  {...registerMonastery('nearbyAttractionsText')}
+                  placeholder="e.g. Rabdentse Ruins (2 km), Khecheopalri Lake (28 km)"
+                  className="w-full bg-[#1e1a17] text-white p-2.5 rounded-xl border border-[#2e261f] focus:outline-none focus:border-[#d4af37]"
+                />
+              </div>
+
+              <div>
                 <label className="block text-[#d8cfc4] font-semibold mb-1">Timings</label>
                 <input
                   type="text"
@@ -480,7 +508,7 @@ export default function AdminDashboardPage() {
 
             <h3 className="text-xl font-heading font-bold text-white flex items-center gap-2">
               <Upload className="w-5 h-5 text-[#d4af37]" />
-              Upload Sacred Archive Document
+              Upload Sacred Archive / Historical Photo
             </h3>
 
             <form onSubmit={handleArchiveSubmit(onUploadArchive)} className="space-y-4 text-xs">
@@ -489,7 +517,7 @@ export default function AdminDashboardPage() {
                 <input
                   type="text"
                   {...registerArchive('title')}
-                  placeholder="e.g. 17th Century Woodblock Manuscript"
+                  placeholder="e.g. 1890s Archival Photograph of Lamas"
                   className="w-full bg-[#1e1a17] text-white p-2.5 rounded-xl border border-[#2e261f] focus:outline-none focus:border-[#d4af37]"
                 />
                 {archiveErrors.title && (
@@ -503,10 +531,10 @@ export default function AdminDashboardPage() {
                   {...registerArchive('category')}
                   className="w-full bg-[#1e1a17] text-white p-2.5 rounded-xl border border-[#2e261f] focus:outline-none focus:border-[#d4af37]"
                 >
+                  <option value="PHOTO">PHOTO (Historical Photography & Archival Negatives)</option>
                   <option value="MANUSCRIPT">MANUSCRIPT (Woodblock / Calligraphy)</option>
                   <option value="MURAL">MURAL (Frescoes / Thangkas)</option>
                   <option value="ARTIFACT">ARTIFACT (Relics / Cham Masks / Stupas)</option>
-                  <option value="PHOTO">PHOTO (Historical Archive)</option>
                   <option value="DOCUMENT">DOCUMENT (Royal Charters / Decrees)</option>
                 </select>
               </div>
@@ -548,7 +576,7 @@ export default function AdminDashboardPage() {
                 <textarea
                   rows={3}
                   {...registerArchive('description')}
-                  placeholder="Context, provenance, materials used..."
+                  placeholder="Provenance, historical date, details of lamas or relics..."
                   className="w-full bg-[#1e1a17] text-white p-2.5 rounded-xl border border-[#2e261f] focus:outline-none focus:border-[#d4af37]"
                 />
                 {archiveErrors.description && (

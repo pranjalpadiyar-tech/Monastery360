@@ -92,11 +92,24 @@ export const api = {
     return fetchWithAuth(`/festivals${qs}`);
   },
 
-  // AI Chat
+  // AI Chat (with live internet search)
   sendChatQuery: (question, monastery_slug) => {
     return fetchWithAuth('/chat', {
       method: 'POST',
       body: JSON.stringify({ question, monastery_slug }),
     });
   },
+
+  // User Feedback
+  getFeedbacks: (monasterySlug) => {
+    const qs = monasterySlug ? `?monasterySlug=${monasterySlug}` : '';
+    return fetchWithAuth(`/feedback${qs}`);
+  },
+
+  submitFeedback: (feedbackData) => {
+    return fetchWithAuth('/feedback', {
+      method: 'POST',
+      body: JSON.stringify(feedbackData),
+    });
+  }
 };

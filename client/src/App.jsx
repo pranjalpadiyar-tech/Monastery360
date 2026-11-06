@@ -11,6 +11,7 @@ import ArchivePage from './pages/ArchivePage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
+import AiHeritageChat from './components/AiHeritageChat';
 
 export default function App() {
   return (
@@ -32,6 +33,8 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
+        {/* Global Floating AI Heritage Assistant with Web Search */}
+        <AiHeritageChat isGlobal={true} />
       </div>
     </Router>
   );
