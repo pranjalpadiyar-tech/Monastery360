@@ -233,8 +233,9 @@ async def chat(query: Query):
             "sources": [{"title": "Monastery360 Welcome Guide", "topic": "Interactive Greeting"}]
         }
 
-    # 1. Real-time Weather trigger
-    if any(k in q_lower for k in ["weather", "mausam", "temperature", "temp", "barish", "rain"]):
+    # 1. Real-time Weather trigger (avoid matching 'train')
+    is_weather = any(k in q_lower for k in ["weather", "mausam", "temperature", "barish"]) or ("rain" in q_lower and "train" not in q_lower)
+    if is_weather:
         city = "Gangtok"
         if "pelling" in q_lower:
             city = "Pelling"
@@ -248,6 +249,133 @@ async def chat(query: Query):
 
     # 2. Check grounded documents with positive relevance
     retrieved_docs = search_grounded_documents(question, query.monastery_slug, top_k=2)
+
+    # 2.1 Deep Domain Intent Resolution (Philosophy, Photography, Dress Code, Permits, Transport, Safety, Food)
+    if any(p in q_lower for p in ['four noble truths', 'char aarya satya', 'aarya satya', 'eightfold path', 'ashtangik', 'meditation', 'dhyan']):
+        is_hi = any(w in q_lower for w in ['kya', 'hai', 'hain', 'kaise', 'char', 'satya'])
+        return {
+            "answer": (
+                "☸️ बौद्ध दर्शन: चार आर्य सत्य और अष्टांगिक मार्ग:\n\n"
+                "🌟 चार आर्य सत्य (Four Noble Truths):\n"
+                "1. दुःख (Dukkha): संसार में जन्म, रोग और परिवर्तन में दुःख समाहित है।\n"
+                "2. दुःख समुदय (Samudaya): दुःख का मूल कारण तृष्णा (इच्छा) और आसक्ति है।\n"
+                "3. दुःख निरोध (Nirodha): तृष्णा की समाप्ति से दुःख से पूर्ण मुक्ति (निर्वाण) संभव है।\n"
+                "4. दुःख निरोध मार्ग (Magga): दुःख मुक्ति का मार्ग 'आर्य अष्टांगिक मार्ग' है।\n\n"
+                "🌿 आर्य अष्टांगिक मार्ग: सम्यक दृष्टि, सम्यक संकल्प, सम्यक वाक, सम्यक कर्म, सम्यक आजीव, सम्यक व्यायाम, सम्यक स्मृति, सम्यक समाधि।"
+                if is_hi else
+                "☸️ Buddhist Philosophy: The Four Noble Truths & Eightfold Path:\n\n"
+                "1. Dukkha (Suffering): Unsatisfactoriness is inherent in conditioned existence.\n"
+                "2. Samudaya (Origin): Craving and attachment are the root causes.\n"
+                "3. Nirodha (Cessation): Liberation (Nirvana) is attainable by relinquishing craving.\n"
+                "4. Magga (The Path): The Noble Eightfold Path leads to liberation."
+            ),
+            "sources": [{"title": "Vajrayana Dharma Canon", "topic": "Buddhist Philosophy"}]
+        }
+
+    if any(p in q_lower for p in ['photo', 'photography', 'camera', 'drone', 'video']):
+        is_hi = any(w in q_lower for w in ['kya', 'hai', 'sakte', 'le', 'khich', 'milti'])
+        return {
+            "answer": (
+                "📷 सिक्किम के बौद्ध मठों में फोटोग्राफी और ड्रोन के नियम:\n\n"
+                "• बाहरी प्रांगण (Outer Courtyards): आप मठ के बाहरी परिसर, प्रार्थना चक्रों, और वास्तुकला की तस्वीरें आराम से ले सकते हैं।\n"
+                "• गर्भगृह / मुख्य प्रार्थना कक्ष (Inner Sanctum): मूर्तियों, प्राचीन थंग्का (Thangkas) और ध्यानमग्न लामाओं की फोटोग्राफी सख्त वर्जित है। अनुमति होने पर कभी भी फ्लैश (Flash) का उपयोग न करें।\n"
+                "• लामाओं की तस्वीरें: किसी भी भिक्षु की तस्वीर लेने से पहले हाथ जोड़कर 'Tashi Delek' कहें और विनम्रतापूर्वक अनुमति लें।\n"
+                "• 🚁 ड्रोन नियम (Drones): सिक्किम सीमावर्ती राज्य है। मठों और पर्यटन क्षेत्रों के ऊपर बिना रक्षा मंत्रालय/सिक्किम पुलिस की अनुमति के ड्रोन उड़ाना पूर्णतः प्रतिबंधित है।"
+                if is_hi else
+                "📷 Photography & Drone Rules in Sikkim Monasteries:\n\n"
+                "• Courtyards: Exterior architecture, prayer wheels, and mountain vistas can be freely photographed.\n"
+                "• Inner Sanctum: Photography of main deities, sacred thangkas, and meditation halls is strictly prohibited. Never use flash.\n"
+                "• Respecting Monks: Always greet with 'Tashi Delek' and ask politely before capturing portraits.\n"
+                "• 🚁 Drones: Flying drones over monasteries or sacred hills is strictly prohibited without prior defense clearance."
+            ),
+            "sources": [{"title": "Monastic Heritage Protocol", "topic": "Photography Guidelines"}]
+        }
+
+    if any(p in q_lower for p in ['dress code', 'kapde', 'pehanna', 'rules', 'niyam', 'shoes', 'joote']):
+        is_hi = any(w in q_lower for w in ['kya', 'hai', 'chahiye', 'kaise', 'pehne'])
+        return {
+            "answer": (
+                "👕 मठ यात्रा के लिए ड्रेस कोड और पवित्र शिष्टाचार:\n\n"
+                "1. शालीन वस्त्र: कंधे और घुटने ढके होने चाहिए। शॉर्ट्स या अत्यधिक तंग कपड़ों से बचें।\n"
+                "2. जूते उतारें: मुख्य प्रार्थना कक्ष में प्रवेश से पहले जूते बाहर उतारना अनिवार्य है।\n"
+                "3. परिक्रमा (Clockwise / Kora): मठों और स्तूपों की परिक्रमा हमेशा घड़ी की दिशा में करें।\n"
+                "4. प्रार्थना चक्र (Prayer Wheels): चक्रों को हमेशा बाएं से दाएं (घड़ी की दिशा) घुमाएं।\n"
+                "5. मौन और शांति: गर्भगृह में फोन साइलेंट रखें और मूर्तियों की ओर पैर न फैलाएं।"
+                if is_hi else
+                "👕 Dress Code & Sanctum Etiquette:\n\n"
+                "1. Modest Attire: Ensure shoulders and knees are covered.\n"
+                "2. Footwear: Remove shoes before entering any shrine hall.\n"
+                "3. Kora: Walk clockwise around all monasteries and stupas.\n"
+                "4. Prayer Wheels: Spin clockwise with a reverent mindset.\n"
+                "5. Decorum: Maintain quietude and keep phones on silent mode."
+            ),
+            "sources": [{"title": "Monastic Heritage Protocol", "topic": "Dress Code & Etiquette"}]
+        }
+
+    if any(p in q_lower for p in ['snow', 'snowfall', 'barf', 'best time', 'kab jana', 'season']):
+        is_hi = any(w in q_lower for w in ['kya', 'hai', 'kab', 'hoti', 'hota', 'mausam'])
+        return {
+            "answer": (
+                "📅 सिक्किम जाने का सबसे अच्छा समय और बर्फबारी (Best Time & Snowfall):\n\n"
+                "🌸 वसंत (मार्च-मई): रोडोडेंड्रोन और आर्किड के खिले हुए फूल, सुहावना तापमान (12°C - 20°C)।\n"
+                "☀️ शरद ऋतु (अक्टूबर-दिसंबर): कंचनजंगा के क्रिस्टल क्लियर दृश्य, ट्रैकिंग के लिए सर्वोत्तम।\n"
+                "❄️ बर्फबारी (जनवरी-फरवरी): उत्तर सिक्किम (लाचुंग, युमथांग) और त्सोमगो झील/नाथू ला में भारी बर्फबारी होती है।\n"
+                "⚠️ मानसून (जुलाई-अगस्त): भूस्खलन के कारण यात्रा से बचें।"
+                if is_hi else
+                "📅 Best Season & Snowfall in Sikkim:\n\n"
+                "🌸 Spring (March–May): Rhododendron blooms and comfortable weather (12°C – 20°C).\n"
+                "☀️ Autumn (October–December): Crystal clear mountain skies offering panoramic Kanchenjunga vistas.\n"
+                "❄️ Winter Snowfall (January–February): Heavy snow blankets North Sikkim (Lachung, Yumthang) and Tsomgo Lake.\n"
+                "⚠️ Monsoon (July–August): Heavy mountain rains; travel not recommended."
+            ),
+            "sources": [{"title": "Sikkim Tourism Calendar", "topic": "Seasons & Snowfall"}]
+        }
+
+    if any(p in q_lower for p in ['permit', 'ilp', 'pap', 'inner line']):
+        is_hi = any(w in q_lower for w in ['kya', 'hai', 'chahiye', 'kaise', 'lagta'])
+        return {
+            "answer": (
+                "📑 सिक्किम यात्रा के लिए आवश्यक परमिट:\n\n"
+                "🇮🇳 भारतीय नागरिक: सामान्य सिक्किम (गंगटोक, पेलिंग, युक्सोम) के लिए किसी परमिट की आवश्यकता नहीं। नाथू ला दर्रा, त्सोमगो और उत्तर सिक्किम के लिए Protected Area Permit (PAP) अनिवार्य है जो गंगटोक में आईडी और 2 फोटो से आसानी से बन जाता है।\n"
+                "🌍 विदेशी नागरिक: सिक्किम प्रवेश के लिए 30-दिवसीय Inner Line Permit (ILP) अनिवार्य है जो बागडोगरा एयरपोर्ट या रंगपो चेकपोस्ट पर निःशुल्क तुरंत मिलता है।"
+                if is_hi else
+                "📑 Permits Guide:\n\n"
+                "🇮🇳 Indian Citizens: No permit needed for Gangtok/Pelling/Yuksom. Protected Area Permit (PAP) required for Nathu La, Tsomgo Lake, and North Sikkim.\n"
+                "🌍 Foreign Nationals: Require an Inner Line Permit (ILP), obtainable free of charge on arrival at Rangpo/Bagdogra."
+            ),
+            "sources": [{"title": "Sikkim Travel Regulations", "topic": "Permits"}]
+        }
+
+    if any(p in q_lower for p in ['how to reach', 'kaise pahunche', 'kaise jaye', 'airport', 'railway', 'njp', 'bagdogra']):
+        is_hi = any(w in q_lower for w in ['kya', 'hai', 'kaise', 'jaye', 'pahunche'])
+        return {
+            "answer": (
+                "🚗 सिक्किम कैसे पहुँचें:\n\n"
+                "✈️ हवाई मार्ग: बागडोगरा एयरपोर्ट (IXB, सिलिगुड़ी, 124 किमी) और पाक्योंग एयरपोर्ट (PYG, गंगटोक से 30 किमी)।\n"
+                "🚆 रेल मार्ग: न्यू जलपाईगुड़ी (NJP) या सिलिगुड़ी जंक्शन निकटतम प्रमुख रेलवे स्टेशन हैं।\n"
+                "🚕 सड़क मार्ग: NJP/बागडोगरा से गंगटोक के लिए शेयर्ड सूमो (₹350-₹500) या प्राइवेट टैक्सी (₹3,500-₹4,500) उपलब्ध हैं। NH-10 मार्ग तीस्ता नदी के साथ चलता है।"
+                if is_hi else
+                "🚗 How to Reach Sikkim:\n\n"
+                "✈️ Flights: Bagdogra Airport (IXB, 124 km from Gangtok) or Pakyong Airport (PYG, 30 km).\n"
+                "🚆 Trains: New Jalpaiguri (NJP) is the primary connecting railhead (120 km).\n"
+                "🚕 Roads: Shared Sumo cabs (₹350–₹500) or private taxis (₹3,500–₹4,500) traverse scenic highway NH-10."
+            ),
+            "sources": [{"title": "Sikkim Route Atlas", "topic": "Transportation"}]
+        }
+
+    if any(p in q_lower for p in ['safe', 'safety', 'solo', 'akele', 'ladki']):
+        is_hi = any(w in q_lower for w in ['kya', 'hai', 'surakshit', 'safe', 'akele'])
+        return {
+            "answer": (
+                "🛡️ क्या सिक्किम सोलो और महिला यात्रियों के लिए सुरक्षित है?\n\n"
+                "हाँ, बिल्कुल! सिक्किम भारत के सबसे सुरक्षित और अपराध-मुक्त राज्यों में से एक है।\n"
+                "यहाँ महिलाओं को विशेष सम्मान प्राप्त है। सोलो बैगपैकर्स बेझिझक गंगटोक, पेलिंग और युक्सोम में घूम सकते हैं। स्थानीय लोग शांतिप्रिय और अत्यधिक मददगार हैं।"
+                if is_hi else
+                "🛡️ Safety & Solo Travel in Sikkim:\n\n"
+                "Yes, absolutely! Sikkim is consistently ranked among India's safest and most peaceful states with high respect for female and solo travelers."
+            ),
+            "sources": [{"title": "Sikkim Tourism Safety", "topic": "Safety"}]
+        }
 
     gemini_key = os.getenv("GEMINI_KEY") or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
     if gemini_key and gemini_key != "your_gemini_api_key_here":

@@ -83,4 +83,68 @@ describe('Real-time AI Heritage Chat API (/api/chat)', () => {
     expect(res.status).toBe(200);
     expect(res.body.answer).toContain('Tashi Delek');
   });
+
+  it('should answer photography rules specifically and accurately', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'monastery me photo le sakte hain ya nahi?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toMatch(/फोटोग्राफी|प्रांगण|गर्भगृह|ड्रोन|photography/i);
+    expect(res.body.answer).not.toContain('Regarding your inquiry');
+  });
+
+  it('should answer snowfall and seasonal questions specifically', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'sikkim me snowfall kis month me hoti hai?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toMatch(/बर्फबारी|जनवरी|लाचुंग|snowfall|winter/i);
+  });
+
+  it('should answer dress code and etiquette specifically', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'monastery me kya pehanna chahiye?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toMatch(/ड्रेस कोड|शालीन|जूते|परिक्रमा|etiquette/i);
+  });
+
+  it('should answer permits question accurately for Indian and foreign visitors', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'kya sikkim ghumne ke liye permit chahiye?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toMatch(/परमिट|नाथू ला|PAP|ILP|भारतीय/i);
+  });
+
+  it('should answer solo safety question affirmatively and informatively', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'kya sikkim solo travel ke liye safe hai?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toMatch(/सुरक्षित|safe|महिला|अपराध-मुक्त/i);
+  });
+
+  it('should explain Buddhist philosophy Four Noble Truths when asked', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'buddha ke char aarya satya kya hain?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toMatch(/चार आर्य सत्य|दुःख|अष्टांगिक मार्ग|Four Noble Truths/i);
+  });
+
+  it('should answer how to reach transportation questions with airports and railheads', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ question: 'sikkim kaise pahunche flight ya train se?' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.answer).toMatch(/बागडोगरा|पाक्योंग|NJP|हवाई|सड़क/i);
+  });
 });

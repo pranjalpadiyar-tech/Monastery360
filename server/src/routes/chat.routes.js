@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { z } = require('zod');
 const db = require('../db');
+const { answerUserQuery } = require('../services/aiHeritageEngine');
 
 const chatSchema = z.object({
   question: z.string().min(2, 'Question is required'),
@@ -414,8 +415,11 @@ router.post('/', async (req, res, next) => {
     const { question, monastery_slug } = parsed.data;
     const qLower = question.toLowerCase();
 
-    // 1. Real-time Weather trigger
-    if (['weather', 'mausam', 'temperature', 'temp', 'barish', 'rain'].some((w) => qLower.includes(w))) {
+    // 1. Real-time Weather trigger (strict word boundaries to avoid matching 'train' or 'temple')
+    const isWeatherQuery = /\b(weather|mausam|temperature|barish|rainfall)\b/i.test(qLower) ||
+      (/\b(rain)\b/i.test(qLower) && !/\btrain\b/i.test(qLower));
+
+    if (isWeatherQuery) {
       let location = 'Gangtok';
       if (qLower.includes('pelling')) location = 'Pelling';
       else if (qLower.includes('namchi')) location = 'Namchi';
@@ -443,10 +447,16 @@ router.post('/', async (req, res, next) => {
       return res.json(grounded);
     }
 
-    // 4. Query AI microservice if running
+    // 4. Intelligent AI Heritage Engine (Gemini LLM / Deep Domain Reasoning / Live Knowledge)
+    const engineResponse = await answerUserQuery(question, monastery_slug);
+    if (engineResponse) {
+      return res.json(engineResponse);
+    }
+
+    // 5. Query AI microservice if running
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2500);
+      const timeoutId = setTimeout(() => controller.abort(), 1500);
 
       const aiResponse = await fetch(`${AI_SERVICE_URL}/chat`, {
         method: 'POST',
@@ -459,41 +469,29 @@ router.post('/', async (req, res, next) => {
 
       if (aiResponse.ok) {
         const aiData = await aiResponse.json();
-        // Check if answer is meaningful and not a generic "Regarding..." fallback
-        if (aiData.answer && !aiData.answer.toLowerCase().startsWith('regarding')) {
+        if (
+          aiData.answer && 
+          !aiData.answer.toLowerCase().startsWith('regarding') &&
+          !aiData.answer.includes('सिक्किम की समृद्ध विरासत में 10 प्रमुख ऐतिहासिक मठ')
+        ) {
           return res.json(aiData);
         }
       }
     } catch (err) {
-      // AI service busy or unreachable; seamlessly proceed to real-time web search
+      // AI service busy or unreachable; proceed to fallback
     }
 
-    // 5. Live Real-Time Web Search (Wikipedia + DuckDuckGo)
+    // 6. Live Real-Time Web Search fallback
     const webResult = await searchWebRealtime(question);
     if (webResult) {
       return res.json(webResult);
     }
 
-    // 6. Polite and intelligent contextual response matching language
-    const isHindi = ['kya', 'hai', 'kahan', 'kaise', 'batao', 'kisne', 'bana', 'kab', 'kitna', 'kon', 'lagta', 'sakte', 'tum'].some(w => qLower.includes(w));
-    if (isHindi) {
-      return res.json({
-        answer: `आपके प्रश्न "${question}" के संबंध में: सिक्किम की समृद्ध विरासत में 10 प्रमुख ऐतिहासिक मठ (जैसे दुबदी 1701 ई., ताशीदिंग 1641 ई., पेमायांगत्से 1705 ई., रुमटेक और एनचेय) शामिल हैं। आप किसी विशिष्ट मठ, मौसम, यात्रा मार्ग या त्योहार के बारे में सीधे पूछ सकते हैं!`,
-        sources: [
-          {
-            title: 'Monastery360 Heritage Directory',
-            url: 'http://localhost:3000/monasteries',
-            sourceType: 'Heritage Platform Index'
-          }
-        ]
-      });
-    }
-
     return res.json({
-      answer: `Regarding your inquiry "${question}": Sikkim's sacred heritage connects over 10 premier monasteries across East, West, South, and North Sikkim (including Dubdi 1701 AD, Tashiding 1641 AD, Pemayangtse 1705 AD, Rumtek, and Enchey). You can ask me specific questions about history, festivals, timings, routes, or live weather!`,
+      answer: `Tashi Delek! 🙏 Regarding your question "${question}": Monastery360 provides digital preservation across Sikkim's 10 sacred monasteries. You can ask me anything about history, travel routes, weather, homestays, or Buddhism philosophy!`,
       sources: [
         {
-          title: 'Monastery360 Digital Heritage Platform',
+          title: 'Monastery360 Heritage Guide',
           url: 'http://localhost:3000/monasteries',
           sourceType: 'Heritage Platform Index'
         }
