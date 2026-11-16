@@ -188,10 +188,10 @@ const MASTER_KNOWLEDGE = [
   {
     id: 'kanchenjunga-sacred-peak-taboo',
     keywords: [
-      'kanchenjunga chadhna', 'climb kanchenjunga', 'peak par pair', 'why no one climbs', 'kanchenjunga unchai', 'height', 'guardian deity', 'dzo-nga'
+      'kanchenjunga', 'mount kanchenjunga', 'khangchendzonga', 'kanchenjunga chadhna', 'climb kanchenjunga', 'peak par pair', 'why no one climbs', 'kanchenjunga unchai', 'height', 'guardian deity', 'dzo-nga'
     ],
     patterns: [
-      /\b(kanchenjunga|khangchendzonga)\s*(chadh|climb|step|summit|choti|peak|unchai|height|ban)\b/i
+      /\b(kanchenjunga|khangchendzonga)\b/i
     ],
     answer_hi: `🏔️ कंचनजंगा पर्वत की ऊँचाई और शिखर पर पैर न रखने की पावन परंपरा:\n\n` +
       `• ऊँचाई: 8,586 मीटर (28,169 फीट) — यह दुनिया की तीसरी सबसे ऊँची पर्वत चोटी है।\n` +
@@ -210,14 +210,36 @@ const MASTER_KNOWLEDGE = [
     topic: 'Mount Kanchenjunga Elevation & Sacred Summit Protocol'
   },
 
+  // 8B. PANG LHABSOL FESTIVAL
+  {
+    id: 'pang-lhabsol-festival',
+    keywords: [
+      'pang lhabsol', 'lhabsol', 'kanchenjunga festival', 'warrior dance', 'kabi lungchok', 'pangtoed cham', 'what is pang lhabsol'
+    ],
+    patterns: [
+      /\b(pang\s*lhabsol|lhabsol|pangtoed)\b/i
+    ],
+    answer_hi: `🎭 **पांग ल्हाबसोल महोत्सव (Pang Lhabsol Festival of Sikkim):**\n\n` +
+      `• **धार्मिक व सांस्कृतिक महत्व:** पांग ल्हाबसोल सिक्किम का अद्वितीय और भव्य उत्सव है, जो कंचनजंगा पर्वत (Khangchendzonga) को राज्य के साक्षात रक्षक देवता (Guardian Deity) के रूप में पूजने के लिए मनाया जाता है।\n` +
+      `• **ऐतिहासिक रक्त संधि (Treaty of Blood Brotherhood):** 13वीं शताब्दी में काबी लुंगचोक (Kabi Lungchok) में लेपचा प्रमुख 'थेकॉन्ग तेक' और भोटिया प्रमुख 'ख्ये बुमसा' के बीच कंचनजंगा को साक्षी मानकर हुई ऐतिहासिक मैत्री संधि का स्मरण कराता है।\n` +
+      `• **पांगतोद छाम (Pangtoed Cham):** इस दिन लामाओं द्वारा अद्भुत युद्ध नृत्य (Warrior Mask Dance) प्रस्तुत किया जाता है, जिसमें रक्षक देवता महाकाल और कंचनजंगा का आह्वान होता है।\n` +
+      `• **कब मनाया जाता है:** तिब्बती चंद्र कैलेंडर के 7वें महीने के 15वें दिन (अगस्त-सितंबर) पेमायांगत्से, चुकलखांग और प्रमुख मठों में।`,
+    answer_en: `🎭 **Pang Lhabsol Festival of Sikkim:**\n\n` +
+      `• **Spiritual Significance:** An iconic festival unique to Sikkim commemorating the consecration of Mount Khangchendzonga as the supreme guardian deity of the sacred land (Beyul).\n` +
+      `• **Historical Covenant:** Commemorates the historic Treaty of Blood Brotherhood sworn at Kabi Lungchok in the 13th century between Lepcha chieftain Thekong Tek and Bhutia leader Khye Bumsa before the sacred mountain.\n` +
+      `• **Pangtoed Cham (Monastic Warrior Dance):** Features dynamic, sword-wielding warrior dances choreographed by the 3rd Chogyal Chagdor Namgyal, invoking the protective aura of Dzonga and Mahakala.\n` +
+      `• **Observance:** Celebrated on the 15th day of the 7th Buddhist lunar month (August/September) notably at Tsuklakhang Palace Monastery and Pemayangtse Monastery.`,
+    topic: 'Pang Lhabsol Sacred Festival & Warrior Dance'
+  },
+
   // 9. CAPITAL & GEOGRAPHY (GANGTOK)
   {
     id: 'sikkim-capital-geography',
     keywords: [
-      'capital of sikkim', 'rajdhani', 'gangtok', 'altitude of gangtok', 'sikkim area', 'population of sikkim'
+      'capital', 'capital of sikkim', 'sikkim capital', 'sikkim ka capital', 'rajdhani', 'gangtok', 'altitude of gangtok', 'sikkim area', 'population of sikkim'
     ],
     patterns: [
-      /\b(capital\s*of\s*sikkim|sikkim\s*ki\s*rajdhani|gangtok\s*altitude|sikkim\s*(area|kshetraphal|population|aabadi))\b/i
+      /\b(capital|rajdhani|gangtok\s*altitude|sikkim\s*(area|kshetraphal|population|aabadi))\b/i
     ],
     answer_hi: `🏙️ सिक्किम की राजधानी और भौगोलिक विवरण:\n\n` +
       `• राजधानी: गंगटोक (Gangtok), जो 1,650 मीटर (5,410 फीट) की ऊँचाई पर पूर्वी हिमालय की शिवालिक पहाड़ियों पर स्थित है।\n` +
@@ -378,6 +400,164 @@ const MASTER_KNOWLEDGE = [
       `• Recommendation: If you are looking for clear views of Mount Kanchenjunga or extensive road circuits, avoid peak monsoon.\n` +
       `• Prime Alternative: Plan your visit between October and December (crystal blue skies and majestic Himalayan vistas) or March to May (flourishing spring blossoms).`,
     topic: 'Monsoon Travel Advisory & Mountain Weather Guidelines'
+  },
+
+  // 16. PHOTOGRAPHY GUIDELINES
+  {
+    id: 'monastery-photography-rules',
+    keywords: [
+      'photo', 'photography', 'camera', 'drone', 'tasveer', 'photo le sakte hain', 'video shooting'
+    ],
+    patterns: [
+      /\b(photo|photography|camera|drone|tasveer|video\s*recording)\b/i
+    ],
+    answer_hi: `📸 **सिक्किम के बौद्ध मठों में फोटोग्राफी के नियम (Photography Guidelines):**\n\n` +
+      `• **प्रांगण व बाहरी परिसर:** मठों के बाहरी प्रांगण (Courtyard), वास्तुकला, प्रार्थना पहियों (Mani Wheels), और प्राकृतिक दृश्यों की फोटोग्राफी की पूरी अनुमति है।\n` +
+      `• **गर्भगृह और प्रार्थना हॉल (Sanctum Sanctorum):** मुख्य प्रार्थना कक्षों (Shrine Halls) के भीतर फ्लैश फोटोग्राफी और पवित्र मूर्तियों व भित्तिचित्रों की क्लोज-अप तस्वीरें लेना वर्जित या पूर्व अनुमति के अधीन होता है।\n` +
+      `• **प्रार्थना व ध्यान सत्र:** जब लामा ध्यान या मंत्रोच्चार कर रहे हों, तब बिना अनुमति फोटो न लें।\n` +
+      `• **ड्रोन नियम (Drones):** पूरे सिक्किम में रक्षा और सीमावर्ती नियमों के तहत मठों और संवेदनशील क्षेत्रों के ऊपर बिना जिला मजिस्ट्रेट व पुलिस अनुमति के ड्रोन उड़ाना सख्त मना है।`,
+    answer_en: `📸 **Photography Guidelines in Sikkim Monasteries:**\n\n` +
+      `• **Courtyards & Outer Precincts:** Photography is widely permitted in monastery courtyards, architecture, and outer scenic viewpoints.\n` +
+      `• **Main Prayer Halls & Shrines (Sanctum Sanctorum):** Photography inside inner sanctums is strictly restricted or requires special permissions from the head lama to protect ancient relics and consecrated thangka pigments from light degradation.\n` +
+      `• **Ceremonies & Monks:** Always seek respectful permission before photographing individual monks or active prayer assemblies.\n` +
+      `• **Drone Regulations:** Flying commercial or recreational drones over monasteries and heritage structures requires prior written clearance from District Administration and Sikkim Police under border security protocols.`,
+    topic: 'Monastery Photography Rules & Sanctum Etiquette'
+  },
+
+  // 17. DRESS CODE & PILGRIMAGE ETIQUETTE
+  {
+    id: 'monastery-dress-code-etiquette',
+    keywords: [
+      'dress code', 'kya pehanna chahiye', 'kya pehanna', 'kapde', 'shoes', 'etiquette', 'niyam', 'respectful attire'
+    ],
+    patterns: [
+      /\b(dress\s*code|kya\s*peh(an|n)|kapde|shoes|joot(e|a)|etiquette|niyam)\b/i
+    ],
+    answer_hi: `🙏 **मठ भ्रमण हेतु ड्रेस कोड और पवित्र शिष्टाचार (Dress Code & Etiquette):**\n\n` +
+      `• **शालीन वस्त्र (Modest Attire):** कंधे और घुटने ढके होने चाहिए। अत्यधिक छोटे वस्त्र, स्लीवलेस टी-शर्ट या शॉर्ट्स पहनकर गर्भगृह में प्रवेश न करें।\n` +
+      `• **जूते व मोज़े:** प्रार्थना कक्ष में प्रवेश करने से पहले जूते बाहर उतारना अनिवार्य है।\n` +
+      `• **परिक्रमा दिशा (Clockwise Kora):** मठ, स्तूप और प्रार्थना चक्रों की परिक्रमा हमेशा घड़ी की सुई की दिशा (Clockwise / दक्षिणावर्त) में करें।\n` +
+      `• **शांति व मर्यादा:** गर्भगृह में मोबाइल साइलेंट रखें और ऊंची आवाज में बात न करें। पवित्र मूर्तियों या लामाओं के आसनों को न छुएं।`,
+    answer_en: `🙏 **Monastery Dress Code & Spiritual Etiquette:**\n\n` +
+      `• **Modest Clothing:** Ensure shoulders and knees are respectfully covered; sleeveless tops and short trousers are discouraged inside sacred sanctuaries.\n` +
+      `• **Footwear Protocol:** Shoes, leather belts, and hats must be removed before stepping across the threshold of prayer halls.\n` +
+      `• **Clockwise Circumambulation (Kora):** Always walk around prayer halls, stupas (chortens), and mani prayer wheels in a clockwise direction.\n` +
+      `• **Reverence & Decorum:** Maintain solemn quietude, keep phones on silent, and avoid touching sacred consecrated thangkas, scriptures, or monastic thrones.`,
+    topic: 'Monastery Dress Code & Pilgrimage Etiquette'
+  },
+
+  // 18. PERMITS (PAP, ILP & RAP)
+  {
+    id: 'sikkim-travel-permits-ilp-pap',
+    keywords: [
+      'permit', 'pap', 'ilp', 'inner line permit', 'protected area permit', 'restricted area permit', 'rap', 'kya permit chahiye'
+    ],
+    patterns: [
+      /\b(permit|ilp|pap|rap|inner\s*line|protected\s*area|sikkim\s*ghumne\s*ke\s*liye\s*permit)\b/i
+    ],
+    answer_hi: `🛂 **सिक्किम यात्रा परमिट नियम (Permits for Indian & Foreign Visitors):**\n\n` +
+      `• **भारतीय नागरिक (Indian Nationals):**\n` +
+      `  - गंगटोक, पेलिंग, युक्सोम, नामची, और रवंगला जैसे अधिकांश क्षेत्रों के लिए किसी परमिट की आवश्यकता नहीं है।\n` +
+      `  - **Protected Area Permit (PAP):** नाथू ला दर्रा (Nathu La), त्सोमगो झील (Tsomgo Lake), बाबा मंदिर, गुरुडोंगमार झील और युमथांग घाटी (उत्तरी सिक्किम) जाने के लिए अनिवार्य है। यह स्थानीय पंजीकृत टूर ऑपरेटर या पर्यटन कार्यालय से पहचान पत्र व 2 पासपोर्ट फोटो के साथ 1 दिन पहले बनता है।\n` +
+      `• **विदेशी नागरिक (Foreign Nationals):**\n` +
+      `  - सिक्किम प्रवेश हेतु **Inner Line Permit (ILP) / Restricted Area Permit (RAP)** आवश्यक है (30 दिनों के लिए निःशुल्क बागडोगरा, रंगपो चेकपोस्ट या ऑनलाइन उपलब्ध)।\n` +
+      `  - नाथू ला में विदेशी नागरिकों का प्रवेश सुरक्षा नियमों के कारण वर्जित है, किंतु त्सोमगो झील व जुकरू/युमथांग में कम से कम 2 लोगों के समूह में अधिकृत ट्रैवल एजेंट के माध्यम से संरक्षित क्षेत्र परमिट मिलता है।`,
+    answer_en: `🛂 **Sikkim Travel Permits (Indian & Foreign Nationals):**\n\n` +
+      `• **Indian Citizens:**\n` +
+      `  - No permits required for mainstream tourist destinations (Gangtok, Pelling, Namchi, Yuksom, Ravangla).\n` +
+      `  - **Protected Area Permit (PAP):** Mandatory for border and high-altitude security zones including Nathu La Pass, Tsomgo Lake, Baba Mandir, and North Sikkim (Gurudongmar Lake, Yumthang Valley). Arranged through registered local tour operators with valid Government ID and passport photos.\n` +
+      `• **Foreign Nationals:**\n` +
+      `  - Require an **Inner Line Permit (ILP) / Restricted Area Permit (RAP)** to enter Sikkim (valid 30 days, granted free at Rangpo/Melli border checkpoints, Bagdogra Airport, or online).\n` +
+      `  - Protected zones (Tsomgo, Chopta Valley) require special restricted area permits issued in groups of 2+ through authorized travel agencies. Nathu La Pass remains closed to foreign passport holders under defense protocols.`,
+    topic: 'Sikkim Tourism Permits (PAP, ILP & RAP Guidelines)'
+  },
+
+  // 19. SOLO TRAVEL SAFETY
+  {
+    id: 'sikkim-solo-travel-safety',
+    keywords: [
+      'solo travel', 'safe', 'safety', 'surakshit', 'solo trip', 'mahila', 'female traveler', 'crime'
+    ],
+    patterns: [
+      /\b(solo\s*(travel|trip)|safe|safety|surakshit|mahila|solo\s*safety)\b/i
+    ],
+    answer_hi: `🛡️ **सिक्किम सोलो ट्रैवल और महिला सुरक्षा (Solo Travel Safety):**\n\n` +
+      `• **अत्यंत सुरक्षित (Safe & Peaceful):** सिक्किम भारत के सबसे सुरक्षित, शांतिप्रिय और अपराध-मुक्त राज्यों में गिना जाता है। यहाँ एकल महिला और पुरुष यात्रियों का बहुत गर्मजोशी से स्वागत होता है।\n` +
+      `• **सम्मानजनक संस्कृति:** स्थानीय बौद्ध और गोरखा संस्कृति में महिलाओं का गहरा सम्मान है। शराबबंदी और सख्त नागरिक नियम सार्वजनिक मर्यादा बनाए रखते हैं।\n` +
+      `• **परिवहन नेटवर्क:** गंगटोक, पेलिंग, और सिलीगुड़ी के बीच नियमित रूप से विश्वसनीय शेयर्ड टैक्सियाँ (Shared Taxis) और सरकारी SNT बसें चलती हैं।\n` +
+      `• **सावधानी:** केवल मौसम और भूस्खलन को ध्यान में रखते हुए शाम ढलने से पहले अपने गंतव्य पर पहुंचने की सलाह दी जाती है।`,
+    answer_en: `🛡️ **Solo Travel & Safety Profile in Sikkim:**\n\n` +
+      `• **Safety Ranking:** Sikkim consistently ranks among India's safest and most peaceful destinations, with exceptionally low crime rates and a welcoming cultural ethos, making it ideal for solo travelers and solo female backpackers.\n` +
+      `• **Respectful Culture:** Deeply influenced by Buddhist values and communal hospitality; local drivers, homestay hosts, and police are noted for courtesy and integrity.\n` +
+      `• **Reliable Transit:** Extensive networks of shared sumos/taxis and Sikkim Nationalised Transport (SNT) connect all district capitals safely.\n` +
+      `• **Traveler Tip:** During monsoon and winter dusk, plan mountain transit during daylight hours due to road fog.`,
+    topic: 'Solo Travel Safety & Tourist Security Index'
+  },
+
+  // 20. FOUR NOBLE TRUTHS & BUDDHIST PHILOSOPHY
+  {
+    id: 'buddhist-philosophy-four-noble-truths',
+    keywords: [
+      'four noble truths', 'char aarya satya', 'char aaryasatya', 'buddha teachings', 'eightfold path', 'ashtangik marg', 'dukkha', 'nirvana', 'dharma', 'four truths'
+    ],
+    patterns: [
+      /\b(four\s*noble\s*truths|char\s*aarya\s*satya|aarya\s*satya|eightfold\s*path|ashtangik|noble\s*truths)\b/i
+    ],
+    answer_hi: `☸️ **भगवान बुद्ध के चार आर्य सत्य और अष्टांगिक मार्ग (Four Noble Truths):**\n\n` +
+      `1. **दुःख (Dukkha - The Truth of Suffering):** संसार में जन्म, वृद्धावस्था, रोग, बिछोह और असंतोष दुःख के स्वाभाविक रूप हैं।\n` +
+      `2. **समुदय (Samudaya - The Truth of the Origin of Suffering):** दुःख का मूल कारण तृष्णा (अति-इच्छा, आसक्ति) और अज्ञान (Avidya) है।\n` +
+      `3. **निरोध (Nirodha - The Truth of the Cessation of Suffering):** तृष्णा और अज्ञान का त्याग करने से दुःख का अंत संभव है, जिसे 'निर्वाण' (Nirvana) कहा जाता है।\n` +
+      `4. **मार्ग (Magga - The Path Leading to Cessation):** दुःख मुक्ति का मार्ग **आर्य अष्टांगिक मार्ग** (Noble Eightfold Path) है:\n` +
+      `   • सम्यक दृष्टि (Right View)\n` +
+      `   • सम्यक संकल्प (Right Intention)\n` +
+      `   • सम्यक वाक् (Right Speech)\n` +
+      `   • सम्यक कर्म (Right Action)\n` +
+      `   • सम्यक आजीविका (Right Livelihood)\n` +
+      `   • सम्यक प्रयास (Right Effort)\n` +
+      `   • सम्यक स्मृति (Right Mindfulness)\n` +
+      `   • सम्यक समाधि (Right Concentration)`,
+    answer_en: `☸️ **The Four Noble Truths of Buddhism (Chatvari Arya Satyani):**\n\n` +
+      `1. **Dukkha (The Truth of Suffering):** Life inherently involves dissatisfaction, change, impermanence, and suffering.\n` +
+      `2. **Samudaya (The Origin of Suffering):** Suffering arises from craving (tanha), attachment, and ignorance regarding the true nature of reality.\n` +
+      `3. **Nirodha (The Cessation of Suffering):** The cessation of suffering is achievable through the relinquishment of attachment, culminating in Nirvana (spiritual liberation).\n` +
+      `4. **Magga (The Path Leading to Cessation):** The structured path to the cessation of suffering is the **Noble Eightfold Path**:\n` +
+      `   • Right View\n` +
+      `   • Right Resolve\n` +
+      `   • Right Speech\n` +
+      `   • Right Action\n` +
+      `   • Right Livelihood\n` +
+      `   • Right Effort\n` +
+      `   • Right Mindfulness\n` +
+      `   • Right Samadhi (Concentration)`,
+    topic: 'The Four Noble Truths & Noble Eightfold Path of Buddhism'
+  },
+
+  // 21. HOW TO REACH SIKKIM (TRANSPORTATION)
+  {
+    id: 'sikkim-transportation-how-to-reach',
+    keywords: [
+      'how to reach', 'reach gangtok', 'reach sikkim', 'kaise pahunche', 'transport', 'flight', 'train', 'airport', 'railway station', 'bagdogra', 'pakyong', 'njp', 'siliguri', 'taxi'
+    ],
+    patterns: [
+      /\b(how\s*(can\s*(i|we)\s*)?(to\s*)?reach|reach\s*(gangtok|sikkim)|kaise\s*pahunche|flight|train|airport|railway|bagdogra|pakyong|njp)\b/i
+    ],
+    answer_hi: `🚆✈️ **सिक्किम कैसे पहुंचे: हवाई, रेल और सड़क मार्ग (Transportation Guide):**\n\n` +
+      `• **हवाई मार्ग (By Air):**\n` +
+      `  - **पाक्योंग हवाई अड्डा (Pakyong Airport - PYG):** गंगटोक से केवल 31 किमी दूर स्थित है (मौसम अनुकूल होने पर सीमित उड़ानें)।\n` +
+      `  - **बागडोगरा हवाई अड्डा (Bagdogra Airport - IXB):** पश्चिम बंगाल में सबसे प्रमुख और व्यस्ततम हवाई अड्डा है (गंगटोक से 124 किमी, टैक्सी द्वारा 4.5 से 5 घंटे)।\n` +
+      `• **रेल मार्ग (By Train):**\n` +
+      `  - **न्यू जलपाईगुड़ी (New Jalpaiguri - NJP) व सिलीगुड़ी जंक्शन:** सिक्किम के लिए सबसे निकटतम प्रमुख ब्रॉड-गेज रेलवे स्टेशन हैं (NJP से गंगटोक 120 किमी, 4 घंटे)।\n` +
+      `• **सड़क मार्ग (By Road):**\n` +
+      `  - राष्ट्रीय राजमार्ग NH-10 सिलीगुड़ी को गंगटोक से जोड़ता है। सिलीगुड़ी जंक्शन और SNT बस स्टैंड से लगातार सरकारी बसें और शेयर्ड टैक्सियाँ उपलब्ध रहती हैं।`,
+    answer_en: `🚆✈️ **How to Reach Sikkim (Flight, Rail & Road Access):**\n\n` +
+      `• **By Air:**\n` +
+      `  - **Pakyong Airport (PYG):** Located just 31 km from Gangtok (subject to clear weather operations).\n` +
+      `  - **Bagdogra International Airport (IXB):** The primary air gateway in West Bengal (124 km from Gangtok, ~4.5 hours drive via NH-10).\n` +
+      `• **By Rail:**\n` +
+      `  - **New Jalpaiguri Railway Station (NJP) & Siliguri:** Closest broad-gauge railheads connecting Sikkim with all major Indian metros (120 km from Gangtok, ~4 hours drive).\n` +
+      `• **By Road:**\n` +
+      `  - National Highway NH-10 connects Siliguri/Bagdogra with Gangtok. Regular shared jeeps, private cabs, and Sikkim Nationalised Transport (SNT) buses ply daily throughout the year.`,
+    topic: 'Transit Connectivity: Air, Rail & Road Routes to Sikkim'
   }
 ];
 

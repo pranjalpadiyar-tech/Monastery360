@@ -91,11 +91,11 @@ export const api = {
     return fetchWithAuth(`/festivals${qs}`);
   },
 
-  // AI Chat (with live internet search)
-  sendChatQuery: (question, monastery_slug) => {
+  // AI Chat (with multi-turn history & live internet search)
+  sendChatQuery: (question, monastery_slug, history = []) => {
     return fetchWithAuth('/chat', {
       method: 'POST',
-      body: JSON.stringify({ question, monastery_slug }),
+      body: JSON.stringify({ question, monastery_slug, history }),
     });
   },
 

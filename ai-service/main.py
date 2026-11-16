@@ -28,6 +28,7 @@ app.add_middleware(
 class Query(BaseModel):
     question: str
     monastery_slug: Optional[str] = None
+    history: Optional[List[Dict[str, Any]]] = None
 
 class ChatResponse(BaseModel):
     answer: str
@@ -36,19 +37,29 @@ class ChatResponse(BaseModel):
 # Import comprehensive seeded knowledge documents
 from data import MONASTERY_DOCS
 
-def search_grounded_documents(question: str, monastery_slug: Optional[str] = None, top_k: int = 2):
+def search_grounded_documents(question: str, monastery_slug: Optional[str] = None, top_k: int = 3):
     """
-    Intelligent keyword and semantic matching over authentic Sikkim monastery and travel records.
-    Requires confident relevance score (threshold >= 8) to prevent false positives on general queries.
+    Context-aware keyword and semantic matching over authentic Sikkim monastery and travel records.
+    Supports multi-monastery comparative retrieval and relevance ranking.
     """
     candidates = MONASTERY_DOCS
-    if monastery_slug:
+    q_lower = question.lower()
+
+    # Detect if multiple monasteries are mentioned (e.g. comparative query)
+    monasteries_keys = [
+        "rumtek", "enchey", "pemayangtse", "tashiding", "dubdi", "sanga choeling",
+        "ralang", "phodong", "labrang", "lingdum", "rinchenpong", "tolung", "sinon",
+        "kewzing", "lachen", "lachung", "karthok", "phensang", "chawang", "bermoik"
+    ]
+    mentioned = [k for k in monasteries_keys if k in q_lower]
+    is_comparative = len(mentioned) >= 2 or any(w in q_lower for w in ["compare", "difference", "versus", "vs", "antar", "tulna"])
+
+    # If asking about a specific monastery while on a different page, don't restrict to page slug
+    if monastery_slug and not is_comparative and len(mentioned) == 0:
         filtered = [d for d in candidates if d.get("monastery_slug") == monastery_slug]
         if filtered:
             candidates = filtered
 
-    q_lower = question.lower()
-    # Normalize stop words and domain-wide background words
     stop_words = {
         "what", "is", "the", "a", "an", "and", "or", "in", "of", "to", "for", "with", "on", "at", "by", "from",
         "kya", "hai", "kaisa", "kaisi", "kaise", "kab", "kahan", "kaun", "batao", "karo", "bataiye", "hote", "hota", "mein",
@@ -67,23 +78,43 @@ def search_grounded_documents(question: str, monastery_slug: Optional[str] = Non
         score = 0
         for kw in keywords:
             if kw in q_lower:
-                score += 10
+                score += 12
 
         for w in q_words:
             if w in topic:
-                score += 5
-            if w in monastery:
                 score += 6
+            if w in monastery:
+                score += 8
             if w in text:
-                score += 1
+                score += 2
 
         if monastery_slug and doc.get("monastery_slug") == monastery_slug:
-            score += 10
+            score += 6
 
-        if score >= 8:
+        # Boost founding / history if asked
+        if any(term in q_lower for term in ["founder", "founded", "history", "itihas", "kisne", "kab bana"]):
+            if "history" in topic or "founder" in topic:
+                score += 15
+
+        if score >= 12:
             scored.append((score, doc))
 
     scored.sort(key=lambda x: x[0], reverse=True)
+
+    # For comparative queries, ensure docs from different monasteries are returned
+    if is_comparative and len(mentioned) >= 2:
+        selected = []
+        seen_monasteries = set()
+        for score, doc in scored:
+            m_name = doc.get("monastery")
+            if m_name not in seen_monasteries:
+                selected.append(doc)
+                seen_monasteries.add(m_name)
+            if len(selected) >= top_k:
+                break
+        if selected:
+            return selected
+
     return [doc for score, doc in scored[:top_k]]
 
 def fetch_realtime_weather(city: str = "Gangtok"):
@@ -519,22 +550,31 @@ async def chat(query: Query):
         }
 
     gemini_key = os.getenv("GEMINI_KEY") or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-    if gemini_key and gemini_key != "your_gemini_api_key_here":
+    if gemini_key and gemini_key.strip() != "" and gemini_key != "your_gemini_api_key_here":
         try:
             from langchain_google_genai import ChatGoogleGenerativeAI
             from langchain.schema import HumanMessage
 
             llm = ChatGoogleGenerativeAI(
                 model="gemini-1.5-flash",
-                google_api_key=gemini_key,
+                google_api_key=gemini_key.strip(),
                 temperature=0.2
             )
 
-            context_str = "\n\n".join([f"[{d.get('monastery')} - {d.get('topic')}]: {d.get('text')}" for d in retrieved_docs]) if retrieved_docs else "General Sikkim Knowledge Base"
+            history_str = ""
+            if query.history:
+                for h in query.history[-6:]:
+                    r = "Assistant" if h.get("role") == "assistant" else "User"
+                    history_str += f"{r}: {h.get('content')}\n"
+
+            context_str = "\n\n".join([f"[{d.get('monastery')} - {d.get('topic')}]: {d.get('text')}" for d in retrieved_docs]) if retrieved_docs else "General Sikkim Monasteries & Heritage Knowledge"
             prompt = (
-                f"You are the real-time AI Heritage Guide for Monastery360, dedicated to Sikkim's sacred monasteries, culture, geography, and responsible travel.\n"
-                f"Answer the user's question directly, accurately, and politely in the language they used (English, Hindi, Nepali, or Hinglish).\n"
-                f"Context Facts:\n{context_str}\n\n"
+                f"You are the real-time AI Heritage Specialist for Monastery360, dedicated to Sikkim's sacred Buddhist monasteries, culture, geography, and responsible travel.\n"
+                f"Answer the user's specific question directly, concisely, and politely in the language they used (English, Hindi, Nepali, or Hinglish).\n"
+                f"If the user asks for a comparison between monasteries, compare their founding dates, sects, and key features side-by-side using clear bullet points.\n"
+                f"Do NOT invent facts, dates, or prices not present in the context.\n"
+                f"{f'[Recent History]:\n{history_str}\n' if history_str else ''}"
+                f"[Grounded Facts]:\n{context_str}\n\n"
                 f"Question: {question}\n"
                 f"Answer:"
             )
@@ -555,6 +595,22 @@ async def chat(query: Query):
 
     # If we have relevant grounded documents
     if retrieved_docs:
+        # Check if comparative
+        if len(retrieved_docs) >= 2 and any(w in q_lower for w in ["compare", "difference", "versus", "vs", "antar"]):
+            m1 = retrieved_docs[0]
+            m2 = retrieved_docs[1]
+            return {
+                "answer": (
+                    f"⚖️ Comparison between {m1.get('monastery')} and {m2.get('monastery')}:\n\n"
+                    f"• {m1.get('monastery')} ({m1.get('sect', 'Nyingma')}, {m1.get('era', 'Historic')}): {m1.get('text')}\n\n"
+                    f"• {m2.get('monastery')} ({m2.get('sect', 'Kagyu')}, {m2.get('era', 'Historic')}): {m2.get('text')}"
+                ),
+                "sources": [
+                    {"monastery": m1.get("monastery"), "topic": m1.get("topic")},
+                    {"monastery": m2.get("monastery"), "topic": m2.get("topic")}
+                ]
+            }
+
         top_doc = retrieved_docs[0]
         sources = [
             {
@@ -567,7 +623,7 @@ async def chat(query: Query):
             for d in retrieved_docs
         ]
         return {
-            "answer": top_doc["text"],
+            "answer": f"📌 **{top_doc.get('monastery')} ({top_doc.get('topic')})**:\n\n{top_doc['text']}",
             "sources": sources
         }
 
@@ -580,12 +636,12 @@ async def chat(query: Query):
     is_hindi = any(w in q_lower for w in ['kya', 'hai', 'kahan', 'kaise', 'batao', 'kisne', 'bana', 'kab', 'kitna', 'kon', 'lagta', 'sakte', 'tum'])
     if is_hindi:
         return {
-            "answer": f"आपके प्रश्न '{question}' के संबंध में: सिक्किम की समृद्ध विरासत में 20 प्रमुख ऐतिहासिक मठ (जैसे दुbदी 1701 ई., ताशीदिंग 1641 ई., पेमायांगत्से 1705 ई., रुमटेक, एनचेय, सांगा चोलिंग, रालांग, फोडोंग, लाबरंग, लिंगदुम आदि) शामिल हैं। आप किसी विशिष्ट मठ, मौसम, यात्रा मार्ग, त्योहार या 360° वर्चुअल टूर के बारे में सीधे पूछ सकते हैं!",
+            "answer": f"आपके प्रश्न '{question}' के संबंध में प्रमाणित अभिलेखीय जानकारी नहीं मिली। आप सिक्किम के 20 ऐतिहासिक बौद्ध मठों, पवित्र उत्सवों, मौसम, या यात्रा मार्गों के बारे में पूछ सकते हैं!",
             "sources": [{"title": "Monastery360 Digital Heritage Platform", "topic": "Verified Heritage Directory"}]
         }
 
     return {
-        "answer": f"Regarding your inquiry '{question}': Sikkim's sacred monastic circuits include 20 heritage monasteries including Dubdi (1701 AD), Tashiding (1641 AD), Pemayangtse (1705 AD), Rumtek (1734/1966 AD), Enchey (1840 AD), Sanga Choeling, and Ralang. You can explore our Interactive Map and 360° Virtual Tours for immersive digital archives.",
+        "answer": f"I could not find verified historical records specifically for '{question}'. You can ask about Sikkim's 20 heritage monasteries, sacred festivals, high-altitude permits, or live mountain weather!",
         "sources": [{"title": "Monastery360 Digital Heritage Platform", "topic": "Verified Heritage Directory"}]
     }
 

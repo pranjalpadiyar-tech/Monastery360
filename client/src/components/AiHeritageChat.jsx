@@ -62,7 +62,12 @@ export default function AiHeritageChat({ monasterySlug, monasteryName, isGlobal 
     setLoading(true);
 
     try {
-      const res = await api.sendChatQuery(q, activeSlug);
+      const historyPayload = messages
+        .filter((m) => m.role === 'user' || m.role === 'assistant')
+        .slice(-6)
+        .map((m) => ({ role: m.role, content: m.content }));
+
+      const res = await api.sendChatQuery(q, activeSlug, historyPayload);
       const assistantMsg = {
         role: 'assistant',
         content: res.answer || "I could not find a confirmed historical record for this inquiry.",

@@ -199,4 +199,175 @@ describe('Real-time AI Heritage Chat API (/api/chat)', () => {
     expect(res.body.answer).toContain('Sangtok Palri');
     expect(res.body.answer).toContain('Dungzin Rinpoche');
   });
+
+  describe('Master Upgrade Verification: 15 Core Inquiries & Context Memory', () => {
+    it('1. Who founded Rumtek Monastery? (specific founder/history, not generic boilerplate)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'Who founded Rumtek Monastery?' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/Karmapa|Gyurmed Namgyal|Changchub Dorje|16th Gyalwa Karmapa/i);
+      expect(res.body.sources.length).toBeGreaterThan(0);
+    });
+
+    it('2. What is the history of Pemayangtse Monastery? (era and historical foundation)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'What is the history of Pemayangtse Monastery?' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/Pemayangtse|Lhatsun Chhenpo|1705|Chhogyal Chhagdor Namgyal/i);
+    });
+
+    it('3. What is Bhumchu? (holy water divination at Tashiding)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'What is Bhumchu?' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/Bhumchu|Tashiding|water|divination|vase/i);
+    });
+
+    it('4. Explain Buddhism in simple language (Four Noble Truths / philosophy)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'Explain Buddhism in simple language.' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/Buddhism|Four Noble Truths|Dukkha|Eightfold Path|Nirvana|Buddha/i);
+    });
+
+    it('5. Who was Gautama Buddha? (general knowledge / encyclopedic grounding)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'Who was Gautama Buddha?' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/Buddha|Siddhartha|Gautama|spiritual|enlighten/i);
+    });
+
+    it('6. Compare Rumtek and Pemayangtse Monastery (side-by-side comparative synthesis)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'Compare Rumtek and Pemayangtse Monastery.' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/Rumtek/i);
+      expect(res.body.answer).toMatch(/Pemayangtse/i);
+      expect(res.body.answer).toMatch(/Kagyu|Nyingma/i);
+    });
+
+    it('7. Where is Tashiding Monastery located? (geographic positioning in West Sikkim)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'Where is Tashiding Monastery located?' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/Tashiding|West Sikkim|Yuksom|Rangeet/i);
+    });
+
+    it('8. How can I reach Gangtok? (transit, airport and rail connectivity)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'How can I reach Gangtok?' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/Bagdogra|Pakyong|NJP|NH-10|Air|Rail/i);
+    });
+
+    it('9. What is Pang Lhabsol? (Kanchenjunga worship and warrior dance)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'What is Pang Lhabsol?' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/Pang Lhabsol|Kanchenjunga|Khangchendzonga|guardian/i);
+    });
+
+    it('10. Tell me about the oldest monastery in Sikkim (identifies Dubdi 1701 AD)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'Tell me about the oldest monastery in Sikkim.' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toContain('Dubdi');
+      expect(res.body.answer).toContain('1701');
+    });
+
+    it('11. Dubdi monastery kab bana tha? (accurate Hindi inquiry response)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'Dubdi monastery kab bana tha?' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/दुबदी|1701/);
+    });
+
+    it('12. Rumtek aur Enchey mein kya difference hai? (Hindi comparison synthesis)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'Rumtek aur Enchey mein kya difference hai?' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/रुमटेक|Rumtek/);
+      expect(res.body.answer).toMatch(/एनचेय|Enchey/);
+      expect(res.body.answer).toMatch(/तुलना|Comparison/i);
+    });
+
+    it('13. Multi-turn memory: resolves follow-up "Who founded it?" using chat history', async () => {
+      const history = [
+        { role: 'user', content: 'Tell me about Enchey Monastery' },
+        { role: 'assistant', content: 'Enchey Monastery is located in Gangtok.' }
+      ];
+
+      const res = await request(app)
+        .post('/api/chat')
+        .send({
+          question: 'Who founded it?',
+          history
+        });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/Enchey/i);
+      expect(res.body.answer).toMatch(/Druptob Karpo|founder|1840/i);
+    });
+
+    it('14. Multi-turn memory: resolves follow-up "Explain in Hindi" using chat history', async () => {
+      const history = [
+        { role: 'user', content: 'Tell me about Dubdi Monastery' },
+        { role: 'assistant', content: 'Dubdi was established in 1701 by Lhatsun Namkha Jigme.' }
+      ];
+
+      const res = await request(app)
+        .post('/api/chat')
+        .send({
+          question: 'Explain in Hindi.',
+          history
+        });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/दुबदी|1701/);
+    });
+
+    it('15. What can you do? (capabilities guide)', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'What can you do?' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toContain('Monastery360');
+      expect(res.body.answer).toMatch(/Monastery History|Sacred Festivals|Mountain Weather/i);
+    });
+
+    it('16. Honest Fallback: Non-existent topic returns honest non-hallucinatory message', async () => {
+      const res = await request(app)
+        .post('/api/chat')
+        .send({ question: 'xyzqwertynonexistentheritagetopic12345' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/could not find verified historical records|क्षमा करें|प्रमाणित/i);
+      expect(res.body.answer).not.toMatch(/Regarding your inquiry about.*xyzqwertynonexistent/i);
+    });
+  });
 });
