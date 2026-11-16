@@ -112,8 +112,8 @@ const monasteriesData = [
     description: "Perched gracefully above Gangtok with sweeping vistas of Mount Kanchenjunga, revered as the solitary hermitage blessed by Lama Druptob Karpo.",
     history: "Originally built in 1840 by Lama Druptob Karpo, Enchey is one of the most important seats of the Nyingma order. The present structure was built during 1909-1910 under the rule of Sidkeong Tulku, Namgyal ruler of Sikkim.",
     images: [
-      "https://images.unsplash.com/photo-1582650625119-3a31f8418b7d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1609137144820-21f4ec38d8f0?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80"
     ],
     festivals: [
       {
@@ -156,28 +156,28 @@ const monasteriesData = [
         title: "1910 Archival Photo: Sidkeong Tulku Rebuilding Enchey",
         category: "PHOTO",
         description: "Rare historical glass-plate negative photograph showing the reconstruction of Enchey Monastery under the patronage of Maharaja Sidkeong Tulku Namgyal in 1910.",
-        fileUrl: "https://images.unsplash.com/photo-1582650625119-3a31f8418b7d?auto=format&fit=crop&w=800&q=80",
+        fileUrl: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80",
         fileType: "image/jpeg"
       },
       {
         title: "Historical Photo: Early 20th Century Singhe Chaam Lion Dance",
         category: "PHOTO",
         description: "Vintage archival photograph capturing the sacred Snow Lion mask dance (Singhe Chaam) performed at Enchey with backdrop of Mount Kanchenjunga.",
-        fileUrl: "https://images.unsplash.com/photo-1609137144820-21f4ec38d8f0?auto=format&fit=crop&w=800&q=80",
+        fileUrl: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=800&q=80",
         fileType: "image/jpeg"
       },
       {
         title: "Tantric Protective Deities Cham Mask",
         category: "ARTIFACT",
         description: "Carved wooden mask worn during the annual Detor Cham rituals to banish negative forces.",
-        fileUrl: "https://images.unsplash.com/photo-1582650625119-3a31f8418b7d?auto=format&fit=crop&w=800&q=80",
+        fileUrl: "https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&w=800&q=80",
         fileType: "image/jpeg"
       },
       {
         title: "Mount Kanchenjunga Guardian Fresco",
         category: "MURAL",
         description: "Vibrant wall painting representing Dzonga, the guardian mountain deity of Sikkim riding a white snow lion.",
-        fileUrl: "https://images.unsplash.com/photo-1609137144820-21f4ec38d8f0?auto=format&fit=crop&w=800&q=80",
+        fileUrl: "https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=800&q=80",
         fileType: "image/jpeg"
       },
       {

@@ -134,7 +134,15 @@ export default function CommunityServicesPage() {
                 className="bg-[#151210] border border-[#2a221b] hover:border-[#d4af37]/40 rounded-2xl overflow-hidden shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="h-56 relative overflow-hidden">
-                  <img src={hs.image} alt={hs.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                  <img
+                    src={hs.image}
+                    alt={hs.name}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80";
+                    }}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  />
                   <span className="absolute top-3 left-3 px-3 py-1 bg-[#6b1426] text-white text-xs font-bold rounded-lg border border-[#d4af37]/30">
                     {hs.monasteryName}
                   </span>
@@ -206,6 +214,10 @@ export default function CommunityServicesPage() {
                 <img
                   src={gd.image}
                   alt={gd.name}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80";
+                  }}
                   className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-[#d4af37]/40 shrink-0"
                 />
                 <div className="flex-1 space-y-2">
@@ -260,7 +272,15 @@ export default function CommunityServicesPage() {
                 className="bg-[#151210] border border-[#2a221b] rounded-2xl overflow-hidden shadow-xl flex flex-col justify-between"
               >
                 <div className="h-52 overflow-hidden bg-black">
-                  <img src={art.image} alt={art.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                  <img
+                    src={art.image}
+                    alt={art.title}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80";
+                    }}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-1">

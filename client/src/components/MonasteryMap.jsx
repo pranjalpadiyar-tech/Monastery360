@@ -159,6 +159,10 @@ export default function MonasteryMap({
                       <img
                         src={m.images[0]}
                         alt={m.name}
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80";
+                        }}
                         className="w-full h-24 object-cover rounded-md mb-2"
                       />
                     )}

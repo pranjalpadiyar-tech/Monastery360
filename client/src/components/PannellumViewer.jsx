@@ -580,6 +580,10 @@ export default function PannellumViewer({ tours = [], title = "360° Virtual Tou
                   <img
                     src={tour.thumbnailUrl || tour.panoramaUrl}
                     alt={tour.title || `View ${idx + 1}`}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80";
+                    }}
                     className={`w-full h-full object-cover transition duration-300 group-hover:scale-105 ${
                       selectedTourIndex === idx ? 'brightness-110' : 'opacity-80 group-hover:opacity-100'
                     }`}
@@ -634,6 +638,10 @@ export default function PannellumViewer({ tours = [], title = "360° Virtual Tou
                 <img
                   src={activeTour.thumbnailUrl || activeTour.panoramaUrl}
                   alt={activeTour.title}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80";
+                  }}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />

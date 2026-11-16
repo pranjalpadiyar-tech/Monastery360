@@ -122,6 +122,10 @@ export default function MonasteryDetailPage() {
           <img
             src={monastery.images && monastery.images[activeImageIndex] ? monastery.images[activeImageIndex] : "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1400&q=80"}
             alt={monastery.name}
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1400&q=80";
+            }}
             className="w-full h-full object-cover filter brightness-90"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0c0b0b] via-[#141010]/60 to-transparent" />
@@ -137,7 +141,15 @@ export default function MonasteryDetailPage() {
                     activeImageIndex === idx ? 'border-[#d4af37] scale-105' : 'border-black/50 opacity-70'
                   }`}
                 >
-                  <img src={img} alt="thumbnail" className="w-full h-full object-cover" />
+                  <img
+                    src={img}
+                    alt="thumbnail"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80";
+                    }}
+                    className="w-full h-full object-cover"
+                  />
                 </button>
               ))}
             </div>
@@ -458,7 +470,15 @@ export default function MonasteryDetailPage() {
                   className="bg-[#151210] border border-[#2a221b] rounded-2xl overflow-hidden shadow-xl flex flex-col justify-between"
                 >
                   <div className="h-52 relative">
-                    <img src={hs.image} alt={hs.name} className="w-full h-full object-cover" />
+                    <img
+                      src={hs.image}
+                      alt={hs.name}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80";
+                      }}
+                      className="w-full h-full object-cover"
+                    />
                     <span className="absolute bottom-3 right-3 px-3 py-1 bg-black/75 backdrop-blur-md text-[#d4af37] text-xs font-bold rounded-lg border border-white/10">
                       {hs.pricePerNight} / night
                     </span>
@@ -531,6 +551,10 @@ export default function MonasteryDetailPage() {
                     <img
                       src={item.fileUrl}
                       alt={item.title}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80";
+                      }}
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                     />
                     <span className="absolute top-3 left-3 px-2 py-0.5 text-[10px] uppercase font-bold rounded bg-[#6b1426] text-white">

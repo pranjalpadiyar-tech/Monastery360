@@ -95,6 +95,10 @@ export default function GoogleSignInModal({ isOpen, onClose, onSelectGoogleAccou
                   <img
                     src={acc.avatar}
                     alt={acc.name}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(acc.name)}&background=6b1426&color=d4af37`;
+                    }}
                     className="w-9 h-9 rounded-full object-cover border border-white/10"
                   />
                   <div className="flex-1 min-w-0">
