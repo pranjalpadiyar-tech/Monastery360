@@ -573,7 +573,7 @@ async function main() {
   console.log("Seeding Monastery360 database with 8 monasteries & rich historical archives...");
 
   // Seed Users
-  const adminPassword = await bcrypt.hash("Admin123!", 10);
+  const adminPassword = await bcrypt.hash("admin", 10);
   const visitorPassword = await bcrypt.hash("Visitor123!", 10);
 
   const adminUser = await prisma.user.upsert({

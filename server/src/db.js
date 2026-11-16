@@ -1633,7 +1633,7 @@ function initInMemoryStore() {
     {
       id: "usr_admin_legacy",
       email: "admin@monastery360.org",
-      password: adminLegacyHash,
+      password: adminHash,
       name: "Heritage Administrator",
       role: "ADMIN",
       createdAt: new Date()

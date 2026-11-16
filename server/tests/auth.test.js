@@ -58,12 +58,25 @@ describe('Auth API Endpoints', () => {
     expect(res.status).toBe(401);
   });
 
-  it('should successfully log in with seeded admin credentials', async () => {
+  it('should successfully log in with seeded admin credentials using admin/admin', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({
+        email: 'admin',
+        password: 'admin'
+      });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('accessToken');
+    expect(res.body.user.role).toBe('ADMIN');
+  });
+
+  it('should successfully log in with admin@monastery360.org and password admin', async () => {
     const res = await request(app)
       .post('/api/auth/login')
       .send({
         email: 'admin@monastery360.org',
-        password: 'Admin123!'
+        password: 'admin'
       });
 
     expect(res.status).toBe(200);
