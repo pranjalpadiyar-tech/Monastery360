@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Monastery360 - Virtual Sanctuaries & AI Heritage Guide for Sikkim Monasteries",
   "scripts": {
-    "start": "concurrently -k -n \"ai,server,client\" -c \"magenta,green,cyan\" \"npm run start:ai\" \"npm run start:server\" \"npm run start:client\"",
-    "dev": "concurrently -k -n \"ai,server,client\" -c \"magenta,green,cyan\" \"npm run start:ai\" \"npm run start:server\" \"npm run start:client\"",
+    "start": "node run.js",
+    "dev": "node run.js",
     "start:ai": "cd ai-service && python main.py",
     "start:server": "cd server && npm start",
     "start:client": "cd client && npm run dev",
