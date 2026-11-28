@@ -1,10 +1,10 @@
-const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcryptjs');
 
 let prisma;
 let isPostgresAvailable = false;
 
 try {
+  const { PrismaClient } = require('@prisma/client');
   prisma = new PrismaClient({
     log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error']
   });
