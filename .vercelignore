@@ -1,0 +1,17 @@
+# Exclude heavy Python AI service from Vercel Lambda bundling
+ai-service/
+__pycache__/
+*.pyc
+
+# Exclude test suites
+tests/
+server/tests/
+client/src/test/
+
+# Exclude IDE and temporary files
+.vscode/
+*.log
+.git/
+scratch*
+inspect*
+test_*.js
